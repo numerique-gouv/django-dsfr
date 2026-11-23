@@ -132,8 +132,7 @@ just update_dsfr
 
 La commande télécharge la dernière version depuis le dépôt Github, la met
 dans le répertoire `dsfr/static/dsfr/dist/`, retire des fichiers pour réduire
-la taille du paquet Python et met à jour les sommes de contrôle d’intégrité
-dans le fichier `dsfr/checksums`.
+la taille du paquet Python et régénère les fichiers du sélecteur d’icônes.
 
 Une fois la mise à jour faite, il reste à :
 
