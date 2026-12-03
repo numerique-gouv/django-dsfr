@@ -28,5 +28,5 @@ jobs:
         uv run python manage.py makemigrations --check --dry-run --noinput
     - name: 🧪 Run Tests - Django 5
       run: |
-        uv add "django>=5.0,<6.0"
+        uv add "django>=5.2,<6.0"
         uv run python manage.py test
