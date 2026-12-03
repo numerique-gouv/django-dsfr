@@ -1,19 +1,32 @@
 {% extends "example_app/base.html" %}
 
 {% block content %}
-  <h1>
-    Exemple de formulaire
-  </h1>
+  <h1>Exemple de formulaire</h1>
+  {% if form.errors %}
+    {# `field.label` est repris ici hors de son <label> : il doit rester du texte brut #}
+    <div class="fr-alert fr-alert--error fr-mb-4w" role="alert">
+      <h2 class="fr-alert__title">Le formulaire contient des erreurs</h2>
+      <ul id="error-summary">
+        {% for field in form.visible_fields %}
+          {% if field.errors %}
+            <li>
+              {% if field.id_for_label %}
+                <a href="#{{ field.id_for_label }}">{{ field.label }}</a>
+              {% else %}
+                {{ field.label }}
+              {% endif %}
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
   <form action="{% url 'page_form' %}" method="post">
     {% csrf_token %}
     {{ form }}
     <div class="fr-input-group fr-my-4w">
-      <button type="submit" class="fr-btn" title="Valider">
-        Valider ce formulaire
-      </button>
-      <button type="reset" class="fr-btn fr-btn--secondary" title="Annuler">
-        Annuler
-      </button>
+      <button type="submit" class="fr-btn" title="Valider">Valider ce formulaire</button>
+      <button type="reset" class="fr-btn fr-btn--secondary" title="Annuler">Annuler</button>
     </div>
   </form>
 {% endblock content %}
