@@ -68,6 +68,17 @@ test('l’interrupteur est bien relié à son libellé', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: /Example toogle/ })).toBeAttached()
 })
 
+test('hors de son <label>, le libellé d’un champ requis reste du texte brut, sans astérisque', async ({ page }) => {
+  // Envoi du formulaire vide, sans la validation du navigateur, pour afficher le récapitulatif d’erreurs
+  await page.locator(FORM).evaluate((form: HTMLFormElement) => {
+    form.noValidate = true
+    form.requestSubmit()
+  })
+  const summary = page.locator('#error-summary')
+  await expect(summary.locator('a[href="#id_user_name"]')).toHaveText('Nom d’utilisateur')
+  await expect(summary.locator('.fr-required-marker')).toHaveCount(0)
+})
+
 test('toutes les références d’identifiants du formulaire pointent vers un élément existant (axe)', async ({ page }) => {
   const { violations } = await new AxeBuilder({ page })
     .include(FORM)
