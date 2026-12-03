@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-sooouwjnasroetcz">
+          aria-controls="breadcrumb-dmgiyhwpxgqixsfl">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-sooouwjnasroetcz">
+  <div class="fr-collapse" id="breadcrumb-dmgiyhwpxgqixsfl">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -771,13 +812,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-exltqkioksompdbk-wrapper"
+            aria-controls="fr-sidemenu-vjhvzwuhetzqppqa-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-exltqkioksompdbk-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-vjhvzwuhetzqppqa-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -797,11 +838,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-exltqkioksompdbk-item-2">
+                      aria-controls="fr-sidemenu-vjhvzwuhetzqppqa-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-exltqkioksompdbk-item-2">
+                   id="fr-sidemenu-vjhvzwuhetzqppqa-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1230,12 +1271,12 @@
 balise <code>include</code> à insérer dans le bloc <code>follow_newsletter_social_media</code> dans
 le fichier <code>base.html</code>.</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">follow_newsletter_social_media</span> <span class="cp">%}</span>
 <span class="x">  &lt;aside&gt;</span>
-<span class="x">    </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;dsfr/follow.html&quot;</span> <span class="cp">%}</span>
+<span class="x">    </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"dsfr/follow.html"</span> <span class="cp">%}</span>
 <span class="x">  &lt;/aside&gt;</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">follow_newsletter_social_media</span> <span class="cp">%}</span>
 </code></pre></div>
@@ -1282,39 +1323,39 @@ dans l’administration de Django.</p>
 (par exemple pour n’afficher qu’un des deux blocs ou pour inclure le champ
 d’adhésion directement dans le bandeau.)</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">follow_newsletter_social_media</span> <span class="cp">%}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;&lt;votre_app&gt;/blocks/follow.html&quot;</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"&lt;votre_app&gt;/blocks/follow.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">follow_newsletter_social_media</span> <span class="cp">%}</span>
 </code></pre></div>
 
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/blocks/follow.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/follow.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/follow.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">follow_newsletter</span> <span class="cp">%}</span>
-<span class="x">  &lt;div class=&quot;fr-col-12&quot;&gt;</span>
-<span class="x">      &lt;div class=&quot;fr-follow__newsletter&quot;&gt;</span>
+<span class="x">  &lt;div class="fr-col-12"&gt;</span>
+<span class="x">      &lt;div class="fr-follow__newsletter"&gt;</span>
 <span class="x">          &lt;div&gt;</span>
-<span class="x">              &lt;h2 class=&quot;fr-h5&quot;&gt;Abonnez-vous à notre lettre d’information&lt;/h2&gt;</span>
-<span class="x">              &lt;p class=&quot;fr-text--sm&quot;&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas varius tortor nibh, sit amet tempor nibh finibus et.&lt;/p&gt;</span>
+<span class="x">              &lt;h2 class="fr-h5"&gt;Abonnez-vous à notre lettre d’information&lt;/h2&gt;</span>
+<span class="x">              &lt;p class="fr-text--sm"&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas varius tortor nibh, sit amet tempor nibh finibus et.&lt;/p&gt;</span>
 <span class="x">          &lt;/div&gt;</span>
 <span class="x">          &lt;div&gt;</span>
-<span class="x">              &lt;form action=&quot;&quot;&gt;</span>
-<span class="x">                  &lt;div class=&quot;fr-input-group&quot;&gt;</span>
-<span class="x">                      &lt;label class=&quot;fr-label&quot; for=&quot;newsletter-email&quot;&gt;</span>
+<span class="x">              &lt;form action=""&gt;</span>
+<span class="x">                  &lt;div class="fr-input-group"&gt;</span>
+<span class="x">                      &lt;label class="fr-label" for="newsletter-email"&gt;</span>
 <span class="x">                          Votre adresse électronique (ex. : nom@domaine.fr)</span>
 <span class="x">                      &lt;/label&gt;</span>
-<span class="x">                      &lt;div class=&quot;fr-input-wrap fr-input-wrap--addon&quot;&gt;</span>
-<span class="x">                          &lt;input class=&quot;fr-input&quot; title=&quot;Votre adresse électronique (ex. : nom@domaine.fr)&quot; autocomplete=&quot;email&quot; attributes=&quot;[object Object]&quot; aria-describedby=&quot;newsletter-email-hint-text newsletter-email-messages&quot; placeholder=&quot;Votre adresse électronique (ex. : nom@domaine.fr)&quot; id=&quot;newsletter-email&quot; type=&quot;email&quot;&gt;</span>
-<span class="x">                          &lt;button class=&quot;fr-btn&quot; id=&quot;newsletter-button&quot; title=&quot;S’abonner à notre lettre d’information&quot; type=&quot;submit&quot;&gt;</span>
+<span class="x">                      &lt;div class="fr-input-wrap fr-input-wrap--addon"&gt;</span>
+<span class="x">                          &lt;input class="fr-input" title="Votre adresse électronique (ex. : nom@domaine.fr)" autocomplete="email" attributes="[object Object]" aria-describedby="newsletter-email-hint-text newsletter-email-messages" placeholder="Votre adresse électronique (ex. : nom@domaine.fr)" id="newsletter-email" type="email"&gt;</span>
+<span class="x">                          &lt;button class="fr-btn" id="newsletter-button" title="S’abonner à notre lettre d’information" type="submit"&gt;</span>
 <span class="x">                              S’abonner</span>
 <span class="x">                          &lt;/button&gt;</span>
 <span class="x">                      &lt;/div&gt;</span>
-<span class="x">                      &lt;div class=&quot;fr-messages-group&quot; id=&quot;newsletter-email-messages&quot; aria-live=&quot;assertive&quot;&gt;</span>
+<span class="x">                      &lt;div class="fr-messages-group" id="newsletter-email-messages" aria-live="assertive"&gt;</span>
 <span class="x">                      &lt;/div&gt;</span>
 <span class="x">                  &lt;/div&gt;</span>
-<span class="x">                  &lt;p id=&quot;newsletter-email-hint-text&quot; class=&quot;fr-hint-text&quot;&gt;En renseignant votre adresse électronique, vous acceptez de recevoir nos actualités par courriel. Vous pouvez vous désinscrire à tout moment à l’aide des liens de désinscription ou en nous contactant.&lt;/p&gt;</span>
+<span class="x">                  &lt;p id="newsletter-email-hint-text" class="fr-hint-text"&gt;En renseignant votre adresse électronique, vous acceptez de recevoir nos actualités par courriel. Vous pouvez vous désinscrire à tout moment à l’aide des liens de désinscription ou en nous contactant.&lt;/p&gt;</span>
 <span class="x">              &lt;/form&gt;</span>
 <span class="x">          &lt;/div&gt;</span>
 <span class="x">      &lt;/div&gt;</span>

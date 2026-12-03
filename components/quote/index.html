@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-bzjfrfivebvnjcag">
+          aria-controls="breadcrumb-okcfymoqxvdtqgif">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-bzjfrfivebvnjcag">
+  <div class="fr-collapse" id="breadcrumb-okcfymoqxvdtqgif">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-uxtdglaqgtsmptzi-wrapper"
+            aria-controls="fr-sidemenu-cimkdfutaokrlrym-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-uxtdglaqgtsmptzi-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-cimkdfutaokrlrym-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-uxtdglaqgtsmptzi-item-2">
+                      aria-controls="fr-sidemenu-cimkdfutaokrlrym-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-uxtdglaqgtsmptzi-item-2">
+                   id="fr-sidemenu-cimkdfutaokrlrym-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1279,14 +1320,14 @@
       </h2>
       <p>Returns a quote item. Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Text of the quote&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;text_size&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) The size of the quote text (values: &#39;md&#39;, &#39;lg&#39;, &#39;xl&#39;) ; defaults to &#39;md&#39;&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;source_url&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) URL of the source of the quote&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;author&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) The author of the quote&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) The name of the source of the quote&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;details&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) A list containing detail dicts&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;image_url&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) URL of an illustrative image&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with names of extra classes&quot;</span>
+    <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Text of the quote"</span><span class="p">,</span>
+    <span class="s2">"text_size"</span><span class="p">:</span> <span class="s2">"(Optional) The size of the quote text (values: 'md', 'lg', 'xl') ; defaults to 'md'"</span><span class="p">,</span>
+    <span class="s2">"source_url"</span><span class="p">:</span> <span class="s2">"(Optional) URL of the source of the quote"</span><span class="p">,</span>
+    <span class="s2">"author"</span><span class="p">:</span> <span class="s2">"(Optional) The author of the quote"</span><span class="p">,</span>
+    <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"(Optional) The name of the source of the quote"</span><span class="p">,</span>
+    <span class="s2">"details"</span><span class="p">:</span> <span class="s2">"(Optional) A list containing detail dicts"</span><span class="p">,</span>
+    <span class="s2">"image_url"</span><span class="p">:</span> <span class="s2">"(Optional) URL of an illustrative image"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) string with names of extra classes"</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1320,11 +1361,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-cxhzcqalvyuclgnm">
+          aria-controls="accordion-qoljasgieulubsmm">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-cxhzcqalvyuclgnm">
+  <div class="fr-collapse" id="accordion-qoljasgieulubsmm">
     <pre class="dsfr-code">{&#x27;text&#x27;: &#x27;«\xa0Citation très basique, sans aucun des champs optionnels.\xa0»&#x27;}</pre>
   </div>
 </section>
@@ -1366,11 +1407,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-xlmknmrybwiztosd">
+          aria-controls="accordion-ifpczshdkfzgitdx">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-xlmknmrybwiztosd">
+  <div class="fr-collapse" id="accordion-ifpczshdkfzgitdx">
     <pre class="dsfr-code">{&#x27;text&#x27;: &#x27;«\xa0Citation basique en grande taille.\xa0»&#x27;, &#x27;text_size&#x27;: &#x27;lg&#x27;}</pre>
   </div>
 </section>
@@ -1412,11 +1453,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-nfouzacshaxusydq">
+          aria-controls="accordion-xvipjmykrpsjtmql">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-nfouzacshaxusydq">
+  <div class="fr-collapse" id="accordion-xvipjmykrpsjtmql">
     <pre class="dsfr-code">{&#x27;text&#x27;: &#x27;«\xa0Développer vos sites et applications en utilisant des composants prêts à l’emploi, accessibles et ergonomiques\xa0»&#x27;, &#x27;source_url&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;author&#x27;: &#x27;Auteur&#x27;, &#x27;source&#x27;: &quot;Système de Design de l&#x27;État&quot;, &#x27;details&#x27;: [{&#x27;text&#x27;: &#x27;Détail sans lien&#x27;}, {&#x27;text&#x27;: &#x27;Détail avec lien&#x27;, &#x27;link&#x27;: &#x27;https://template.incubateur.net/&#x27;}], &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-quote--green-emeraude&#x27;}</pre>
   </div>
 </section>

@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-daqispeshzgnykce">
+          aria-controls="breadcrumb-flujkntmgblnkmwq">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-daqispeshzgnykce">
+  <div class="fr-collapse" id="breadcrumb-flujkntmgblnkmwq">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -795,11 +836,11 @@ par exemple :</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExampleForm</span><span class="p">(</span><span class="n">DsfrBaseForm</span><span class="p">):</span>
     <span class="c1"># basic fields</span>
-    <span class="n">user_name</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;Nom d’utilisateur&quot;</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+    <span class="n">user_name</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Nom d’utilisateur"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
     <span class="n">user_email</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">EmailField</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Adresse électronique&quot;</span><span class="p">,</span>
-        <span class="n">help_text</span><span class="o">=</span><span class="s2">&quot;Format attendu : prenom.nom@domaine.fr&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"Adresse électronique"</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"Format attendu : prenom.nom@domaine.fr"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
 </code></pre></div>
@@ -813,11 +854,11 @@ par exemple :</p>
 en fonction du type de champ, mais uniquement si une classe n’a pas déjà été ajoutée.</p>
 <p>Si c’est le cas, il faut soit forcer manuellement les classes à utiliser :</p>
 <div class="dsfr-code"><pre><span></span><code>    <span class="n">password</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Mot de passe&quot;</span><span class="p">,</span> <span class="n">widget</span><span class="o">=</span><span class="n">forms</span><span class="o">.</span><span class="n">PasswordInput</span><span class="p">(</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"Mot de passe"</span><span class="p">,</span> <span class="n">widget</span><span class="o">=</span><span class="n">forms</span><span class="o">.</span><span class="n">PasswordInput</span><span class="p">(</span>
             <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;autocomplete&quot;</span><span class="p">:</span> <span class="s2">&quot;current-password&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;required&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-                <span class="s2">&quot;class&quot;</span><span class="p">:</span> <span class="s2">&quot;fr-input my-custom-class&quot;</span>
+                <span class="s2">"autocomplete"</span><span class="p">:</span> <span class="s2">"current-password"</span><span class="p">,</span>
+                <span class="s2">"required"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"fr-input my-custom-class"</span>
             <span class="p">}</span>
         <span class="p">)</span>
     <span class="p">)</span>
@@ -831,7 +872,7 @@ laisser une espace au début) :</p>
 
 <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">widget</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;class&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="s2">&quot; my custom class&quot;</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s2">"password"</span><span class="p">]</span><span class="o">.</span><span class="n">widget</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span> <span class="o">+=</span> <span class="s2">" my custom class"</span>
 </code></pre></div>
 
 <h2 id="utilisation">Utilisation</h2>
@@ -847,22 +888,22 @@ arbitraires aux enums en utilisant un dictionnaire.</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">):</span>
   <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;COLD&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Cold&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;12°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"COLD"</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cold"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&lt;12°c"</span>
   <span class="p">}</span>
   <span class="n">OK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;OK&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"OK"</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
   <span class="p">}</span>
   <span class="n">HOT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;HOT&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Hot!&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"HOT"</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Hot!"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=25°c"</span>
   <span class="p">}</span>
 
-<span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">temperature</span> <span class="o">==</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+<span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">temperature</span> <span class="o">==</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
 </code></pre></div>
 
 <p>Dans l'exemple précédent, en plus de <code>TemperatureChoices.&lt;enum instance&gt;.value</code>,
@@ -877,10 +918,10 @@ dictionnaire ne contient que <code>« value »</code>, les exemples suivants son
 <span class="kn">from</span><span class="w"> </span><span class="nn">dsfr.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtendedChoices</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Choices</span><span class="p">):</span>
-    <span class="n">COLD</span> <span class="o">=</span> <span class="s2">&quot;COLD&quot;</span>
+    <span class="n">COLD</span> <span class="o">=</span> <span class="s2">"COLD"</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">):</span>
-    <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;COLD&quot;</span><span class="p">}</span>
+    <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"COLD"</span><span class="p">}</span>
 </code></pre></div>
 
 <p>Voir <a href="#default-values">cette section</a> sur la façon de fournir des valeurs par
@@ -893,19 +934,19 @@ défaut pour des attributs supplémentaires.</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">TextChoices</span><span class="p">):</span>
   <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Cold&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;12°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cold"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&lt;12°c"</span>
   <span class="p">}</span>
   <span class="n">OK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
   <span class="p">}</span>
   <span class="n">HOT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Hot!&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Hot!"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=25°c"</span>
   <span class="p">}</span>
 </code></pre></div>
 
@@ -918,23 +959,23 @@ fournir la valeur (voir <a href="https://docs.python.org/3/library/enum.html#enu
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">):</span>
   <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Cold&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;12°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cold"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&lt;12°c"</span>
   <span class="p">}</span>
   <span class="n">OK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
   <span class="p">}</span>
   <span class="n">HOT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Hot!&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Hot!"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=25°c"</span>
   <span class="p">}</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">_generate_next_value_</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">last_values</span><span class="p">):</span>
-      <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">&quot;</span>
+      <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div>
 
 <h4 id="default-values">Fournir des valeurs par défaut aux attributs supplémentaires</h4>
@@ -948,13 +989,13 @@ dynamiquement avec la méthode <code>dynamic_attribute_value</code> :</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dsfr.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtendedChoices</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">,</span> <span class="n">models</span><span class="o">.</span><span class="n">IntegerChoices</span><span class="p">):</span>
     <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-        <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;lorem&quot;</span><span class="p">:</span> <span class="s2">&quot;ipsum 1&quot;</span><span class="p">},</span>
+        <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+        <span class="s2">"temperature"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"lorem"</span><span class="p">:</span> <span class="s2">"ipsum 1"</span><span class="p">},</span>
     <span class="p">}</span>
     <span class="n">OK</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">dynamic_attribute_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-      <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;temperature&quot;</span><span class="p">:</span>
+      <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"temperature"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">settings</span><span class="o">.</span><span class="n">TEMPERATURES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">]</span>
       <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
@@ -972,19 +1013,19 @@ au nom de l'attribut spécifié précédé de <code>__</code>. Exemple :</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">):</span>
   <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Cold&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;12°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cold"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&lt;12°c"</span>
   <span class="p">}</span>
   <span class="n">OK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
   <span class="p">}</span>
   <span class="n">HOT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Hot!&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Hot!"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=25°c"</span>
   <span class="p">}</span>
 
 <span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">__temperature</span> <span class="o">==</span> <span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">temperature</span>
@@ -998,24 +1039,24 @@ l'instance qui stocke la valeur, vous pouvez déclarer une méthode statique
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TemperatureChoices</span><span class="p">(</span><span class="n">ExtendedChoices</span><span class="p">):</span>
   <span class="n">COLD</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Cold&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;12°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Cold"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&lt;12°c"</span>
   <span class="p">}</span>
   <span class="n">OK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=12°c,&lt;25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=12°c,&lt;25°c"</span>
   <span class="p">}</span>
   <span class="n">HOT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Hot!&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="s2">&quot;&gt;=25°c&quot;</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Hot!"</span><span class="p">,</span>
+    <span class="s2">"temperature"</span><span class="p">:</span> <span class="s2">"&gt;=25°c"</span>
   <span class="p">}</span>
 
   <span class="nd">@staticmethod</span>
   <span class="k">def</span><span class="w"> </span><span class="nf">private_variable_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;m_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"m_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">m_temperature</span> <span class="o">==</span> <span class="n">TemperatureChoices</span><span class="o">.</span><span class="n">OK</span><span class="o">.</span><span class="n">temperature</span>
 </code></pre></div>
@@ -1031,22 +1072,22 @@ avec <code>dsfr.widgets.RichRadioSelect</code>. Cette version déclare en plus l
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExampleRichChoices</span><span class="p">(</span><span class="n">IntegerChoices</span><span class="p">,</span> <span class="n">RichRadioButtonChoices</span><span class="p">):</span>
   <span class="n">ITEM_1</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-      <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 1&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 1&lt;/strong&gt;&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+      <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+      <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 1"</span><span class="p">,</span>
+      <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 1&lt;/strong&gt;"</span><span class="p">,</span>
+      <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
   <span class="p">}</span>
   <span class="n">ITEM_2</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-      <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 2&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 2&lt;/strong&gt;&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+      <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+      <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 2"</span><span class="p">,</span>
+      <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 2&lt;/strong&gt;"</span><span class="p">,</span>
+      <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
   <span class="p">}</span>
   <span class="n">ITEM_3</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-      <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 3&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 3&lt;/strong&gt;&quot;</span><span class="p">,</span>
-      <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+      <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+      <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 3"</span><span class="p">,</span>
+      <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 3&lt;/strong&gt;"</span><span class="p">,</span>
+      <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
   <span class="p">}</span>
 </code></pre></div>
 
@@ -1068,31 +1109,31 @@ avec <code>dsfr.widgets.RichRadioSelect</code>. Cette version déclare en plus l
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExampleRichChoices</span><span class="p">(</span><span class="n">RichRadioButtonChoices</span><span class="p">,</span> <span class="n">IntegerChoices</span><span class="p">):</span>
     <span class="n">ITEM_1</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-        <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 1&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 1&lt;/strong&gt;&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+        <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+        <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 1"</span><span class="p">,</span>
+        <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 1&lt;/strong&gt;"</span><span class="p">,</span>
+        <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
     <span class="p">}</span>
     <span class="n">ITEM_2</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-        <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 2&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 2&lt;/strong&gt;&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+        <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+        <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 2"</span><span class="p">,</span>
+        <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 2&lt;/strong&gt;"</span><span class="p">,</span>
+        <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
     <span class="p">}</span>
     <span class="n">ITEM_3</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
-        <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Item 3&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;html_label&quot;</span><span class="p">:</span> <span class="s2">&quot;&lt;strong&gt;Item 3&lt;/strong&gt;&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;pictogram&quot;</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/placeholder.1x1.png&quot;</span><span class="p">),</span>
+        <span class="s2">"value"</span><span class="p">:</span> <span class="n">auto</span><span class="p">(),</span>
+        <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Item 3"</span><span class="p">,</span>
+        <span class="s2">"html_label"</span><span class="p">:</span> <span class="s2">"&lt;strong&gt;Item 3&lt;/strong&gt;"</span><span class="p">,</span>
+        <span class="s2">"pictogram"</span><span class="p">:</span> <span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/placeholder.1x1.png"</span><span class="p">),</span>
     <span class="p">}</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ExampleForm</span><span class="p">(</span><span class="n">DsfrBaseForm</span><span class="p">):</span>
     <span class="n">sample_rich_radio</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">ChoiceField</span><span class="p">(</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Cases à cocher&quot;</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"Cases à cocher"</span><span class="p">,</span>
         <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">choices</span><span class="o">=</span><span class="n">ExampleRichChoices</span><span class="o">.</span><span class="n">choices</span><span class="p">,</span>
-        <span class="n">help_text</span><span class="o">=</span><span class="s2">&quot;Exemple de boutons radios riches&quot;</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="s2">"Exemple de boutons radios riches"</span><span class="p">,</span>
         <span class="n">widget</span><span class="o">=</span><span class="n">RichRadioSelect</span><span class="p">(</span><span class="n">extended_choices</span><span class="o">=</span><span class="n">ExampleRichChoices</span><span class="p">),</span>
     <span class="p">)</span>
 </code></pre></div>
@@ -1119,7 +1160,7 @@ l'enum, <code>RichRadioSelect</code> ajoute un <code>alt=""</code>.</p>
 <p>Équivalent du tag Django <code>{% static %}</code> à utiliser dans le code. Exemple :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dsfr.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_static</span>
 
-<span class="n">lazy_static</span><span class="p">(</span><span class="s2">&quot;img/logo.png&quot;</span><span class="p">)</span>
+<span class="n">lazy_static</span><span class="p">(</span><span class="s2">"img/logo.png"</span><span class="p">)</span>
 </code></pre></div>
 
       </main>

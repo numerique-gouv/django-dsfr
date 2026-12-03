@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-ttxraxilujvzgtoh">
+          aria-controls="breadcrumb-smmfhphitrkimngi">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-ttxraxilujvzgtoh">
+  <div class="fr-collapse" id="breadcrumb-smmfhphitrkimngi">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -771,13 +812,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-cdygxrdbwseeblqa-wrapper"
+            aria-controls="fr-sidemenu-irjarpscvmtdkltu-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-cdygxrdbwseeblqa-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-irjarpscvmtdkltu-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -797,11 +838,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-cdygxrdbwseeblqa-item-2">
+                      aria-controls="fr-sidemenu-irjarpscvmtdkltu-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-cdygxrdbwseeblqa-item-2">
+                   id="fr-sidemenu-irjarpscvmtdkltu-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1269,36 +1310,36 @@ la <a href="https://docs.djangoproject.com/fr/5.0/topics/i18n/translation/">docu
 <p>Il est possible de l’étendre pour le personnaliser, par exemple pour ajouter la
 barre de recherche :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">header</span> <span class="cp">%}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;&lt;votre_app&gt;/blocks/header.html&quot;</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"&lt;votre_app&gt;/blocks/header.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">header</span> <span class="cp">%}</span>
 </code></pre></div>
 
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/blocks/header.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/header.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/header.html"</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">header_search</span> <span class="cp">%}</span>
-<span class="x">  &lt;div class=&quot;fr-header__search fr-modal&quot; id=&quot;modal-search&quot;&gt;</span>
-<span class="x">    &lt;div class=&quot;fr-container fr-container-lg--fluid&quot;&gt;</span>
-<span class="x">      &lt;button class=&quot;fr-btn--close fr-btn&quot;</span>
-<span class="x">              aria-controls=&quot;modal-search&quot;</span>
-<span class="x">              title=&quot;Fermer&quot;&gt;</span>
+<span class="x">  &lt;div class="fr-header__search fr-modal" id="modal-search"&gt;</span>
+<span class="x">    &lt;div class="fr-container fr-container-lg--fluid"&gt;</span>
+<span class="x">      &lt;button class="fr-btn--close fr-btn"</span>
+<span class="x">              aria-controls="modal-search"</span>
+<span class="x">              title="Fermer"&gt;</span>
 <span class="x">        Fermer</span>
 <span class="x">      &lt;/button&gt;</span>
-<span class="x">      &lt;form action=&quot;</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">&#39;page_search&#39;</span> <span class="cp">%}</span><span class="x">&quot; method=&quot;get&quot;&gt;</span>
-<span class="x">        &lt;div class=&quot;fr-search-bar&quot; id=&quot;search-bar&quot; role=&quot;search&quot;&gt;</span>
-<span class="x">          &lt;label class=&quot;fr-label&quot; for=&quot;query&quot;&gt;</span>
+<span class="x">      &lt;form action="</span><span class="cp">{%</span> <span class="k">url</span> <span class="s1">'page_search'</span> <span class="cp">%}</span><span class="x">" method="get"&gt;</span>
+<span class="x">        &lt;div class="fr-search-bar" id="search-bar" role="search"&gt;</span>
+<span class="x">          &lt;label class="fr-label" for="query"&gt;</span>
 <span class="x">            Rechercher</span>
 <span class="x">          &lt;/label&gt;</span>
-<span class="x">          &lt;input class=&quot;fr-input&quot;</span>
-<span class="x">                 placeholder=&quot;Rechercher&quot;</span>
-<span class="x">                 type=&quot;search&quot;</span>
-<span class="x">                 id=&quot;query&quot;</span>
-<span class="x">                 name=&quot;q&quot;&gt;</span>
-<span class="x">          &lt;button class=&quot;fr-btn&quot; title=&quot;Rechercher&quot;&gt;</span>
+<span class="x">          &lt;input class="fr-input"</span>
+<span class="x">                 placeholder="Rechercher"</span>
+<span class="x">                 type="search"</span>
+<span class="x">                 id="query"</span>
+<span class="x">                 name="q"&gt;</span>
+<span class="x">          &lt;button class="fr-btn" title="Rechercher"&gt;</span>
 <span class="x">            Rechercher</span>
 <span class="x">          &lt;/button&gt;</span>
 <span class="x">        &lt;/div&gt;</span>
@@ -1312,20 +1353,20 @@ barre de recherche :</p>
 <p>Un bloc <code>opengraph</code>, vide par défaut, est fourni pour permettre d’entrer des
 données de partage sur les réseaux sociaux.</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">opengraph</span> <span class="cp">%}</span>
-<span class="x">  &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;</span>
-<span class="x">  &lt;meta name=&quot;twitter:site&quot; content=&quot;[À MODIFIER - @usernameTwitter]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:title&quot; content=&quot;[À MODIFIER - Système de Design de l&#39;État]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:description&quot; content=&quot;[À MODIFIER - Développer vos sites et applications en utilisant des composants prêts à l&#39;emploi, accessibles et ergonomiques]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:image&quot; content=&quot;[À MODIFIER - https://systeme-de-design.gouv.fr/src/img/systeme-de-design.gouv.fr.jpg]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:url&quot; content=&quot;[À MODIFIER - https://systeme-de-design.gouv.fr/]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:site_name&quot; content=&quot;[À MODIFIER - Site officiel du Système de Design de l&#39;État]&quot;&gt;</span>
-<span class="x">  &lt;meta property=&quot;og:image:alt&quot; content=&quot;[À MODIFIER - République Française - Système de Design de l&#39;État]&quot;&gt;</span>
-<span class="x">  &lt;meta name=&quot;twitter:image:alt&quot; content=&quot;[À MODIFIER - République Française - Système de Design de l&#39;État]&quot;&gt;</span>
+<span class="x">  &lt;meta name="twitter:card" content="summary_large_image"&gt;</span>
+<span class="x">  &lt;meta name="twitter:site" content="[À MODIFIER - @usernameTwitter]"&gt;</span>
+<span class="x">  &lt;meta property="og:title" content="[À MODIFIER - Système de Design de l'État]"&gt;</span>
+<span class="x">  &lt;meta property="og:description" content="[À MODIFIER - Développer vos sites et applications en utilisant des composants prêts à l'emploi, accessibles et ergonomiques]"&gt;</span>
+<span class="x">  &lt;meta property="og:image" content="[À MODIFIER - https://systeme-de-design.gouv.fr/src/img/systeme-de-design.gouv.fr.jpg]"&gt;</span>
+<span class="x">  &lt;meta property="og:type" content="website"&gt;</span>
+<span class="x">  &lt;meta property="og:url" content="[À MODIFIER - https://systeme-de-design.gouv.fr/]"&gt;</span>
+<span class="x">  &lt;meta property="og:site_name" content="[À MODIFIER - Site officiel du Système de Design de l'État]"&gt;</span>
+<span class="x">  &lt;meta property="og:image:alt" content="[À MODIFIER - République Française - Système de Design de l'État]"&gt;</span>
+<span class="x">  &lt;meta name="twitter:image:alt" content="[À MODIFIER - République Française - Système de Design de l'État]"&gt;</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">opengraph</span> <span class="cp">%}</span>
 </code></pre></div>
 
@@ -1344,21 +1385,21 @@ données de partage sur les réseaux sociaux.</p>
   bloc <code>header_tools_links</code>, comme suit :</li>
 </ul>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">header_tools_links</span> <span class="cp">%}</span>
-<span class="x">  &lt;div class=&quot;fr-header__tools-links&quot;&gt;</span>
-<span class="x">    &lt;ul class=&quot;fr-btns-group&quot;&gt;</span>
+<span class="x">  &lt;div class="fr-header__tools-links"&gt;</span>
+<span class="x">    &lt;ul class="fr-btns-group"&gt;</span>
 <span class="x">        &lt;li&gt;</span>
-<span class="x">          &lt;a class=&quot;fr-icon-add-circle-line fr-btn&quot; href=&quot;[url - à modifier]&quot;&gt;Créer un espace&lt;/a&gt;</span>
+<span class="x">          &lt;a class="fr-icon-add-circle-line fr-btn" href="[url - à modifier]"&gt;Créer un espace&lt;/a&gt;</span>
 <span class="x">        &lt;/li&gt;</span>
 <span class="x">        &lt;li&gt;</span>
-<span class="x">          &lt;a class=&quot;fr-icon-lock-line fr-btn&quot; href=&quot;[url - à modifier]&quot;&gt;Se connecter&lt;/a&gt;</span>
+<span class="x">          &lt;a class="fr-icon-lock-line fr-btn" href="[url - à modifier]"&gt;Se connecter&lt;/a&gt;</span>
 <span class="x">        &lt;/li&gt;</span>
 <span class="x">        &lt;li&gt;</span>
-<span class="x">          &lt;a class=&quot;fr-icon-account-line fr-btn&quot; href=&quot;[url - à modifier]&quot;&gt;S’enregistrer&lt;/a&gt;</span>
+<span class="x">          &lt;a class="fr-icon-account-line fr-btn" href="[url - à modifier]"&gt;S’enregistrer&lt;/a&gt;</span>
 <span class="x">        &lt;/li&gt;</span>
 <span class="x">    &lt;/ul&gt;</span>
 <span class="x">  &lt;/div&gt;</span>
@@ -1371,7 +1412,7 @@ données de partage sur les réseaux sociaux.</p>
   le bloc <code>header_tools_wrapper</code> comme vide :</li>
 </ul>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 

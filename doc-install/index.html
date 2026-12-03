@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-jetipqdxrphhwkpu">
+          aria-controls="breadcrumb-fayjmjsnekklegnx">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-jetipqdxrphhwkpu">
+  <div class="fr-collapse" id="breadcrumb-fayjmjsnekklegnx">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -766,8 +807,8 @@
         
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-cbwmuolastcjcelg-title">
-  <p class="fr-summary__title" id="fr-summary-cbwmuolastcjcelg-title">
+     aria-labelledby="fr-summary-ajdubcnfatjhhnwv-title">
+  <p class="fr-summary__title" id="fr-summary-ajdubcnfatjhhnwv-title">
   Sommaire
   </p>
   <ol class="fr-summary__list">
@@ -842,8 +883,8 @@ avant la ou les app(s) avec laquelle vous voulez l’utiliser :</li>
 </ul>
 <div class="dsfr-code"><pre><span></span><code><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="o">...</span>
-    <span class="s2">&quot;widget_tweaks&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dsfr&quot;</span><span class="p">,</span>
+    <span class="s2">"widget_tweaks"</span><span class="p">,</span>
+    <span class="s2">"dsfr"</span><span class="p">,</span>
     <span class="o">&lt;</span><span class="n">votre_app</span><span class="o">&gt;</span>
 <span class="p">]</span>
 </code></pre></div>
@@ -855,9 +896,9 @@ avant la ou les app(s) avec laquelle vous voulez l’utiliser :</li>
 </ul>
 <div class="dsfr-code"><pre><span></span><code><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="o">...</span>
-    <span class="s2">&quot;widget_tweaks&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;dsfr&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;django.forms&quot;</span><span class="p">,</span>
+    <span class="s2">"widget_tweaks"</span><span class="p">,</span>
+    <span class="s2">"dsfr"</span><span class="p">,</span>
+    <span class="s2">"django.forms"</span><span class="p">,</span>
     <span class="o">&lt;</span><span class="n">votre_app</span><span class="o">&gt;</span>
 <span class="p">]</span>
 </code></pre></div>
@@ -868,7 +909,7 @@ avant la ou les app(s) avec laquelle vous voulez l’utiliser :</li>
 <li>Ajouter le <code>FORM_RENDERER</code> in <code>settings.py</code> pour faire fonctionner les
 formulaires :</li>
 </ul>
-<div class="dsfr-code"><pre><span></span><code><span class="n">FORM_RENDERER</span> <span class="o">=</span> <span class="s2">&quot;django.forms.renderers.TemplatesSetting&quot;</span>
+<div class="dsfr-code"><pre><span></span><code><span class="n">FORM_RENDERER</span> <span class="o">=</span> <span class="s2">"django.forms.renderers.TemplatesSetting"</span>
 </code></pre></div>
 
 <h3 id="pour-toutes-les-versions">Pour toutes les versions</h3>
@@ -901,10 +942,10 @@ utilise des valeurs obsolètes pour les paramètres des <code>templatetags</code
 </ul>
 <div class="dsfr-code"><pre><span></span><code><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
 <span class="o">...</span>
-<span class="s2">&quot;widget_tweaks&quot;</span><span class="p">,</span>
-<span class="s2">&quot;dsfr&quot;</span><span class="p">,</span>
-<span class="s2">&quot;dsfr.extras.markdown&quot;</span><span class="p">,</span>
-<span class="s2">&quot;django.forms&quot;</span><span class="p">,</span>
+<span class="s2">"widget_tweaks"</span><span class="p">,</span>
+<span class="s2">"dsfr"</span><span class="p">,</span>
+<span class="s2">"dsfr.extras.markdown"</span><span class="p">,</span>
+<span class="s2">"django.forms"</span><span class="p">,</span>
 <span class="o">&lt;</span><span class="n">votre_app</span><span class="o">&gt;</span>
 <span class="p">]</span>
 </code></pre></div>

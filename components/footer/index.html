@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-aehjkfcnlgfjafoz">
+          aria-controls="breadcrumb-pndbwimiorkxcmqn">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-aehjkfcnlgfjafoz">
+  <div class="fr-collapse" id="breadcrumb-pndbwimiorkxcmqn">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -771,13 +812,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-grygajvsrocamvka-wrapper"
+            aria-controls="fr-sidemenu-aaaruntplhvbnzmm-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-grygajvsrocamvka-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-aaaruntplhvbnzmm-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -797,11 +838,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-grygajvsrocamvka-item-2">
+                      aria-controls="fr-sidemenu-aaaruntplhvbnzmm-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-grygajvsrocamvka-item-2">
+                   id="fr-sidemenu-aaaruntplhvbnzmm-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1255,24 +1296,24 @@ via la configuration du site dans l’administration de Django.</p>
 <p>Il est possible de l’étendre pour le personnaliser, par exemple pour ajouter le
 sélecteur de thème :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="x">&lt;!-- [...] --&gt;</span>
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">footer</span> <span class="cp">%}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;&lt;votre_app&gt;/blocks/footer.html&quot;</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"&lt;votre_app&gt;/blocks/footer.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">footer</span> <span class="cp">%}</span>
 </code></pre></div>
 
 <div class="dsfr-code"><pre><span></span><code><span class="cm">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/blocks/footer.html --&gt;</span>
-{% extends &quot;dsfr/footer.html&quot; %}
+{% extends "dsfr/footer.html" %}
 {% block footer_links %}
   {{ block.super }}
-  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;fr-footer__bottom-item&quot;</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;footer__bottom-link__parametres-affichage&quot;</span>
-            <span class="na">aria-controls</span><span class="o">=</span><span class="s">&quot;fr-theme-modal&quot;</span>
-            <span class="na">data-fr-opened</span><span class="o">=</span><span class="s">&quot;false&quot;</span>
-            <span class="na">class</span><span class="o">=</span><span class="s">&quot;fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link&quot;</span>
-            <span class="na">data-fr-js-modal-button</span><span class="o">=</span><span class="s">&quot;true&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">"fr-footer__bottom-item"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"footer__bottom-link__parametres-affichage"</span>
+            <span class="na">aria-controls</span><span class="o">=</span><span class="s">"fr-theme-modal"</span>
+            <span class="na">data-fr-opened</span><span class="o">=</span><span class="s">"false"</span>
+            <span class="na">class</span><span class="o">=</span><span class="s">"fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link"</span>
+            <span class="na">data-fr-js-modal-button</span><span class="o">=</span><span class="s">"true"</span><span class="p">&gt;</span>
       Paramètres d’affichage
     <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
   <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
@@ -1301,9 +1342,9 @@ suivants :</p>
 <p>Par exemple, dans votre fichier urls.py :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
   <span class="n">path</span><span class="p">(</span>
-      <span class="s2">&quot;my/url&quot;</span><span class="p">,</span>
+      <span class="s2">"my/url"</span><span class="p">,</span>
       <span class="n">MyView</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span>
-      <span class="n">name</span><span class="o">=</span><span class="s2">&quot;footer-legal-notice&quot;</span><span class="p">,</span>
+      <span class="n">name</span><span class="o">=</span><span class="s2">"footer-legal-notice"</span><span class="p">,</span>
   <span class="p">),</span>
 <span class="p">]</span>
 </code></pre></div>
@@ -1318,7 +1359,7 @@ votre code :</p>
 <li>Gestion des cookies : <code>id="footer_cookie_management"</code></li>
 </ul>
 <p>Par exemple :</p>
-<div class="dsfr-code"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">sitemap_link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">&quot;footer_sitemap&quot;</span><span class="p">);</span>
+<div class="dsfr-code"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">sitemap_link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"footer_sitemap"</span><span class="p">);</span>
 </code></pre></div>
     </div>
   </div>

@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-joomixnthtmndlob">
+          aria-controls="breadcrumb-nxxkhdmaocnjwqrb">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-joomixnthtmndlob">
+  <div class="fr-collapse" id="breadcrumb-nxxkhdmaocnjwqrb">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-ykgkepdeqbdztdte-wrapper"
+            aria-controls="fr-sidemenu-kjgygrsacwclmkkn-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-ykgkepdeqbdztdte-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-kjgygrsacwclmkkn-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-ykgkepdeqbdztdte-item-2">
+                      aria-controls="fr-sidemenu-kjgygrsacwclmkkn-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-ykgkepdeqbdztdte-item-2">
+                   id="fr-sidemenu-kjgygrsacwclmkkn-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1240,9 +1281,9 @@
       </h2>
       <p>Renders django messages in a series a DSFR alerts</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;is_collapsible&quot;</span> <span class="p">:</span> <span class="s2">&quot;(Optional) Boolean, set to true to add a &#39;close&#39; button for the alert (default: false)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;wrapper_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) extra classes for the wrapper of the alerts (default `fr-my-4v`)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) extra classes for the alert.&quot;</span>
+    <span class="s2">"is_collapsible"</span> <span class="p">:</span> <span class="s2">"(Optional) Boolean, set to true to add a 'close' button for the alert (default: false)"</span><span class="p">,</span>
+    <span class="s2">"wrapper_classes"</span><span class="p">:</span> <span class="s2">"(Optional) extra classes for the wrapper of the alerts (default `fr-my-4v`)"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) extra classes for the alert."</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1289,7 +1330,7 @@
 <p>These classes can be modified by setting <code>DSFR_MESSAGE_TAGS_CSS_CLASSES</code> in your <code>settings.py</code>, like so:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
 <span class="n">DSFR_MESSAGE_TAGS_CSS_CLASSES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span> <span class="s2">&quot;error&quot;</span>
+    <span class="n">messages</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span> <span class="s2">"error"</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1298,16 +1339,16 @@ to alert types:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">django</span><span class="o">.</span><span class="n">conf</span> <span class="kn">import</span><span class="w"> </span><span class="nn">global_settings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
 <span class="n">MESSAGE_TAGS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="mi">50</span><span class="p">:</span> <span class="s2">&quot;fatal&quot;</span>
+    <span class="mi">50</span><span class="p">:</span> <span class="s2">"fatal"</span>
 <span class="p">}</span>
 <span class="n">DSFR_MESSAGE_TAGS_CSS_CLASSES</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span> <span class="s2">&quot;debug&quot;</span><span class="p">,</span>
-    <span class="mi">50</span><span class="p">:</span> <span class="s2">&quot;warning&quot;</span>
+    <span class="n">messages</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">:</span> <span class="s2">"debug"</span><span class="p">,</span>
+    <span class="mi">50</span><span class="p">:</span> <span class="s2">"warning"</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p>With this setting, the following code:</p>
-<div class="dsfr-code"><pre><span></span><code><span class="n">messages</span><span class="o">.</span><span class="n">add_message</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;A serious error occurred.&quot;</span><span class="p">)</span>
+<div class="dsfr-code"><pre><span></span><code><span class="n">messages</span><span class="o">.</span><span class="n">add_message</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"A serious error occurred."</span><span class="p">)</span>
 </code></pre></div>
 
 <p>renders an alert with the following CSS class: <code>fr-alert--warning</code>.</p>
@@ -1335,11 +1376,11 @@ to alert types:</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-psytsaolmnulohhw">
+          aria-controls="accordion-anpxojatyjmnvqgg">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-psytsaolmnulohhw">
+  <div class="fr-collapse" id="accordion-anpxojatyjmnvqgg">
     <pre class="dsfr-code">{&#x27;is_collapsible&#x27;: True}</pre>
   </div>
 </section>

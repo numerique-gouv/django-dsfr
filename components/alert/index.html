@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-glwahhioumqqtnwf">
+          aria-controls="breadcrumb-qfnrihrrmxnrnzxq">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-glwahhioumqqtnwf">
+  <div class="fr-collapse" id="breadcrumb-qfnrihrrmxnrnzxq">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-yntshzsngtkmgouy-wrapper"
+            aria-controls="fr-sidemenu-wybztaxcqfgxodea-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-yntshzsngtkmgouy-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-wybztaxcqfgxodea-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-yntshzsngtkmgouy-item-2">
+                      aria-controls="fr-sidemenu-wybztaxcqfgxodea-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-yntshzsngtkmgouy-item-2">
+                   id="fr-sidemenu-wybztaxcqfgxodea-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1279,14 +1320,14 @@
       </h2>
       <p>Returns an alert item. Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional if small) Title of the alert item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Possible values : info, success, error&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional if median) Content of the accordion item (can include html)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;heading_tag&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Heading tag for the alert title (default: p)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;is_collapsible&quot;</span> <span class="p">:</span> <span class="s2">&quot;(Optional) Boolean, set to true to add a &#39;close&#39; button for the alert (default: false); set to true if &#39;collapsible_attrs&#39; is set&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;collapsible_attrs&quot;</span><span class="p">:</span> <span class="nb">dict</span> <span class="n">of</span> <span class="n">HTML</span> <span class="n">attribute</span> <span class="n">to</span> <span class="nb">set</span> <span class="n">to</span> <span class="n">the</span> <span class="s1">&#39;close&#39;</span> <span class="n">button</span><span class="p">,</span>
-    <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;Unique id of the alert item (Optional, mandatory if collapsible)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with names of extra classes.&quot;</span>
+    <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"(Optional if small) Title of the alert item"</span><span class="p">,</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Possible values : info, success, error"</span><span class="p">,</span>
+    <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"(Optional if median) Content of the accordion item (can include html)"</span><span class="p">,</span>
+    <span class="s2">"heading_tag"</span><span class="p">:</span> <span class="s2">"(Optional) Heading tag for the alert title (default: p)"</span><span class="p">,</span>
+    <span class="s2">"is_collapsible"</span> <span class="p">:</span> <span class="s2">"(Optional) Boolean, set to true to add a 'close' button for the alert (default: false); set to true if 'collapsible_attrs' is set"</span><span class="p">,</span>
+    <span class="s2">"collapsible_attrs"</span><span class="p">:</span> <span class="nb">dict</span> <span class="n">of</span> <span class="n">HTML</span> <span class="n">attribute</span> <span class="n">to</span> <span class="nb">set</span> <span class="n">to</span> <span class="n">the</span> <span class="s1">'close'</span> <span class="n">button</span><span class="p">,</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"Unique id of the alert item (Optional, mandatory if collapsible)"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) string with names of extra classes."</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1321,11 +1362,11 @@ On small alerts, the title is optional, the content is mandatory.</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-wfahbbszttinavgr">
+          aria-controls="accordion-tisasgjdrhfpzyys">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-wfahbbszttinavgr">
+  <div class="fr-collapse" id="accordion-tisasgjdrhfpzyys">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Alerte refermable de type succès&#x27;, &#x27;type&#x27;: &#x27;success&#x27;, &#x27;content&#x27;: &#x27;Cliquer sur la croix pour fermer l’alerte.&#x27;, &#x27;heading_tag&#x27;: &#x27;h3&#x27;, &#x27;is_collapsible&#x27;: True, &#x27;id&#x27;: &#x27;alert-success-tag&#x27;}</pre>
   </div>
 </section>
@@ -1373,11 +1414,11 @@ On small alerts, the title is optional, the content is mandatory.</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-vgagihwpppmisgkz">
+          aria-controls="accordion-ukwydfkzxoukxeof">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-vgagihwpppmisgkz">
+  <div class="fr-collapse" id="accordion-ukwydfkzxoukxeof">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Alerte refermable de type erreur&#x27;, &#x27;type&#x27;: &#x27;error&#x27;, &#x27;content&#x27;: &#x27;Cliquer sur la croix pour fermer l’alerte.&#x27;, &#x27;heading_tag&#x27;: &#x27;h3&#x27;, &#x27;is_collapsible&#x27;: True}</pre>
   </div>
 </section>
@@ -1425,11 +1466,11 @@ On small alerts, the title is optional, the content is mandatory.</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-qesuoleehaifjpkz">
+          aria-controls="accordion-rxcybrocvwvldfxb">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-qesuoleehaifjpkz">
+  <div class="fr-collapse" id="accordion-rxcybrocvwvldfxb">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Alerte non-refermable de type info&#x27;, &#x27;type&#x27;: &#x27;info&#x27;, &#x27;content&#x27;: &#x27;Cette alerte n’a pas de croix de fermeture.&#x27;, &#x27;heading_tag&#x27;: &#x27;h3&#x27;}</pre>
   </div>
 </section>
@@ -1471,11 +1512,11 @@ On small alerts, the title is optional, the content is mandatory.</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-nwkneytivcerbpub">
+          aria-controls="accordion-bwuxqmzmklmmqfdo">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-nwkneytivcerbpub">
+  <div class="fr-collapse" id="accordion-bwuxqmzmklmmqfdo">
     <pre class="dsfr-code">{&#x27;type&#x27;: &#x27;warning&#x27;, &#x27;heading_tag&#x27;: &#x27;h3&#x27;, &#x27;title&#x27;: &#x27;Alerte medium sans contenu&#x27;}</pre>
   </div>
 </section>
@@ -1513,11 +1554,11 @@ On small alerts, the title is optional, the content is mandatory.</p>
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-lhmfgsnvnztbsaaq">
+          aria-controls="accordion-hzzhmkqtotkfzyqc">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-lhmfgsnvnztbsaaq">
+  <div class="fr-collapse" id="accordion-hzzhmkqtotkfzyqc">
     <pre class="dsfr-code">{&#x27;type&#x27;: &#x27;warning&#x27;, &#x27;content&#x27;: &#x27;Petite alerte sans titre.&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-alert--sm&#x27;}</pre>
   </div>
 </section>

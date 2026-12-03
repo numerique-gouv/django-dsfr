@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-nuzqiooguxiyeufj">
+          aria-controls="breadcrumb-mnmeezwvzukvdgyg">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-nuzqiooguxiyeufj">
+  <div class="fr-collapse" id="breadcrumb-mnmeezwvzukvdgyg">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -766,8 +807,8 @@
         
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-ejzrphozoefujvnr-title">
-  <p class="fr-summary__title" id="fr-summary-ejzrphozoefujvnr-title">
+     aria-labelledby="fr-summary-vovjptvwmctkysqc-title">
+  <p class="fr-summary__title" id="fr-summary-vovjptvwmctkysqc-title">
   Sommaire
   </p>
   <ol class="fr-summary__list">
@@ -844,14 +885,14 @@ en appelant la balise <code>{% load dsfr_tags %}</code> en haut de vos fichiers.
 <p>Dans le répertoire de votre application, créez le ficher <code>&lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html</code>
 avec le contenu suivant :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="x">&lt;!-- &lt;votre_app&gt;/templates/&lt;votre_app&gt;/base.html --&gt;</span>
-<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">&quot;dsfr/base.html&quot;</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">extends</span> <span class="s2">"dsfr/base.html"</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">header</span> <span class="cp">%}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;&lt;votre_app&gt;/blocks/header.html&quot;</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"&lt;votre_app&gt;/blocks/header.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">header</span> <span class="cp">%}</span>
 
 <span class="cp">{%</span> <span class="k">block</span> <span class="nv">footer</span> <span class="cp">%}</span>
-<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">&quot;&lt;votre_app&gt;/blocks/footer.html&quot;</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{%</span> <span class="k">include</span> <span class="s2">"&lt;votre_app&gt;/blocks/footer.html"</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">endblock</span> <span class="nv">footer</span> <span class="cp">%}</span>
 </code></pre></div>
 
@@ -881,10 +922,10 @@ dans l’<a href="https://docs.djangoproject.com/fr/5.0/ref/contrib/admin/">admi
 <div class="dsfr-code"><pre><span></span><code><span class="n">TEMPLATES</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
         <span class="p">[</span><span class="o">...</span><span class="p">]</span>
-        <span class="s2">&quot;OPTIONS&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;context_processors&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"OPTIONS"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"context_processors"</span><span class="p">:</span> <span class="p">[</span>
                 <span class="p">[</span><span class="o">...</span><span class="p">]</span>
-                <span class="s2">&quot;dsfr.context_processors.site_config&quot;</span><span class="p">,</span>
+                <span class="s2">"dsfr.context_processors.site_config"</span><span class="p">,</span>
             <span class="p">],</span>
         <span class="p">},</span>
     <span class="p">},</span>

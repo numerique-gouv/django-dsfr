@@ -155,6 +155,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -738,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-rnwenykseyqahemp">
+          aria-controls="breadcrumb-yhyicsmnzwdegfbw">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-rnwenykseyqahemp">
+  <div class="fr-collapse" id="breadcrumb-yhyicsmnzwdegfbw">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -766,14 +807,20 @@
         
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-nfuauzzihripdbkx-title">
-  <p class="fr-summary__title" id="fr-summary-nfuauzzihripdbkx-title">
+     aria-labelledby="fr-summary-jzapxeqcfuqiysdl-title">
+  <p class="fr-summary__title" id="fr-summary-jzapxeqcfuqiysdl-title">
   Sommaire
   </p>
   <ol class="fr-summary__list">
     
       <li>
   <a class="fr-summary__link" href="#rester-en-contact-avec-lequipe">Rester en contact avec l&#x27;équipe</a>
+  
+</li>
+
+    
+      <li>
+  <a class="fr-summary__link" href="#prerequis">Prérequis</a>
   
 </li>
 
@@ -827,6 +874,12 @@
 
     
       <li>
+  <a class="fr-summary__link" href="#temporisation-des-mises-a-jour">Temporisation des mises à jour</a>
+  
+</li>
+
+    
+      <li>
   <a class="fr-summary__link" href="#mise-a-jour-de-la-documentation">Mise à jour de la documentation</a>
   
 </li>
@@ -841,6 +894,11 @@
   <h2 id="rester-en-contact-avec-lequipe">Rester en contact avec l'équipe</h2>
 <p>Pour toute question relative à django-dsfr, n'hésitez pas à passer sur
 <a href="https://mattermost.incubateur.net/betagouv/channels/django-dsfr">le canal Mattermost du projet</a>.</p>
+<h2 id="prerequis">Prérequis</h2>
+<ul>
+<li><a href="https://docs.astral.sh/uv/">uv</a> <strong>0.9.17 ou plus récent</strong>
+(nécessaire pour le <code>exclude-newer</code> dans le <code>pyproject.toml</code>, cf. plus bas)</li>
+</ul>
 <h2 id="installation-en-local">Installation en local</h2>
 <p>L’installation a été testée sur Ubuntu 24.04 avec Python 3.10 et uv installé.</p>
 <ul>
@@ -900,9 +958,9 @@ faire ceci :</p>
 </code></pre></div>
 
 <p>Une vérification automatique est faite via des <em>pre-commit hooks</em>, qui ont
-normalement été installés via le <code>just init</code>.</p>
+normalement été installés via le <code>just init</code>, via l’outil <a href="https://prek.j178.dev/">prek</a>.</p>
 <p>Il est possible de les mettre à jour avec la commande :</p>
-<div class="dsfr-code"><pre><span></span><code>pre-commit<span class="w"> </span>update
+<div class="dsfr-code"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>update
 </code></pre></div>
 
 <h2 id="workflow-avec-les-mainteneurs">Workflow avec les mainteneurs</h2>
@@ -954,11 +1012,13 @@ dans le fichier <code>dsfr/checksums</code>.</p>
 just prepare_release {major|minor|patch}</code></p>
 </li>
 </ol>
-<p>Cette commande crée une nouvelle branche <code>release/&lt;nouvelle version&gt;</code> à partir de laquelle il faut ouvrir une nouvelle PR et la merger.</p>
+<p>Cette commande crée une nouvelle branche <code>release/&lt;nouvelle version&gt;</code> à partir
+   de laquelle il faut ouvrir une nouvelle PR et la merger.</p>
 <ol>
 <li>Créer et publier la release Github depuis
   <a href="https://github.com/numerique-gouv/django-dsfr/releases/new">cet écran</a> :<ul>
-<li>Créer un nouveau git tag <code>v&lt;nouvelle version&gt;</code> où <code>&lt;nouvelle version&gt;</code> correspond à la nouvelle version généré par la commande de l'étape précédente</li>
+<li>Créer un nouveau git tag <code>v&lt;nouvelle version&gt;</code> où <code>&lt;nouvelle version&gt;</code>
+correspond à la nouvelle version généré par la commande de l'étape précédente</li>
 <li>Vérifier le changelog généré ;</li>
 <li>Publier la release.</li>
 </ul>
@@ -971,6 +1031,24 @@ correctement :<ul>
 </ul>
 </li>
 </ol>
+<h2 id="temporisation-des-mises-a-jour">Temporisation des mises à jour</h2>
+<p>Afin de réduire l'exposition aux attaques ciblant la chaîne logistique
+(supply-chain attacks), les versions de paquets publiées il y a moins de 7 jours
+sont ignorées :</p>
+<ul>
+<li><code>uv</code> : <code>exclude-newer = "7 days"</code> est déclaré dans la section <code>[tool.uv]</code> du
+fichier <code>pyproject.toml</code>. Cela s'applique à toute opération de résolution
+(uv lock, uv add, « just upgrade », etc.)</li>
+<li><code>prek</code> : la commande <code>just upgrade</code> exécute <code>prek update --cooldown-days 7</code> ;
+par conséquent, les révisions des « hooks » ne sont mises à jour vers de
+nouvelles versions que si celles-ci ont au moins 7 jours d'ancienneté.</li>
+</ul>
+<p>Si vous avez besoin en urgence d’une version plus récente
+(par exemple, pour un correctif de sécurité), passez outre la limite pour ce
+paquet uniquement ; par exemple :</p>
+<div class="dsfr-code"><pre><span></span><code>uv<span class="w"> </span>lock<span class="w"> </span>--upgrade-package<span class="w"> </span>django<span class="w"> </span>--exclude-newer-package<span class="w"> </span><span class="nv">django</span><span class="o">=</span><span class="m">2026</span>-10-07
+</code></pre></div>
+
 <h2 id="mise-a-jour-de-la-documentation">Mise à jour de la documentation</h2>
 <p>De la même manière, lorsqu’une PR est mergée dans la branche <code>main</code>,
 une tâche Github Actions

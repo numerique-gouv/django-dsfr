@@ -149,6 +149,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -732,10 +773,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-vggsjqavqqqutlmq">
+          aria-controls="breadcrumb-bllttadaabprdmpi">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-vggsjqavqqqutlmq">
+  <div class="fr-collapse" id="breadcrumb-bllttadaabprdmpi">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -812,13 +853,13 @@ templates Django, soit en passant directement les paramètres, soit en les passa
 depuis la vue via un dictionnaire.</p>
 <p>Par exemple, il est possible de créer un bouton soit en passant directement les
 paramètres :</p>
-<div class="dsfr-code"><pre><span></span><code><span class="cp">{%</span> <span class="k">dsfr_button</span> <span class="nv">label</span><span class="o">=</span><span class="s2">&quot;Bouton principal&quot;</span> <span class="nv">onclick</span><span class="o">=</span><span class="s2">&quot;alert(&#39;Vous avez cliqué sur le bouton principal&#39;)&quot;</span> <span class="cp">%}</span>
+<div class="dsfr-code"><pre><span></span><code><span class="cp">{%</span> <span class="k">dsfr_button</span> <span class="nv">label</span><span class="o">=</span><span class="s2">"Bouton principal"</span> <span class="nv">onclick</span><span class="o">=</span><span class="s2">"alert('Vous avez cliqué sur le bouton principal')"</span> <span class="cp">%}</span>
 </code></pre></div>
 
 <p>Soit en définissant un dictionnaire dans la vue :</p>
-<div class="dsfr-code"><pre><span></span><code><span class="n">context</span><span class="p">[</span><span class="s2">&quot;data_dict&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Bouton principal&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;onclick&quot;</span><span class="p">:</span> <span class="s2">&quot;alert(&#39;Vous avez cliqué sur le bouton principal&#39;)&quot;</span><span class="p">,</span>
+<div class="dsfr-code"><pre><span></span><code><span class="n">context</span><span class="p">[</span><span class="s2">"data_dict"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Bouton principal"</span><span class="p">,</span>
+    <span class="s2">"onclick"</span><span class="p">:</span> <span class="s2">"alert('Vous avez cliqué sur le bouton principal')"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -831,7 +872,7 @@ possible d’utiliser directement l’ensemble du système de design de l’Éta
 utilisant directement le code HTML tel que défini dans la documentation
 officielle :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span>
-  <span class="na">class</span><span class="o">=</span><span class="s">&quot;fr-btn&quot;</span> <span class="na">onclick</span><span class="o">=</span><span class="s">&quot;alert(&#39;Vous avez cliqué sur le bouton principal&#39;)&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="p">&gt;</span>
+  <span class="na">class</span><span class="o">=</span><span class="s">"fr-btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="s">"alert('Vous avez cliqué sur le bouton principal')"</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>
   Bouton principal
 <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </code></pre></div>

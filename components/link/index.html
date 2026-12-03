@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-ixtepepvzmjyvcxl">
+          aria-controls="breadcrumb-ueutkukhxhlpqthj">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-ixtepepvzmjyvcxl">
+  <div class="fr-collapse" id="breadcrumb-ueutkukhxhlpqthj">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-gojctuywmwuuvpsv-wrapper"
+            aria-controls="fr-sidemenu-wjsqarnrzgyqumen-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-gojctuywmwuuvpsv-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-wjsqarnrzgyqumen-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-gojctuywmwuuvpsv-item-2">
+                      aria-controls="fr-sidemenu-wjsqarnrzgyqumen-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-gojctuywmwuuvpsv-item-2">
+                   id="fr-sidemenu-wjsqarnrzgyqumen-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1279,10 +1320,10 @@
       </h2>
       <p>Returns a link item. Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;URL of the link item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Label of the link item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;is_external&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Indicate if the link is external&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with names of extra classes&quot;</span>
+    <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"URL of the link item"</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Label of the link item"</span><span class="p">,</span>
+    <span class="s2">"is_external"</span><span class="p">:</span> <span class="s2">"(Optional) Indicate if the link is external"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) string with names of extra classes"</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1318,11 +1359,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-qerytmbkgzamwaig">
+          aria-controls="accordion-hcrubaxveacvthcb">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-qerytmbkgzamwaig">
+  <div class="fr-collapse" id="accordion-hcrubaxveacvthcb">
     <pre class="dsfr-code">{&#x27;url&#x27;: &#x27;/django-dsfr/components/link/&#x27;, &#x27;label&#x27;: &#x27;Lien interne&#x27;}</pre>
   </div>
 </section>
@@ -1357,11 +1398,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-iuwidjoacbyygdjh">
+          aria-controls="accordion-geielbmrpkvqocfm">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-iuwidjoacbyygdjh">
+  <div class="fr-collapse" id="accordion-geielbmrpkvqocfm">
     <pre class="dsfr-code">{&#x27;url&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;label&#x27;: &#x27;Lien externe, large&#x27;, &#x27;is_external&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-link--lg&#x27;}</pre>
   </div>
 </section>
@@ -1398,11 +1439,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-fvxreyuptvxtsjiv">
+          aria-controls="accordion-kglnzixjixwvsaic">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-fvxreyuptvxtsjiv">
+  <div class="fr-collapse" id="accordion-kglnzixjixwvsaic">
     <pre class="dsfr-code">{&#x27;url&#x27;: &#x27;/django-dsfr/components/link/&#x27;, &#x27;label&#x27;: &#x27;Petit lien interne avec flèche&#x27;, &#x27;is_external&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-icon-arrow-right-line fr-link--icon-right fr-link--sm&#x27;}</pre>
   </div>
 </section>
@@ -1437,11 +1478,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-qucacpcyurfzqijl">
+          aria-controls="accordion-gmwucgztptsukhzf">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-qucacpcyurfzqijl">
+  <div class="fr-collapse" id="accordion-gmwucgztptsukhzf">
     <pre class="dsfr-code">{&#x27;url&#x27;: &#x27;/django-dsfr/components/link/&#x27;, &#x27;label&#x27;: &#x27;Lien de téléchargement&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-link--download&#x27;}</pre>
   </div>
 </section>

@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-qcyvtvcuavhrgkbg">
+          aria-controls="breadcrumb-xvqdyswoonrhjnss">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-qcyvtvcuavhrgkbg">
+  <div class="fr-collapse" id="breadcrumb-xvqdyswoonrhjnss">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-naoocazizohpmlae-wrapper"
+            aria-controls="fr-sidemenu-pjshrfjhfenikbyo-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-naoocazizohpmlae-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-pjshrfjhfenikbyo-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-naoocazizohpmlae-item-2">
+                      aria-controls="fr-sidemenu-pjshrfjhfenikbyo-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-naoocazizohpmlae-item-2">
+                   id="fr-sidemenu-pjshrfjhfenikbyo-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1280,14 +1321,14 @@
       <p>Returns a input item. Prefer the use of an actual form (see documentation)</p>
 <p>Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;The unique html id of the input item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Label of the input item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Type of the input item (default: &#39;text&#39;)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;onchange&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Action that happens when the input is changed&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Value of the input item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Minimum value of the input item (for type=&#39;date&#39;)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Maximum value of the input item (for type=&#39;date&#39;)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with names of extra classes&quot;</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"The unique html id of the input item"</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Label of the input item"</span><span class="p">,</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Type of the input item (default: 'text')"</span><span class="p">,</span>
+    <span class="s2">"onchange"</span><span class="p">:</span> <span class="s2">"(Optional) Action that happens when the input is changed"</span><span class="p">,</span>
+    <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"(Optional) Value of the input item"</span><span class="p">,</span>
+    <span class="s2">"min"</span><span class="p">:</span> <span class="s2">"(Optional) Minimum value of the input item (for type='date')"</span><span class="p">,</span>
+    <span class="s2">"max"</span><span class="p">:</span> <span class="s2">"(Optional) Maximum value of the input item (for type='date')"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) string with names of extra classes"</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1316,11 +1357,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-srhswufhlctcayyi">
+          aria-controls="accordion-adtezxvcvfccdydj">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-srhswufhlctcayyi">
+  <div class="fr-collapse" id="accordion-adtezxvcvfccdydj">
     <pre class="dsfr-code">{&#x27;id&#x27;: &#x27;example-input-id&#x27;, &#x27;label&#x27;: &#x27;Label du champ de saisie&#x27;, &#x27;type&#x27;: &#x27;text&#x27;, &#x27;onchange&#x27;: &#x27;alert(value)&#x27;, &#x27;value&#x27;: &#x27;(Optionnel) valeur du champ de saisie&#x27;}</pre>
   </div>
 </section>
@@ -1361,11 +1402,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-lzjxmistrxqpnpng">
+          aria-controls="accordion-tzdrqnjhearxpnxh">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-lzjxmistrxqpnpng">
+  <div class="fr-collapse" id="accordion-tzdrqnjhearxpnxh">
     <pre class="dsfr-code">{&#x27;label&#x27;: &#x27;Champ de saisie de date&#x27;, &#x27;type&#x27;: &#x27;date&#x27;, &#x27;onchange&#x27;: &#x27;alert(value)&#x27;, &#x27;value&#x27;: &#x27;2021-09-16&#x27;, &#x27;min&#x27;: &#x27;2021-09-04&#x27;, &#x27;max&#x27;: &#x27;2021-09-23&#x27;}</pre>
   </div>
 </section>
@@ -1376,13 +1417,13 @@
           </div>
           
             <div class="fr-input-group ">
-  <label class="fr-label" for="input-yttdluizzmqclswz">
+  <label class="fr-label" for="input-zvufvlmeeysdrtue">
     Champ de saisie de date
   </label>
   <input class="fr-input"
          type="date"
-         id="input-yttdluizzmqclswz"
-         name="input-yttdluizzmqclswz"
+         id="input-zvufvlmeeysdrtue"
+         name="input-zvufvlmeeysdrtue"
          onchange="alert(value)"
          value="2021-09-16"
          min="2021-09-04"

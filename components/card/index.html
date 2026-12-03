@@ -165,6 +165,47 @@
     </button>
   </li>
   
+    <li>
+      
+<div class="fr-translate fr-nav">
+  
+  
+  
+  <div class="fr-nav__item">
+    
+    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+            aria-controls="translate-menu"
+            aria-expanded="false"
+            title="Sélectionner une langue">
+      FR
+      <span class="fr-hidden-lg"> - Français</span>
+    </button>
+    <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
+      <ul class="fr-menu__list">
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="en"
+               lang="en"
+               href="#"
+               >EN - English</a>
+          </li>
+        
+          <li>
+            <a class="fr-translate__language fr-nav__link"
+               hreflang="fr"
+               lang="fr"
+               href="#"
+               aria-current="true">FR - français</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+    </li>
+  
 
                 </ul>
               </div>
@@ -748,10 +789,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-fahdjpnyohcylpmr">
+          aria-controls="breadcrumb-clpelvafxqcvmszo">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-fahdjpnyohcylpmr">
+  <div class="fr-collapse" id="breadcrumb-clpelvafxqcvmszo">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -781,13 +822,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-hhszezuejzfdwthy-wrapper"
+            aria-controls="fr-sidemenu-khqutmhhcuuvbapm-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-hhszezuejzfdwthy-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-khqutmhhcuuvbapm-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -807,11 +848,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-hhszezuejzfdwthy-item-2">
+                      aria-controls="fr-sidemenu-khqutmhhcuuvbapm-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-hhszezuejzfdwthy-item-2">
+                   id="fr-sidemenu-khqutmhhcuuvbapm-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1279,23 +1320,23 @@
       </h2>
       <p>Returns a card item. Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Title of the card item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;heading_tag&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) Heading tag for the title (h2, etc. Default: p)&quot;</span>
-    <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Text of the card item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;image_url&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) url of the image&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;image_alt&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) alt text of the image&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ratio_class&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with the name of a ratio class for the image&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;media_badges&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) list of badges for the media area (similar to a badge_group tag)&quot;</span>
-    <span class="s2">&quot;new_tab&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) if True, forces links to open in a new tab&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) link of the card item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;enlarge_link&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) boolean. If true (default), the link covers the whole card&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;extra_classes&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) string with names of extra classes&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;top_detail&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) dict with a top detail content and optional tags or badges&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;bottom_detail&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) a detail string and optional icon&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;call_to_action&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) a list of buttons or links at the bottom of the card,</span>
-    <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) id of the tile item&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;title_max_length&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) max length of the card title (default: 100)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;description_max_length&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) max length of the card description (default: 200)&quot;</span><span class="p">,</span>
+    <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Title of the card item"</span><span class="p">,</span>
+    <span class="s2">"heading_tag"</span><span class="p">:</span> <span class="s2">"(Optional) Heading tag for the title (h2, etc. Default: p)"</span>
+    <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Text of the card item"</span><span class="p">,</span>
+    <span class="s2">"image_url"</span><span class="p">:</span> <span class="s2">"(Optional) url of the image"</span><span class="p">,</span>
+    <span class="s2">"image_alt"</span><span class="p">:</span> <span class="s2">"(Optional) alt text of the image"</span><span class="p">,</span>
+    <span class="s2">"ratio_class"</span><span class="p">:</span> <span class="s2">"(Optional) string with the name of a ratio class for the image"</span><span class="p">,</span>
+    <span class="s2">"media_badges"</span><span class="p">:</span> <span class="s2">"(Optional) list of badges for the media area (similar to a badge_group tag)"</span>
+    <span class="s2">"new_tab"</span><span class="p">:</span> <span class="s2">"(Optional) if True, forces links to open in a new tab"</span><span class="p">,</span>
+    <span class="s2">"link"</span><span class="p">:</span> <span class="s2">"(Optional) link of the card item"</span><span class="p">,</span>
+    <span class="s2">"enlarge_link"</span><span class="p">:</span> <span class="s2">"(Optional) boolean. If true (default), the link covers the whole card"</span><span class="p">,</span>
+    <span class="s2">"extra_classes"</span><span class="p">:</span> <span class="s2">"(Optional) string with names of extra classes"</span><span class="p">,</span>
+    <span class="s2">"top_detail"</span><span class="p">:</span> <span class="s2">"(Optional) dict with a top detail content and optional tags or badges"</span><span class="p">,</span>
+    <span class="s2">"bottom_detail"</span><span class="p">:</span> <span class="s2">"(Optional) a detail string and optional icon"</span><span class="p">,</span>
+    <span class="s2">"call_to_action"</span><span class="p">:</span> <span class="s2">"(Optional) a list of buttons or links at the bottom of the card,</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"(Optional) id of the tile item"</span><span class="p">,</span>
+    <span class="s2">"title_max_length"</span><span class="p">:</span> <span class="s2">"(Optional) max length of the card title (default: 100)"</span><span class="p">,</span>
+    <span class="s2">"description_max_length"</span><span class="p">:</span> <span class="s2">"(Optional) max length of the card description (default: 200)"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1324,19 +1365,19 @@
 <p>Constants are provided for these classes in dsfr/constants.py: IMAGE_RATIOS and VIDEO_RATIOS</p>
 <p>Format of the top_detail dict (every field is optional):</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">top_detail</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;detail&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;the detail text&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;icon_class&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) an icon class (eg, fr-icon-warning-fill)&quot;</span>
+    <span class="s2">"detail"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"the detail text"</span><span class="p">,</span>
+        <span class="s2">"icon_class"</span><span class="p">:</span> <span class="s2">"(Optional) an icon class (eg, fr-icon-warning-fill)"</span>
     <span class="p">},</span>
-    <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="s2">&quot;a list of tag items (mutually exclusive with badges)&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;badges&quot;</span><span class="p">:</span> <span class="s2">&quot;a list of badge items (mutually exclusive with tags)&quot;</span>
+    <span class="s2">"tags"</span><span class="p">:</span> <span class="s2">"a list of tag items (mutually exclusive with badges)"</span><span class="p">,</span>
+    <span class="s2">"badges"</span><span class="p">:</span> <span class="s2">"a list of badge items (mutually exclusive with tags)"</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p>Format of the bottom_detail dict :</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">bottom_detail</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;the detail text&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;icon_class&quot;</span><span class="p">:</span> <span class="s2">&quot;(Optional) an icon class (eg, fr-icon-warning-fill)&quot;</span>
+    <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"the detail text"</span><span class="p">,</span>
+    <span class="s2">"icon_class"</span><span class="p">:</span> <span class="s2">"(Optional) an icon class (eg, fr-icon-warning-fill)"</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -1364,11 +1405,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-hmjnohnawfimmgin">
+          aria-controls="accordion-wlqdtehmugxrjywy">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-hmjnohnawfimmgin">
+  <div class="fr-collapse" id="accordion-wlqdtehmugxrjywy">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte basique&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True}</pre>
   </div>
 </section>
@@ -1439,11 +1480,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-rtsqugxtztjmrzqz">
+          aria-controls="accordion-zinkkykoasohbuxh">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-rtsqugxtztjmrzqz">
+  <div class="fr-collapse" id="accordion-zinkkykoasohbuxh">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur standard&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre>
   </div>
 </section>
@@ -1512,11 +1553,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-gjgfirghyznlnlas">
+          aria-controls="accordion-kaaojmkcfuxxultu">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-gjgfirghyznlnlas">
+  <div class="fr-collapse" id="accordion-kaaojmkcfuxxultu">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur tiers&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-tier&#x27;}</pre>
   </div>
 </section>
@@ -1585,11 +1626,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-atkqpyjxikxbkwyt">
+          aria-controls="accordion-ghiienptufvddftv">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-atkqpyjxikxbkwyt">
+  <div class="fr-collapse" id="accordion-ghiienptufvddftv">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur moitié&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-half&#x27;}</pre>
   </div>
 </section>
@@ -1658,11 +1699,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-gxbryltyhvwsdiad">
+          aria-controls="accordion-xqqypqctcsyeurff">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-gxbryltyhvwsdiad">
+  <div class="fr-collapse" id="accordion-xqqypqctcsyeurff">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec badge&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;media_badges&#x27;: [{&#x27;label&#x27;: &#x27;Nouveau&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-badge--new&#x27;}]}</pre>
   </div>
 </section>
@@ -1743,11 +1784,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-wxxxeoazruftfmap">
+          aria-controls="accordion-avwtdwhxufwauwra">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-wxxxeoazruftfmap">
+  <div class="fr-collapse" id="accordion-avwtdwhxufwauwra">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails d’en-tête (tags)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel) avec icône (optionnelle)&#x27;}, &#x27;tags&#x27;: [{&#x27;label&#x27;: &#x27;tag 1&#x27;}, {&#x27;label&#x27;: &#x27;tag 2&#x27;}]}}</pre>
   </div>
 </section>
@@ -1839,11 +1880,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-ydyfzfakkftnwcyt">
+          aria-controls="accordion-jtsijbtxjghaprun">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-ydyfzfakkftnwcyt">
+  <div class="fr-collapse" id="accordion-jtsijbtxjghaprun">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec image, ratio, et détails d’en-tête (badges)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;ratio_class&#x27;: &#x27;fr-ratio-1x1&#x27;, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}, &#x27;badges&#x27;: [{&#x27;label&#x27;: &#x27;Badge 1&#x27;}, {&#x27;extra_classes&#x27;: &#x27;fr-badge--warning&#x27;, &#x27;label&#x27;: &#x27;Badge 2&#x27;}]}}</pre>
   </div>
 </section>
@@ -1940,11 +1981,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-kvczqidfpfxxqwge">
+          aria-controls="accordion-sqnntpstryfgjyjf">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-kvczqidfpfxxqwge">
+  <div class="fr-collapse" id="accordion-sqnntpstryfgjyjf">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails en pied&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;bottom_detail&#x27;: {&#x27;icon&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}}</pre>
   </div>
 </section>
@@ -2013,11 +2054,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-eqsrtwdvjvbqyqom">
+          aria-controls="accordion-tqorgvfqzyikagbz">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-eqsrtwdvjvbqyqom">
+  <div class="fr-collapse" id="accordion-tqorgvfqzyikagbz">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (boutons)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;buttons&#x27;: [{&#x27;label&#x27;: &#x27;Bouton 1&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-btn--secondary&#x27;}, {&#x27;label&#x27;: &#x27;Bouton 2&#x27;}]}}</pre>
   </div>
 </section>
@@ -2115,11 +2156,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-uqeaozljdvmzvsmc">
+          aria-controls="accordion-grsrnpjfsgubzlyn">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-uqeaozljdvmzvsmc">
+  <div class="fr-collapse" id="accordion-grsrnpjfsgubzlyn">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (liens)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;links&#x27;: [{&#x27;url&#x27;: &#x27;/&#x27;, &#x27;label&#x27;: &#x27;Lien interne&#x27;}, {&#x27;url&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;label&#x27;: &#x27;Lien externe&#x27;, &#x27;is_external&#x27;: True}]}}</pre>
   </div>
 </section>
@@ -2219,11 +2260,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-miuqrrpzraqunblk">
+          aria-controls="accordion-lqmjammefekiextz">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-miuqrrpzraqunblk">
+  <div class="fr-collapse" id="accordion-lqmjammefekiextz">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec un fond gris et une ombre&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--grey fr-card--shadow&#x27;}</pre>
   </div>
 </section>
@@ -2294,11 +2335,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-ujfmpphmfrgcsqgj">
+          aria-controls="accordion-sxhyxsfhbwculeiy">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-ujfmpphmfrgcsqgj">
+  <div class="fr-collapse" id="accordion-sxhyxsfhbwculeiy">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte sans lien&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre>
   </div>
 </section>
@@ -2360,11 +2401,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-hrvlwvnyhbtrwqxk">
+          aria-controls="accordion-mndmxckaaemqqdqu">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-hrvlwvnyhbtrwqxk">
+  <div class="fr-collapse" id="accordion-mndmxckaaemqqdqu">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de titre au cas où vraiment on ait besoin d’un titre très très long tu comprends parfois ça arrive.&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;title_max_length&#x27;: 150}</pre>
   </div>
 </section>
@@ -2426,11 +2467,11 @@
   <button type="button"
           class="fr-accordion__btn"
           aria-expanded="false"
-          aria-controls="accordion-oeyoygjprmggokhj">
+          aria-controls="accordion-jdatzkamkukpzrzv">
     Données de l’exemple
   </button>
   </h3>
-  <div class="fr-collapse" id="accordion-oeyoygjprmggokhj">
+  <div class="fr-collapse" id="accordion-jdatzkamkukpzrzv">
     <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de description&#x27;, &#x27;description&#x27;: &#x27;Parce que parfois vraiment 200 (deux cents) caractères c’est trop juste pour une description complète, et que vraiment tronquer le contenu c’est horrible comme expérience utilisateur, aussi bien pour l’usager qui ne comprend rien que pour le rédacteur de contenus qui doit se restreindre.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;description_max_length&#x27;: 300}</pre>
   </div>
 </section>
