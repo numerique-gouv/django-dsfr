@@ -117,7 +117,8 @@
             
   
   <div class="fr-header__navbar">
-    <button class="fr-btn--search fr-btn"
+    <button type="button"
+            class="fr-btn--search fr-btn"
             data-fr-opened="false"
             aria-controls="modal-search"
             id="fr-btn-search-mobile"
@@ -125,7 +126,8 @@
       Rechercher
     </button>
     
-    <button class="fr-btn--menu fr-btn"
+    <button type="button"
+            class="fr-btn--menu fr-btn"
             data-fr-opened="false"
             aria-controls="fr-menu-mobile"
             id="fr-btn-menu-mobile"
@@ -158,7 +160,8 @@
                 <ul class="fr-btns-group">
                   
   <li>
-    <button class="fr-btn--display fr-btn"
+    <button type="button"
+            class="fr-btn--display fr-btn"
             aria-controls="fr-theme-modal"
             data-fr-opened="false">
       Paramètres d’affichage
@@ -166,19 +169,19 @@
   </li>
   
     <li>
-      
 <div class="fr-translate fr-nav">
   
   
   
   <div class="fr-nav__item">
     
-    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+    <button type="button"
+            class="fr-translate__btn fr-btn fr-btn--tertiary"
             aria-controls="translate-menu"
             aria-expanded="false"
             title="Sélectionner une langue">
       FR
-      <span class="fr-hidden-lg"> - Français</span>
+      <span class="fr-hidden-lg">- Français</span>
     </button>
     <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
       <ul class="fr-menu__list">
@@ -203,8 +206,7 @@
     </div>
   </div>
 </div>
-
-    </li>
+</li>
   
 
                 </ul>
@@ -215,24 +217,21 @@
   <div class="fr-header__search fr-modal" id="modal-search">
     <div class="fr-container fr-container-lg--fluid">
       
-      <button class="fr-btn--close fr-btn"
+      <button type="button"
+              class="fr-btn--close fr-btn"
               aria-controls="modal-search"
               title="Fermer">
         Fermer
       </button>
       <form action="/django-dsfr/search/" method="get">
         <div class="fr-search-bar" id="search-bar" role="search">
-          <label class="fr-label" for="query">
-            Rechercher
-          </label>
+          <label class="fr-label" for="query">Rechercher</label>
           <input class="fr-input"
                  placeholder="Rechercher"
                  type="search"
                  id="query"
                  name="q">
-          <button class="fr-btn" title="Rechercher">
-            Rechercher
-          </button>
+          <button type="submit" class="fr-btn" title="Rechercher">Rechercher</button>
         </div>
       </form>
     </div>
@@ -254,8 +253,7 @@
             aria-controls="fr-menu-mobile">
       Fermer
     </button>
-    <div class="fr-header__menu-links">
-    </div>
+    <div class="fr-header__menu-links"></div>
     
     <nav role="navigation"
          class="fr-nav"
@@ -270,7 +268,8 @@
              >Accueil</a>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-doc"
                   >
@@ -303,7 +302,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="mega-menu-components"
                   aria-current="true">
@@ -313,16 +313,16 @@
                id="mega-menu-components"
                tabindex="-1">
             <div class="fr-container fr-container--fluid fr-container-lg">
-              <button class="fr-link--close fr-link" aria-controls="mega-menu-components">
+              <button type="button"
+                      class="fr-link--close fr-link"
+                      aria-controls="mega-menu-components">
                 Fermer
               </button>
               
               <div class="fr-grid-row fr-grid-row-lg--gutters">
                 <div class="fr-col-12 fr-col-lg-8 fr-col-offset-lg-4--right">
                   <div class="fr-mega-menu__leader">
-                    <h2 class="fr-h4 fr-mb-2v">
-                      Composants
-                    </h2>
+                    <h2 class="fr-h4 fr-mb-2v">Composants</h2>
                     <a class="fr-link fr-fi-arrow-right-line fr-link--icon-right fr-link--align-on-content"
                        href="/django-dsfr/components/">Voir la documentation</a>
                   </div>
@@ -688,7 +688,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-forms"
                   >
@@ -721,7 +722,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-resources"
                   >
@@ -789,10 +791,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-clpelvafxqcvmszo">
+          aria-controls="breadcrumb-amiiihfooriqrgkh">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-clpelvafxqcvmszo">
+  <div class="fr-collapse" id="breadcrumb-amiiihfooriqrgkh">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -814,7 +816,6 @@
         
   <div class="fr-grid-row fr-grid-row--gutters fr-b__two-col">
     <div class="fr-col-12 fr-col-md-4">
-      
 
 <nav role="navigation"
      class="fr-sidemenu"
@@ -822,13 +823,13 @@
   <div class="fr-sidemenu__inner">
     <button type="button"
             class="fr-sidemenu__btn"
-            aria-controls="fr-sidemenu-khqutmhhcuuvbapm-wrapper"
+            aria-controls="fr-sidemenu-xvemasdklmwsoflo-wrapper"
             aria-expanded="false">
       
         Dans cette rubrique
       
     </button>
-    <div class="fr-collapse" id="fr-sidemenu-khqutmhhcuuvbapm-wrapper">
+    <div class="fr-collapse" id="fr-sidemenu-xvemasdklmwsoflo-wrapper">
       
       <ul class="fr-sidemenu__list">
         
@@ -848,11 +849,11 @@
               <button type="button"
                       class="fr-sidemenu__btn"
                       aria-expanded="true"
-                      aria-controls="fr-sidemenu-khqutmhhcuuvbapm-item-2">
+                      aria-controls="fr-sidemenu-xvemasdklmwsoflo-item-2">
                 Composants implémentés
               </button>
               <div class="fr-collapse"
-                   id="fr-sidemenu-khqutmhhcuuvbapm-item-2">
+                   id="fr-sidemenu-xvemasdklmwsoflo-item-2">
                 <ul class="fr-sidemenu__list">
                   
                     <li class="fr-sidemenu__item">
@@ -1265,12 +1266,9 @@
     </div>
   </div>
 </nav>
-
-    </div>
+</div>
     <div class="fr-col-12 fr-col-md-8 fr-py-2w">
-      <h1>
-        Carte
-      </h1>
+      <h1>Carte</h1>
       <ul>
         
           <li>
@@ -1315,9 +1313,7 @@
           </li>
         
       </ul>
-      <h2>
-        Documentation du tag
-      </h2>
+      <h2>Documentation du tag</h2>
       <p>Returns a card item. Takes a dict as parameter, with the following structure:</p>
 <div class="dsfr-code"><pre><span></span><code><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Title of the card item"</span><span class="p">,</span>
@@ -1386,63 +1382,51 @@
 <p><strong>Usage</strong>:
     <code>{% dsfr_card data_dict %}</code></p>
       
-        <h2>
-          Exemples
-        </h2>
+        <h2>Exemples</h2>
         
-          <h3 class="fr-mt-3w">
-            Exemple 1
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 1</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-wlqdtehmugxrjywy">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-aukuysferhxosark">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-wlqdtehmugxrjywy">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte basique&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-aukuysferhxosark"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte basique&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte basique - Ouvre une nouvelle fenêtre">
-          Carte basique
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte basique - Ouvre une nouvelle fenêtre">
+            Carte basique
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre
                     à environ cinq lignes dans le mode vertical, et deux en horizontal.
-    …
-      </p>
+    …</p>
       
       
     </div>
@@ -1459,64 +1443,53 @@
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 2
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 2</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-zinkkykoasohbuxh">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-yrrutncksejusotk">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-zinkkykoasohbuxh">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur standard&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-yrrutncksejusotk"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur standard&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-enlarge-link fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte horizontale, largeur standard - Ouvre une nouvelle fenêtre">
-          Carte horizontale, largeur standard
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte horizontale, largeur standard - Ouvre une nouvelle fenêtre">
+            Carte horizontale, largeur standard
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre
                     à environ deux lignes dans le mode horizontal, et cinq en vertical.
-    …
-      </p>
+    …</p>
       
       
     </div>
@@ -1533,63 +1506,52 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 3
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 3</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-kaaojmkcfuxxultu">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-hcqmdgssxeotxcnh">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-kaaojmkcfuxxultu">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur tiers&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-tier&#x27;}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-hcqmdgssxeotxcnh"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur tiers&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-tier&#x27;}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-enlarge-link fr-card--horizontal fr-card--horizontal-tier"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte horizontale, largeur tiers - Ouvre une nouvelle fenêtre">
-          Carte horizontale, largeur tiers
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte horizontale, largeur tiers - Ouvre une nouvelle fenêtre">
+            Carte horizontale, largeur tiers
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre
                     à environ deux lignes dans le mode horizontal, et cinq en vertical.
-    …
-      </p>
+    …</p>
       
       
     </div>
@@ -1606,63 +1568,52 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 4
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 4</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-ghiienptufvddftv">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-jnryjtevffjjdadv">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-ghiienptufvddftv">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur moitié&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-half&#x27;}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-jnryjtevffjjdadv"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale, largeur moitié&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ deux lignes dans le mode horizontal, et cinq en vertical.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal fr-card--horizontal-half&#x27;}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-enlarge-link fr-card--horizontal fr-card--horizontal-half"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte horizontale, largeur moitié - Ouvre une nouvelle fenêtre">
-          Carte horizontale, largeur moitié
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte horizontale, largeur moitié - Ouvre une nouvelle fenêtre">
+            Carte horizontale, largeur moitié
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre
                     à environ deux lignes dans le mode horizontal, et cinq en vertical.
-    …
-      </p>
+    …</p>
       
       
     </div>
@@ -1679,63 +1630,52 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 5
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 5</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-xqqypqctcsyeurff">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-kqaanfcqgzwbstcs">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-xqqypqctcsyeurff">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec badge&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;media_badges&#x27;: [{&#x27;label&#x27;: &#x27;Nouveau&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-badge--new&#x27;}]}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-kqaanfcqgzwbstcs"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec badge&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;media_badges&#x27;: [{&#x27;label&#x27;: &#x27;Nouveau&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-badge--new&#x27;}]}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte avec badge - Ouvre une nouvelle fenêtre">
-          Carte avec badge
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte avec badge - Ouvre une nouvelle fenêtre">
+            Carte avec badge
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
       
     </div>
@@ -1751,96 +1691,77 @@
       
         <ul class="fr-badges-group">
           
-            <li>
-              <p class="fr-badge fr-badge--new">
-  Nouveau
-</p>
-
-            </li>
+            <li><p class="fr-badge fr-badge--new">Nouveau</p>
+</li>
           
         </ul>
       
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 6
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 6</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-avwtdwhxufwauwra">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-lgbcyazwejfpzaow">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-avwtdwhxufwauwra">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails d’en-tête (tags)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel) avec icône (optionnelle)&#x27;}, &#x27;tags&#x27;: [{&#x27;label&#x27;: &#x27;tag 1&#x27;}, {&#x27;label&#x27;: &#x27;tag 2&#x27;}]}}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-lgbcyazwejfpzaow"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails d’en-tête (tags)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel) avec icône (optionnelle)&#x27;}, &#x27;tags&#x27;: [{&#x27;label&#x27;: &#x27;tag 1&#x27;}, {&#x27;label&#x27;: &#x27;tag 2&#x27;}]}}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte avec détails d’en-tête (tags) - Ouvre une nouvelle fenêtre">
-          Carte avec détails d’en-tête (tags)
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte avec détails d’en-tête (tags) - Ouvre une nouvelle fenêtre">
+            Carte avec détails d’en-tête (tags)
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
         <div class="fr-card__start">
           
             <ul class="fr-tags-group">
               
                 <li>
-                  
 
 <p class="fr-tag">tag 1</p>
 
-
-                </li>
+</li>
               
                 <li>
-                  
 
 <p class="fr-tag">tag 2</p>
 
-
-                </li>
+</li>
               
             </ul>
           
@@ -1859,82 +1780,63 @@
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 7
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 7</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-jtsijbtxjghaprun">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-egtocwtmdwqjxare">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-jtsijbtxjghaprun">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec image, ratio, et détails d’en-tête (badges)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;ratio_class&#x27;: &#x27;fr-ratio-1x1&#x27;, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}, &#x27;badges&#x27;: [{&#x27;label&#x27;: &#x27;Badge 1&#x27;}, {&#x27;extra_classes&#x27;: &#x27;fr-badge--warning&#x27;, &#x27;label&#x27;: &#x27;Badge 2&#x27;}]}}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-egtocwtmdwqjxare"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec image, ratio, et détails d’en-tête (badges)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;ratio_class&#x27;: &#x27;fr-ratio-1x1&#x27;, &#x27;top_detail&#x27;: {&#x27;detail&#x27;: {&#x27;icon_class&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}, &#x27;badges&#x27;: [{&#x27;label&#x27;: &#x27;Badge 1&#x27;}, {&#x27;extra_classes&#x27;: &#x27;fr-badge--warning&#x27;, &#x27;label&#x27;: &#x27;Badge 2&#x27;}]}}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte avec image, ratio, et détails d’en-tête (badges) - Ouvre une nouvelle fenêtre">
-          Carte avec image, ratio, et détails d’en-tête (badges)
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte avec image, ratio, et détails d’en-tête (badges) - Ouvre une nouvelle fenêtre">
+            Carte avec image, ratio, et détails d’en-tête (badges)
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
         <div class="fr-card__start">
           
             <ul class="fr-badges-group">
               
-                <li>
-                  <p class="fr-badge">
-  Badge 1
-</p>
-
-                </li>
+                <li><p class="fr-badge">Badge 1</p>
+</li>
               
-                <li>
-                  <p class="fr-badge fr-badge--warning">
-  Badge 2
-</p>
-
-                </li>
+                <li><p class="fr-badge fr-badge--warning">Badge 2</p>
+</li>
               
             </ul>
           
@@ -1960,64 +1862,53 @@
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 8
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 8</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-sqnntpstryfgjyjf">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-grrkytmemjterpwd">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-sqnntpstryfgjyjf">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails en pied&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;bottom_detail&#x27;: {&#x27;icon&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-grrkytmemjterpwd"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec détails en pied&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;new_tab&#x27;: True, &#x27;bottom_detail&#x27;: {&#x27;icon&#x27;: &#x27;fr-icon-warning-fill&#x27;, &#x27;text&#x27;: &#x27;Détail (optionnel)&#x27;}}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte avec détails en pied - Ouvre une nouvelle fenêtre">
-          Carte avec détails en pied
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte avec détails en pied - Ouvre une nouvelle fenêtre">
+            Carte avec détails en pied
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
       
         <div class="fr-card__end">
@@ -2033,63 +1924,52 @@
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 9
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 9</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-tqorgvfqzyikagbz">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-uudvnascctbxigva">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-tqorgvfqzyikagbz">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (boutons)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;buttons&#x27;: [{&#x27;label&#x27;: &#x27;Bouton 1&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-btn--secondary&#x27;}, {&#x27;label&#x27;: &#x27;Bouton 2&#x27;}]}}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-uudvnascctbxigva"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (boutons)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;buttons&#x27;: [{&#x27;label&#x27;: &#x27;Bouton 1&#x27;, &#x27;extra_classes&#x27;: &#x27;fr-btn--secondary&#x27;}, {&#x27;label&#x27;: &#x27;Bouton 2&#x27;}]}}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte horizontale avec zone d’action (boutons) - Ouvre une nouvelle fenêtre">
-          Carte horizontale avec zone d’action (boutons)
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte horizontale avec zone d’action (boutons) - Ouvre une nouvelle fenêtre">
+            Carte horizontale avec zone d’action (boutons)
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
       
     </div>
@@ -2098,27 +1978,23 @@
         
           <ul class="fr-btns-group fr-btns-group--inline-reverse fr-btns-group--inline-lg">
             
-              <li>
-                <button class="fr-btn fr-btn--secondary"
+              <li><button class="fr-btn fr-btn--secondary"
         onclick=""
         
         type="submit"
         >
   Bouton 1
 </button>
-
-              </li>
+</li>
             
-              <li>
-                <button class="fr-btn"
+              <li><button class="fr-btn"
         onclick=""
         
         type="submit"
         >
   Bouton 2
 </button>
-
-              </li>
+</li>
             
           </ul>
         
@@ -2136,62 +2012,51 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 10
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 10</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-grsrnpjfsgubzlyn">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-gxsnojuhdahwgmsf">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-grsrnpjfsgubzlyn">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (liens)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;links&#x27;: [{&#x27;url&#x27;: &#x27;/&#x27;, &#x27;label&#x27;: &#x27;Lien interne&#x27;}, {&#x27;url&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;label&#x27;: &#x27;Lien externe&#x27;, &#x27;is_external&#x27;: True}]}}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-gxsnojuhdahwgmsf"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte horizontale avec zone d’action (liens)&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;call_to_action&#x27;: {&#x27;links&#x27;: [{&#x27;url&#x27;: &#x27;/&#x27;, &#x27;label&#x27;: &#x27;Lien interne&#x27;}, {&#x27;url&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;label&#x27;: &#x27;Lien externe&#x27;, &#x27;is_external&#x27;: True}]}}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte horizontale avec zone d’action (liens) - Ouvre une nouvelle fenêtre">
-          Carte horizontale avec zone d’action (liens)
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte horizontale avec zone d’action (liens) - Ouvre une nouvelle fenêtre">
+            Carte horizontale avec zone d’action (liens)
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères.
-                    
-      </p>
+                    </p>
       
       
     </div>
@@ -2201,18 +2066,15 @@
           <ul class="fr-links-group fr-links-group--inline">
             
               <li>
-                
 <a class="fr-link"
    href="/"
    >
   Lien interne
   
 </a>
-
-              </li>
+</li>
             
               <li>
-                
 <a class="fr-link fr-icon-external-link-line fr-link--icon-right"
    href="https://www.systeme-de-design.gouv.fr/"
    target="_blank" rel="noopener noreferrer">
@@ -2221,8 +2083,7 @@
     <span class="fr-sr-only">Ouvre une nouvelle fenêtre</span>
   
 </a>
-
-              </li>
+</li>
             
           </ul>
         
@@ -2240,64 +2101,53 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 11
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 11</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-lqmjammefekiextz">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-wjtzaukyefqjfrbp">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-lqmjammefekiextz">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec un fond gris et une ombre&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--grey fr-card--shadow&#x27;}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-wjtzaukyefqjfrbp"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec un fond gris et une ombre&#x27;, &#x27;description&#x27;: &#x27;Texte de la carte.\n                    Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre\n                    à environ cinq lignes dans le mode vertical, et deux en horizontal.\n                    &#x27;, &#x27;link&#x27;: &#x27;https://www.systeme-de-design.gouv.fr/&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.16x9.svg&#x27;, &#x27;new_tab&#x27;: True, &#x27;extra_classes&#x27;: &#x27;fr-card--grey fr-card--shadow&#x27;}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
                 <div class="fr-col-12 fr-col-md-6">
-                  
 
 <div class="fr-card fr-enlarge-link fr-card--grey fr-card--shadow"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        <a href="https://www.systeme-de-design.gouv.fr/"
-           target="_blank"
-           rel="noopener noreferrer" title="Carte avec un fond gris et une ombre - Ouvre une nouvelle fenêtre">
-          Carte avec un fond gris et une ombre
-        </a>
-      
+        
+          <a href="https://www.systeme-de-design.gouv.fr/"
+             target="_blank"
+             rel="noopener noreferrer" title="Carte avec un fond gris et une ombre - Ouvre une nouvelle fenêtre">
+            Carte avec un fond gris et une ombre
+          </a>
+        
       </p>
-      <p class="fr-card__desc">
-        Texte de la carte.
+      <p class="fr-card__desc">Texte de la carte.
                     Il peut prendre jusqu’à 200 caractères, ce qui devrait correspondre
                     à environ cinq lignes dans le mode vertical, et deux en horizontal.
-    …
-      </p>
+    …</p>
       
       
     </div>
@@ -2314,57 +2164,46 @@
     
   </div>
 </div>
-
-                </div>
+</div>
               </div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 12
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 12</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-sxhyxsfhbwculeiy">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-ghosnsdtejjjtwzu">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-sxhyxsfhbwculeiy">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte sans lien&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-ghosnsdtejjjtwzu"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte sans lien&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        Carte sans lien
-      
+        
+          Carte sans lien
+        
       </p>
-      <p class="fr-card__desc">
-        Peut être utile au besoin.
-      </p>
+      <p class="fr-card__desc">Peut être utile au besoin.</p>
       
       
     </div>
@@ -2381,56 +2220,45 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 13
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 13</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-mndmxckaaemqqdqu">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-flzpisdkjvbcevbo">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-mndmxckaaemqqdqu">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de titre au cas où vraiment on ait besoin d’un titre très très long tu comprends parfois ça arrive.&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;title_max_length&#x27;: 150}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-flzpisdkjvbcevbo"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de titre au cas où vraiment on ait besoin d’un titre très très long tu comprends parfois ça arrive.&#x27;, &#x27;description&#x27;: &#x27;Peut être utile au besoin.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;title_max_length&#x27;: 150}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        Carte avec longueur spéciale de titre au cas où vraiment on ait besoin d’un titre très très long tu comprends parfois ça arrive.
-      
+        
+          Carte avec longueur spéciale de titre au cas où vraiment on ait besoin d’un titre très très long tu comprends parfois ça arrive.
+        
       </p>
-      <p class="fr-card__desc">
-        Peut être utile au besoin.
-      </p>
+      <p class="fr-card__desc">Peut être utile au besoin.</p>
       
       
     </div>
@@ -2447,56 +2275,45 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
-          <h3 class="fr-mt-3w">
-            Exemple 14
-          </h3>
+          <h3 class="fr-mt-3w">Exemple 14</h3>
           <div class="fr-my-2w">
             
-            
-              
               
                 
 
 <section class="fr-accordion">
   <h3 class="fr-accordion__title">
-  <button type="button"
-          class="fr-accordion__btn"
-          aria-expanded="false"
-          aria-controls="accordion-jdatzkamkukpzrzv">
-    Données de l’exemple
-  </button>
+    <button type="button"
+            class="fr-accordion__btn"
+            aria-expanded="false"
+            aria-controls="accordion-rngmjzueutaojnzd">
+      Données de l’exemple
+    </button>
   </h3>
-  <div class="fr-collapse" id="accordion-jdatzkamkukpzrzv">
-    <pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de description&#x27;, &#x27;description&#x27;: &#x27;Parce que parfois vraiment 200 (deux cents) caractères c’est trop juste pour une description complète, et que vraiment tronquer le contenu c’est horrible comme expérience utilisateur, aussi bien pour l’usager qui ne comprend rien que pour le rédacteur de contenus qui doit se restreindre.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;description_max_length&#x27;: 300}</pre>
-  </div>
+  <div class="fr-collapse" id="accordion-rngmjzueutaojnzd"><pre class="dsfr-code">{&#x27;title&#x27;: &#x27;Carte avec longueur spéciale de description&#x27;, &#x27;description&#x27;: &#x27;Parce que parfois vraiment 200 (deux cents) caractères c’est trop juste pour une description complète, et que vraiment tronquer le contenu c’est horrible comme expérience utilisateur, aussi bien pour l’usager qui ne comprend rien que pour le rédacteur de contenus qui doit se restreindre.&#x27;, &#x27;image_url&#x27;: &#x27;/django-dsfr/static/img/placeholder.1x1.svg&#x27;, &#x27;enlarge_link&#x27;: False, &#x27;extra_classes&#x27;: &#x27;fr-card--horizontal&#x27;, &#x27;description_max_length&#x27;: 300}</pre></div>
 </section>
 
               
-            
             
           </div>
           
             
               <div class="fr-grid-row fr-grid-row--gutters">
-                
 
 <div class="fr-card fr-card--horizontal"
      >
   <div class="fr-card__body">
     <div class="fr-card__content">
       <p class="fr-card__title">
-      
-        Carte avec longueur spéciale de description
-      
+        
+          Carte avec longueur spéciale de description
+        
       </p>
-      <p class="fr-card__desc">
-        Parce que parfois vraiment 200 (deux cents) caractères c’est trop juste pour une description complète, et que vraiment tronquer le contenu c’est horrible comme expérience utilisateur, aussi bien pour l’usager qui ne comprend rien que pour le rédacteur de contenus qui doit se restreindre.
-      </p>
+      <p class="fr-card__desc">Parce que parfois vraiment 200 (deux cents) caractères c’est trop juste pour une description complète, et que vraiment tronquer le contenu c’est horrible comme expérience utilisateur, aussi bien pour l’usager qui ne comprend rien que pour le rédacteur de contenus qui doit se restreindre.</p>
       
       
     </div>
@@ -2513,8 +2330,7 @@
     
   </div>
 </div>
-
-              </div>
+</div>
             
           
         
@@ -2537,13 +2353,9 @@
         <div class="fr-col-12 fr-col-md-8">
           <div class="fr-follow__newsletter">
             <div>
-              <h2 class="fr-h5">
-                Abonnez-vous à notre lettre d’information
-              </h2>
-              <p class="fr-text--sm">
-                Nous n’avons pas de lettre d’information mais vous pouvez trouver
-                les dernières publications sur cette page.
-              </p>
+              <h2 class="fr-h5">Abonnez-vous à notre lettre d’information</h2>
+              <p class="fr-text--sm">Nous n’avons pas de lettre d’information mais vous pouvez trouver
+                les dernières publications sur cette page.</p>
             </div>
             <div class="fr-btns-group fr-btns-group--inline-md">
               
@@ -2710,7 +2522,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
           </li>
         
   <li class="fr-footer__bottom-item">
-    <button id="footer__bottom-link__parametres-affichage"
+    <button type="button"
+            id="footer__bottom-link__parametres-affichage"
             aria-controls="fr-theme-modal"
             data-fr-opened="false"
             class="fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link"
@@ -2748,16 +2561,15 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
       <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
         <div class="fr-modal__body">
           <div class="fr-modal__header">
-            <button class="fr-btn--close fr-btn"
+            <button type="button"
+                    class="fr-btn--close fr-btn"
                     aria-describedby="fr-theme-modal-title"
                     aria-controls="fr-theme-modal">
               Fermer
             </button>
           </div>
           <div class="fr-modal__content">
-            <h2 id="fr-theme-modal-title" class="fr-modal__title">
-              Paramètres d’affichage
-            </h2>
+            <h2 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d’affichage</h2>
             <div id="fr-display" class="fr-form-group fr-display">
               <div class="fr-form-group">
                 <fieldset class="fr-fieldset">
@@ -2770,9 +2582,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-light"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-light">
-                        Thème clair
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/light.svg" alt="" />
                         
@@ -2783,9 +2593,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-dark"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-dark">
-                        Thème sombre
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/dark.svg" alt="" />
                         
@@ -2799,7 +2607,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              aria-describedby="fr-radios-theme-system-hint-text" />
                       <label class="fr-label" for="fr-radios-theme-system">
                         Système
-                        <span class="fr-hint-text" id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
+                        <span class="fr-hint-text"
+                              id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
                       </label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/system.svg" alt="" />
@@ -2831,8 +2640,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
 
 
     
-  <script src="/django-dsfr/static/js/common.js">
-  </script>
+  <script src="/django-dsfr/static/js/common.js"></script>
 
   </body>
 </html>

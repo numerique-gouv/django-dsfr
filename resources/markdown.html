@@ -101,7 +101,8 @@
             
   
   <div class="fr-header__navbar">
-    <button class="fr-btn--search fr-btn"
+    <button type="button"
+            class="fr-btn--search fr-btn"
             data-fr-opened="false"
             aria-controls="modal-search"
             id="fr-btn-search-mobile"
@@ -109,7 +110,8 @@
       Rechercher
     </button>
     
-    <button class="fr-btn--menu fr-btn"
+    <button type="button"
+            class="fr-btn--menu fr-btn"
             data-fr-opened="false"
             aria-controls="fr-menu-mobile"
             id="fr-btn-menu-mobile"
@@ -142,7 +144,8 @@
                 <ul class="fr-btns-group">
                   
   <li>
-    <button class="fr-btn--display fr-btn"
+    <button type="button"
+            class="fr-btn--display fr-btn"
             aria-controls="fr-theme-modal"
             data-fr-opened="false">
       Paramètres d’affichage
@@ -150,19 +153,19 @@
   </li>
   
     <li>
-      
 <div class="fr-translate fr-nav">
   
   
   
   <div class="fr-nav__item">
     
-    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+    <button type="button"
+            class="fr-translate__btn fr-btn fr-btn--tertiary"
             aria-controls="translate-menu"
             aria-expanded="false"
             title="Sélectionner une langue">
       FR
-      <span class="fr-hidden-lg"> - Français</span>
+      <span class="fr-hidden-lg">- Français</span>
     </button>
     <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
       <ul class="fr-menu__list">
@@ -187,8 +190,7 @@
     </div>
   </div>
 </div>
-
-    </li>
+</li>
   
 
                 </ul>
@@ -199,24 +201,21 @@
   <div class="fr-header__search fr-modal" id="modal-search">
     <div class="fr-container fr-container-lg--fluid">
       
-      <button class="fr-btn--close fr-btn"
+      <button type="button"
+              class="fr-btn--close fr-btn"
               aria-controls="modal-search"
               title="Fermer">
         Fermer
       </button>
       <form action="/django-dsfr/search/" method="get">
         <div class="fr-search-bar" id="search-bar" role="search">
-          <label class="fr-label" for="query">
-            Rechercher
-          </label>
+          <label class="fr-label" for="query">Rechercher</label>
           <input class="fr-input"
                  placeholder="Rechercher"
                  type="search"
                  id="query"
                  name="q">
-          <button class="fr-btn" title="Rechercher">
-            Rechercher
-          </button>
+          <button type="submit" class="fr-btn" title="Rechercher">Rechercher</button>
         </div>
       </form>
     </div>
@@ -238,8 +237,7 @@
             aria-controls="fr-menu-mobile">
       Fermer
     </button>
-    <div class="fr-header__menu-links">
-    </div>
+    <div class="fr-header__menu-links"></div>
     
     <nav role="navigation"
          class="fr-nav"
@@ -254,7 +252,8 @@
              >Accueil</a>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-doc"
                   >
@@ -287,7 +286,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="mega-menu-components"
                   >
@@ -297,16 +297,16 @@
                id="mega-menu-components"
                tabindex="-1">
             <div class="fr-container fr-container--fluid fr-container-lg">
-              <button class="fr-link--close fr-link" aria-controls="mega-menu-components">
+              <button type="button"
+                      class="fr-link--close fr-link"
+                      aria-controls="mega-menu-components">
                 Fermer
               </button>
               
               <div class="fr-grid-row fr-grid-row-lg--gutters">
                 <div class="fr-col-12 fr-col-lg-8 fr-col-offset-lg-4--right">
                   <div class="fr-mega-menu__leader">
-                    <h2 class="fr-h4 fr-mb-2v">
-                      Composants
-                    </h2>
+                    <h2 class="fr-h4 fr-mb-2v">Composants</h2>
                     <a class="fr-link fr-fi-arrow-right-line fr-link--icon-right fr-link--align-on-content"
                        href="/django-dsfr/components/">Voir la documentation</a>
                   </div>
@@ -672,7 +672,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-forms"
                   >
@@ -705,7 +706,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-resources"
                   aria-current="true">
@@ -773,10 +775,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-ukaeherqoykfmotq">
+          aria-controls="breadcrumb-zqpewwbtugfkpqgj">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-ukaeherqoykfmotq">
+  <div class="fr-collapse" id="breadcrumb-zqpewwbtugfkpqgj">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -792,18 +794,14 @@
       
       <main id="content" role="main">
         
-  <h1>
-    Extension : rendu de Markdown
-  </h1>
+  <h1>Extension : rendu de Markdown</h1>
   <p>
     Django-DSFR inclut une extension <code>Markdown</code> qui permet de réaliser le rendu de Markdown en HTML spécialisé pour le DSFR, incluant par exemple les tableaux, des mises en exergue, etc.
   </p>
   <p>
     Ce rendu de Markdown s’effectue à l’aide du <em>template filter</em> <code>dsfr_md</code>.
   </p>
-  <h2>
-    Pré-requis
-  </h2>
+  <h2>Pré-requis</h2>
   <ul>
     <li>
       Installation d’un groupe de dépendances spécifique à cette extension via l’instruction d’installation suivante dans le <code>pyproject.toml</code> :
@@ -818,26 +816,20 @@
       </div>
     </li>
   </ul>
-  <h2>
-    Utilisation
-  </h2>
-  <p>
-    Dans un template Django :
-  </p>
+  <h2>Utilisation</h2>
+  <p>Dans un template Django :</p>
   <div class="dsfr-code">
     <pre>
 {% load dsfr_md_tags %}
 {{ mon_contenu_markdown|dsfr_md }}</pre>
   </div>
-  <h2>
-    Exemples
-  </h2>
+  <h2>Exemples</h2>
   
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-cqaqnkraxinivfoc-title">
-  <p class="fr-summary__title" id="fr-summary-cqaqnkraxinivfoc-title">
-  Sommaire
+     aria-labelledby="fr-summary-otcbpqqwnujiycve-title">
+  <p class="fr-summary__title" id="fr-summary-otcbpqqwnujiycve-title">
+    Sommaire
   </p>
   <ol class="fr-summary__list">
     
@@ -903,18 +895,12 @@
       
 
 
-  <h3 id="sample-classe-personnalisee">
-    Classe personnalisée
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-classe-personnalisee">Classe personnalisée</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>#### Titre 4 affiché comme titre 6 {: .fr-h6 }</code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -975,18 +961,12 @@
       
 
 
-  <h3 id="sample-lien-externe">
-    Lien externe
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-lien-externe">Lien externe</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>Texte contenant [un lien vers un autre site](https://www.systeme-de-design.gouv.fr/)</code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1047,20 +1027,14 @@
       
 
 
-  <h3 id="sample-mise-en-exergue">
-    Mise en exergue
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-mise-en-exergue">Mise en exergue</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>!! note &quot;&quot;
     Texte de la mise en exergue.
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1125,20 +1099,14 @@
       
 
 
-  <h3 id="sample-mise-en-avant-minimale">
-    Mise en avant minimale
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-mise-en-avant-minimale">Mise en avant minimale</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>!!! note &quot;&quot;
     Texte de la mise en avant.
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1203,20 +1171,14 @@
       
 
 
-  <h3 id="sample-mise-en-avant-avec-titre">
-    Mise en avant avec titre
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-mise-en-avant-avec-titre">Mise en avant avec titre</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>!!! note &quot;Attention !&quot;
     Texte de la mise en avant.
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1283,20 +1245,14 @@
       
 
 
-  <h3 id="sample-mise-en-avant-avec-titre-et-icone">
-    Mise en avant avec titre et icône
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-mise-en-avant-avec-titre-et-icone">Mise en avant avec titre et icône</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>!!! warning-line &quot;Attention !&quot;
     Texte de la mise en avant.
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1363,21 +1319,15 @@
       
 
 
-  <h3 id="sample-citation">
-    Citation
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-citation">Citation</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>&gt; Texte d’une citation…
 qui peut être sur plusieurs lignes.
 
 Jusqu’à la prochaine ligne vide.</code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1450,12 +1400,8 @@ qui peut être sur plusieurs lignes.&lt;/p&gt;
       
 
 
-  <h3 id="sample-tableau-simple">
-    Tableau simple
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-tableau-simple">Tableau simple</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>
     | Colonne 1          | Colonne 2          |
@@ -1464,9 +1410,7 @@ qui peut être sur plusieurs lignes.&lt;/p&gt;
     | Ligne 2, colonne 1 | Ligne 2, colonne 2 |
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1577,12 +1521,8 @@ qui peut être sur plusieurs lignes.&lt;/p&gt;
       
 
 
-  <h3 id="sample-document-complet-avec-table-des-matieres">
-    Document complet avec table des matières
-  </h3>
-  <p>
-    Le document Markdown suivant :
-  </p>
+  <h3 id="sample-document-complet-avec-table-des-matieres">Document complet avec table des matières</h3>
+  <p>Le document Markdown suivant :</p>
   <div class="dsfr-code">
     <pre><code>[TOC]
 # Titre de niveau 1
@@ -1623,9 +1563,7 @@ Jusqu’à la prochaine ligne vide.
 | Ligne 2, colonne 1 | Ligne 2, colonne 2 |
                 </code></pre>
   </div>
-  <p>
-    Sera rendu :
-  </p>
+  <p>Sera rendu :</p>
   <div class="fr-callout">
     <div class="fr-tabs">
       <ul class="fr-tabs__list"
@@ -1829,13 +1767,9 @@ qui peut être sur plusieurs lignes.&lt;/p&gt;
         <div class="fr-col-12 fr-col-md-8">
           <div class="fr-follow__newsletter">
             <div>
-              <h2 class="fr-h5">
-                Abonnez-vous à notre lettre d’information
-              </h2>
-              <p class="fr-text--sm">
-                Nous n’avons pas de lettre d’information mais vous pouvez trouver
-                les dernières publications sur cette page.
-              </p>
+              <h2 class="fr-h5">Abonnez-vous à notre lettre d’information</h2>
+              <p class="fr-text--sm">Nous n’avons pas de lettre d’information mais vous pouvez trouver
+                les dernières publications sur cette page.</p>
             </div>
             <div class="fr-btns-group fr-btns-group--inline-md">
               
@@ -2002,7 +1936,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
           </li>
         
   <li class="fr-footer__bottom-item">
-    <button id="footer__bottom-link__parametres-affichage"
+    <button type="button"
+            id="footer__bottom-link__parametres-affichage"
             aria-controls="fr-theme-modal"
             data-fr-opened="false"
             class="fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link"
@@ -2040,16 +1975,15 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
       <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
         <div class="fr-modal__body">
           <div class="fr-modal__header">
-            <button class="fr-btn--close fr-btn"
+            <button type="button"
+                    class="fr-btn--close fr-btn"
                     aria-describedby="fr-theme-modal-title"
                     aria-controls="fr-theme-modal">
               Fermer
             </button>
           </div>
           <div class="fr-modal__content">
-            <h2 id="fr-theme-modal-title" class="fr-modal__title">
-              Paramètres d’affichage
-            </h2>
+            <h2 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d’affichage</h2>
             <div id="fr-display" class="fr-form-group fr-display">
               <div class="fr-form-group">
                 <fieldset class="fr-fieldset">
@@ -2062,9 +1996,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-light"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-light">
-                        Thème clair
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/light.svg" alt="" />
                         
@@ -2075,9 +2007,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-dark"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-dark">
-                        Thème sombre
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/dark.svg" alt="" />
                         
@@ -2091,7 +2021,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              aria-describedby="fr-radios-theme-system-hint-text" />
                       <label class="fr-label" for="fr-radios-theme-system">
                         Système
-                        <span class="fr-hint-text" id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
+                        <span class="fr-hint-text"
+                              id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
                       </label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/system.svg" alt="" />
@@ -2123,8 +2054,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
 
 
     
-  <script src="/django-dsfr/static/js/common.js">
-  </script>
+  <script src="/django-dsfr/static/js/common.js"></script>
 
   </body>
 </html>

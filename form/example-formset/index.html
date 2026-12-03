@@ -105,7 +105,8 @@
             
   
   <div class="fr-header__navbar">
-    <button class="fr-btn--search fr-btn"
+    <button type="button"
+            class="fr-btn--search fr-btn"
             data-fr-opened="false"
             aria-controls="modal-search"
             id="fr-btn-search-mobile"
@@ -113,7 +114,8 @@
       Rechercher
     </button>
     
-    <button class="fr-btn--menu fr-btn"
+    <button type="button"
+            class="fr-btn--menu fr-btn"
             data-fr-opened="false"
             aria-controls="fr-menu-mobile"
             id="fr-btn-menu-mobile"
@@ -146,7 +148,8 @@
                 <ul class="fr-btns-group">
                   
   <li>
-    <button class="fr-btn--display fr-btn"
+    <button type="button"
+            class="fr-btn--display fr-btn"
             aria-controls="fr-theme-modal"
             data-fr-opened="false">
       Paramètres d’affichage
@@ -154,19 +157,19 @@
   </li>
   
     <li>
-      
 <div class="fr-translate fr-nav">
   
   
   
   <div class="fr-nav__item">
     
-    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+    <button type="button"
+            class="fr-translate__btn fr-btn fr-btn--tertiary"
             aria-controls="translate-menu"
             aria-expanded="false"
             title="Sélectionner une langue">
       FR
-      <span class="fr-hidden-lg"> - Français</span>
+      <span class="fr-hidden-lg">- Français</span>
     </button>
     <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
       <ul class="fr-menu__list">
@@ -191,8 +194,7 @@
     </div>
   </div>
 </div>
-
-    </li>
+</li>
   
 
                 </ul>
@@ -203,24 +205,21 @@
   <div class="fr-header__search fr-modal" id="modal-search">
     <div class="fr-container fr-container-lg--fluid">
       
-      <button class="fr-btn--close fr-btn"
+      <button type="button"
+              class="fr-btn--close fr-btn"
               aria-controls="modal-search"
               title="Fermer">
         Fermer
       </button>
       <form action="/django-dsfr/search/" method="get">
         <div class="fr-search-bar" id="search-bar" role="search">
-          <label class="fr-label" for="query">
-            Rechercher
-          </label>
+          <label class="fr-label" for="query">Rechercher</label>
           <input class="fr-input"
                  placeholder="Rechercher"
                  type="search"
                  id="query"
                  name="q">
-          <button class="fr-btn" title="Rechercher">
-            Rechercher
-          </button>
+          <button type="submit" class="fr-btn" title="Rechercher">Rechercher</button>
         </div>
       </form>
     </div>
@@ -242,8 +241,7 @@
             aria-controls="fr-menu-mobile">
       Fermer
     </button>
-    <div class="fr-header__menu-links">
-    </div>
+    <div class="fr-header__menu-links"></div>
     
     <nav role="navigation"
          class="fr-nav"
@@ -258,7 +256,8 @@
              >Accueil</a>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-doc"
                   >
@@ -291,7 +290,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="mega-menu-components"
                   >
@@ -301,16 +301,16 @@
                id="mega-menu-components"
                tabindex="-1">
             <div class="fr-container fr-container--fluid fr-container-lg">
-              <button class="fr-link--close fr-link" aria-controls="mega-menu-components">
+              <button type="button"
+                      class="fr-link--close fr-link"
+                      aria-controls="mega-menu-components">
                 Fermer
               </button>
               
               <div class="fr-grid-row fr-grid-row-lg--gutters">
                 <div class="fr-col-12 fr-col-lg-8 fr-col-offset-lg-4--right">
                   <div class="fr-mega-menu__leader">
-                    <h2 class="fr-h4 fr-mb-2v">
-                      Composants
-                    </h2>
+                    <h2 class="fr-h4 fr-mb-2v">Composants</h2>
                     <a class="fr-link fr-fi-arrow-right-line fr-link--icon-right fr-link--align-on-content"
                        href="/django-dsfr/components/">Voir la documentation</a>
                   </div>
@@ -676,7 +676,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-forms"
                   aria-current="true">
@@ -709,7 +710,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-resources"
                   >
@@ -777,10 +779,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-auuqbupiixbxyesk">
+          aria-controls="breadcrumb-qurpqredwbmzwjmr">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-auuqbupiixbxyesk">
+  <div class="fr-collapse" id="breadcrumb-qurpqredwbmzwjmr">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -805,12 +807,10 @@
   
   <div id="form">
     <form method="post" enctype="multipart/form-data" id="form-base">
-      <input type="hidden" name="csrfmiddlewaretoken" value="f5YDHzar1lacyambjMtuSCIOMaYcgBt5EkACzz3RC8yAhME1fimLgCVEkEiHfDz0">
+      <input type="hidden" name="csrfmiddlewaretoken" value="DUpCV9n8tqJsxSC7XdzNIAkpIC37anlqA94cAMnOuKzFNhIhdjjMCEiXab0kX5cn">
       
       
-  <h1>
-    Exemple de formulaire avec formset
-  </h1>
+  <h1>Exemple de formulaire avec formset</h1>
 
       
       
@@ -822,11 +822,9 @@
         
         <div class="fr-input-group">
   <label for="id_first_name" class="fr-label">
-    
     Prénom<span class="fr-required-marker" aria-hidden="true"> *</span>
     
-    
-  </label>
+    </label>
   <input type="text" name="first_name" maxlength="250" class="fr-input" required id="id_first_name">
   
 </div>
@@ -836,11 +834,9 @@
         
         <div class="fr-input-group">
   <label for="id_last_name" class="fr-label">
-    
     Nom<span class="fr-required-marker" aria-hidden="true"> *</span>
     
-    
-  </label>
+    </label>
   <input type="text" name="last_name" maxlength="250" class="fr-input" required id="id_last_name">
   
 </div>
@@ -850,11 +846,9 @@
         
         <div class="fr-input-group">
   <label for="id_birth_date" class="fr-label">
-    
     Date de naissance
     
-    
-  </label>
+    </label>
   <input type="date" name="birth_date" class="fr-input" id="id_birth_date">
   
 </div>
@@ -876,9 +870,7 @@
       <input type="hidden" name="book_set-TOTAL_FORMS" value="1" id="id_book_set-TOTAL_FORMS"><input type="hidden" name="book_set-INITIAL_FORMS" value="0" id="id_book_set-INITIAL_FORMS"><input type="hidden" name="book_set-MIN_NUM_FORMS" value="0" id="id_book_set-MIN_NUM_FORMS"><input type="hidden" name="book_set-MAX_NUM_FORMS" value="1000" id="id_book_set-MAX_NUM_FORMS">
       
   
-    <h3 class="fr-mt-3w">
-      Livres
-    </h3>
+    <h3 class="fr-mt-3w">Livres</h3>
   
 
       
@@ -893,11 +885,9 @@
             
             <div class="fr-select-group">
   <label for="id_book_set-0-author" class="fr-label">
-    
     Auteur<span class="fr-required-marker" aria-hidden="true"> *</span>
     
-    
-  </label>
+    </label>
   <select name="book_set-0-author" class="fr-select" id="id_book_set-0-author">
   <option value="" selected>- Choisir une option -</option>
 
@@ -910,11 +900,9 @@
             
             <div class="fr-input-group">
   <label for="id_book_set-0-title" class="fr-label">
-    
     Titre<span class="fr-required-marker" aria-hidden="true"> *</span>
     
-    
-  </label>
+    </label>
   <input type="text" name="book_set-0-title" maxlength="250" class="fr-input" id="id_book_set-0-title">
   
 </div>
@@ -924,11 +912,9 @@
             
             <div class="fr-input-group">
   <label for="id_book_set-0-number_of_pages" class="fr-label">
-    
     Nombre de pages
     
-    
-  </label>
+    </label>
   <input type="number" name="book_set-0-number_of_pages" min="0" class="fr-input" id="id_book_set-0-number_of_pages">
   
 </div>
@@ -1016,86 +1002,86 @@
     
       <div class="fr-fieldset__element">
         <div class="fr-checkbox-group">
-  
-  <input type="checkbox" name="book_set-0-genre" value="1" dsfr="dsfr" id="id_book_set-0-genre_0">
 
-  
-    <label class="fr-label"
-           for="id_book_set-0-genre_0">
-      
-        Science-Fiction
-      
-    </label>
-  
-  
+<input type="checkbox" name="book_set-0-genre" value="1" dsfr="dsfr" id="id_book_set-0-genre_0">
+
+
+  <label class="fr-label"
+         for="id_book_set-0-genre_0">
+    
+      Science-Fiction
+    
+  </label>
+
+
   </div>
       </div>
     
       <div class="fr-fieldset__element">
         <div class="fr-checkbox-group">
-  
-  <input type="checkbox" name="book_set-0-genre" value="label" dsfr="dsfr" id="id_book_set-0-genre_1_0">
 
-  
-    <label class="fr-label"
-           for="id_book_set-0-genre_1_0">
-      
-        Fantastique
-      
-    </label>
-  
-  
+<input type="checkbox" name="book_set-0-genre" value="label" dsfr="dsfr" id="id_book_set-0-genre_1_0">
+
+
+  <label class="fr-label"
+         for="id_book_set-0-genre_1_0">
+    
+      Fantastique
+    
+  </label>
+
+
   </div>
       </div>
     
       <div class="fr-fieldset__element">
         <div class="fr-checkbox-group">
-  
-  <input type="checkbox" name="book_set-0-genre" value="help_text" dsfr="dsfr" id="id_book_set-0-genre_1_1">
 
-  
-    <label class="fr-label"
-           for="id_book_set-0-genre_1_1">
-      
-        Intrusion du surnaturel dans un cadre réaliste
-      
-    </label>
-  
-  
+<input type="checkbox" name="book_set-0-genre" value="help_text" dsfr="dsfr" id="id_book_set-0-genre_1_1">
+
+
+  <label class="fr-label"
+         for="id_book_set-0-genre_1_1">
+    
+      Intrusion du surnaturel dans un cadre réaliste
+    
+  </label>
+
+
   </div>
       </div>
     
       <div class="fr-fieldset__element">
         <div class="fr-checkbox-group">
-  
-  <input type="checkbox" name="book_set-0-genre" value="label" dsfr="dsfr" id="id_book_set-0-genre_2_0">
 
-  
-    <label class="fr-label"
-           for="id_book_set-0-genre_2_0">
-      
-        Fantasy
-      
-    </label>
-  
-  
+<input type="checkbox" name="book_set-0-genre" value="label" dsfr="dsfr" id="id_book_set-0-genre_2_0">
+
+
+  <label class="fr-label"
+         for="id_book_set-0-genre_2_0">
+    
+      Fantasy
+    
+  </label>
+
+
   </div>
       </div>
     
       <div class="fr-fieldset__element">
         <div class="fr-checkbox-group">
-  
-  <input type="checkbox" name="book_set-0-genre" value="help_text" dsfr="dsfr" id="id_book_set-0-genre_2_1">
 
-  
-    <label class="fr-label"
-           for="id_book_set-0-genre_2_1">
-      
-        Élaboration d’un univers distinct du monde réel
-      
-    </label>
-  
-  
+<input type="checkbox" name="book_set-0-genre" value="help_text" dsfr="dsfr" id="id_book_set-0-genre_2_1">
+
+
+  <label class="fr-label"
+         for="id_book_set-0-genre_2_1">
+    
+      Élaboration d’un univers distinct du monde réel
+    
+  </label>
+
+
   </div>
       </div>
     
@@ -1109,11 +1095,9 @@
             <div class="fr-checkbox-group fr-mb-2w">
   <input type="checkbox" name="book_set-0-DELETE" id="id_book_set-0-DELETE">
   <label for="id_book_set-0-DELETE" class="fr-label">
-    
     Supprimer
     
-    
-  </label>
+    </label>
   
 </div>
           
@@ -1307,16 +1291,15 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
       <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
         <div class="fr-modal__body">
           <div class="fr-modal__header">
-            <button class="fr-btn--close fr-btn"
+            <button type="button"
+                    class="fr-btn--close fr-btn"
                     aria-describedby="fr-theme-modal-title"
                     aria-controls="fr-theme-modal">
               Fermer
             </button>
           </div>
           <div class="fr-modal__content">
-            <h2 id="fr-theme-modal-title" class="fr-modal__title">
-              Paramètres d’affichage
-            </h2>
+            <h2 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d’affichage</h2>
             <div id="fr-display" class="fr-form-group fr-display">
               <div class="fr-form-group">
                 <fieldset class="fr-fieldset">
@@ -1329,9 +1312,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-light"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-light">
-                        Thème clair
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/light.svg" alt="" />
                         
@@ -1342,9 +1323,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-dark"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-dark">
-                        Thème sombre
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/dark.svg" alt="" />
                         
@@ -1358,7 +1337,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              aria-describedby="fr-radios-theme-system-hint-text" />
                       <label class="fr-label" for="fr-radios-theme-system">
                         Système
-                        <span class="fr-hint-text" id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
+                        <span class="fr-hint-text"
+                              id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
                       </label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/system.svg" alt="" />

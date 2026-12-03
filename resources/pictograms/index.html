@@ -100,7 +100,8 @@
             
   
   <div class="fr-header__navbar">
-    <button class="fr-btn--search fr-btn"
+    <button type="button"
+            class="fr-btn--search fr-btn"
             data-fr-opened="false"
             aria-controls="modal-search"
             id="fr-btn-search-mobile"
@@ -108,7 +109,8 @@
       Rechercher
     </button>
     
-    <button class="fr-btn--menu fr-btn"
+    <button type="button"
+            class="fr-btn--menu fr-btn"
             data-fr-opened="false"
             aria-controls="fr-menu-mobile"
             id="fr-btn-menu-mobile"
@@ -141,7 +143,8 @@
                 <ul class="fr-btns-group">
                   
   <li>
-    <button class="fr-btn--display fr-btn"
+    <button type="button"
+            class="fr-btn--display fr-btn"
             aria-controls="fr-theme-modal"
             data-fr-opened="false">
       Paramètres d’affichage
@@ -149,19 +152,19 @@
   </li>
   
     <li>
-      
 <div class="fr-translate fr-nav">
   
   
   
   <div class="fr-nav__item">
     
-    <button class="fr-translate__btn fr-btn fr-btn--tertiary"
+    <button type="button"
+            class="fr-translate__btn fr-btn fr-btn--tertiary"
             aria-controls="translate-menu"
             aria-expanded="false"
             title="Sélectionner une langue">
       FR
-      <span class="fr-hidden-lg"> - Français</span>
+      <span class="fr-hidden-lg">- Français</span>
     </button>
     <div class="fr-collapse fr-translate__menu fr-menu" id="translate-menu">
       <ul class="fr-menu__list">
@@ -186,8 +189,7 @@
     </div>
   </div>
 </div>
-
-    </li>
+</li>
   
 
                 </ul>
@@ -198,24 +200,21 @@
   <div class="fr-header__search fr-modal" id="modal-search">
     <div class="fr-container fr-container-lg--fluid">
       
-      <button class="fr-btn--close fr-btn"
+      <button type="button"
+              class="fr-btn--close fr-btn"
               aria-controls="modal-search"
               title="Fermer">
         Fermer
       </button>
       <form action="/django-dsfr/search/" method="get">
         <div class="fr-search-bar" id="search-bar" role="search">
-          <label class="fr-label" for="query">
-            Rechercher
-          </label>
+          <label class="fr-label" for="query">Rechercher</label>
           <input class="fr-input"
                  placeholder="Rechercher"
                  type="search"
                  id="query"
                  name="q">
-          <button class="fr-btn" title="Rechercher">
-            Rechercher
-          </button>
+          <button type="submit" class="fr-btn" title="Rechercher">Rechercher</button>
         </div>
       </form>
     </div>
@@ -237,8 +236,7 @@
             aria-controls="fr-menu-mobile">
       Fermer
     </button>
-    <div class="fr-header__menu-links">
-    </div>
+    <div class="fr-header__menu-links"></div>
     
     <nav role="navigation"
          class="fr-nav"
@@ -253,7 +251,8 @@
              >Accueil</a>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-doc"
                   >
@@ -286,7 +285,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="mega-menu-components"
                   >
@@ -296,16 +296,16 @@
                id="mega-menu-components"
                tabindex="-1">
             <div class="fr-container fr-container--fluid fr-container-lg">
-              <button class="fr-link--close fr-link" aria-controls="mega-menu-components">
+              <button type="button"
+                      class="fr-link--close fr-link"
+                      aria-controls="mega-menu-components">
                 Fermer
               </button>
               
               <div class="fr-grid-row fr-grid-row-lg--gutters">
                 <div class="fr-col-12 fr-col-lg-8 fr-col-offset-lg-4--right">
                   <div class="fr-mega-menu__leader">
-                    <h2 class="fr-h4 fr-mb-2v">
-                      Composants
-                    </h2>
+                    <h2 class="fr-h4 fr-mb-2v">Composants</h2>
                     <a class="fr-link fr-fi-arrow-right-line fr-link--icon-right fr-link--align-on-content"
                        href="/django-dsfr/components/">Voir la documentation</a>
                   </div>
@@ -671,7 +671,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-forms"
                   >
@@ -704,7 +705,8 @@
           </div>
         </li>
         <li class="fr-nav__item">
-          <button class="fr-nav__btn"
+          <button type="button"
+                  class="fr-nav__btn"
                   aria-expanded="false"
                   aria-controls="menu-resources"
                   aria-current="true">
@@ -772,10 +774,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-bzcpjmofnjrnzvhh">
+          aria-controls="breadcrumb-xngvuvecvdcxgmul">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-bzcpjmofnjrnzvhh">
+  <div class="fr-collapse" id="breadcrumb-xngvuvecvdcxgmul">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -791,16 +793,13 @@
       
       <main id="content" role="main">
         
-  <h1>
-    Pictogrammes
-  </h1>
+  <h1>Pictogrammes</h1>
   <div class="fr-mb-4w">
-    
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-qcthhsdvqnjyzqdy-title">
-  <p class="fr-summary__title" id="fr-summary-qcthhsdvqnjyzqdy-title">
-  Sommaire
+     aria-labelledby="fr-summary-tbtjelldjzadqlko-title">
+  <p class="fr-summary__title" id="fr-summary-tbtjelldjzadqlko-title">
+    Sommaire
   </p>
   <ol class="fr-summary__list">
     
@@ -866,8 +865,7 @@
     
   </ol>
 </nav>
-
-  </div>
+</div>
   <ul>
     <li>
       <a class="fr-link fr-icon-external-link-line fr-link--icon-right fr-link--lg"
@@ -887,18 +885,16 @@
     </li>
   </ul>
   
-    <h2 id="accessibility" tabindex="-1">
-      Accessibility
-    </h2>
+    <h2 id="accessibility" tabindex="-1">Accessibility</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/accessibility.svg">accessibility.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/accessibility.svg">accessibility.svg</a>
                 </h3>
               </div>
             </div>
@@ -918,13 +914,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/ear-off.svg">ear-off.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/ear-off.svg">ear-off.svg</a>
                 </h3>
               </div>
             </div>
@@ -944,13 +940,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/eye-off.svg">eye-off.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/eye-off.svg">eye-off.svg</a>
                 </h3>
               </div>
             </div>
@@ -970,13 +966,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/mental-disabilities.svg">mental-disabilities.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/mental-disabilities.svg">mental-disabilities.svg</a>
                 </h3>
               </div>
             </div>
@@ -996,13 +992,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/wheelchair.svg">wheelchair.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/accessibility/wheelchair.svg">wheelchair.svg</a>
                 </h3>
               </div>
             </div>
@@ -1024,18 +1020,16 @@
       
     </div>
   
-    <h2 id="buildings" tabindex="-1">
-      Buildings
-    </h2>
+    <h2 id="buildings" tabindex="-1">Buildings</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/base.svg">base.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/base.svg">base.svg</a>
                 </h3>
               </div>
             </div>
@@ -1055,13 +1049,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/city-hall.svg">city-hall.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/city-hall.svg">city-hall.svg</a>
                 </h3>
               </div>
             </div>
@@ -1081,13 +1075,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/companie.svg">companie.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/companie.svg">companie.svg</a>
                 </h3>
               </div>
             </div>
@@ -1107,13 +1101,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/factory.svg">factory.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/factory.svg">factory.svg</a>
                 </h3>
               </div>
             </div>
@@ -1133,13 +1127,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/house.svg">house.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/house.svg">house.svg</a>
                 </h3>
               </div>
             </div>
@@ -1159,13 +1153,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/nuclear-plant.svg">nuclear-plant.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/nuclear-plant.svg">nuclear-plant.svg</a>
                 </h3>
               </div>
             </div>
@@ -1185,13 +1179,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/school.svg">school.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/buildings/school.svg">school.svg</a>
                 </h3>
               </div>
             </div>
@@ -1213,18 +1207,16 @@
       
     </div>
   
-    <h2 id="digital" tabindex="-1">
-      Digital
-    </h2>
+    <h2 id="digital" tabindex="-1">Digital</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/application.svg">application.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/application.svg">application.svg</a>
                 </h3>
               </div>
             </div>
@@ -1244,13 +1236,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/avatar.svg">avatar.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/avatar.svg">avatar.svg</a>
                 </h3>
               </div>
             </div>
@@ -1270,13 +1262,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/calendar.svg">calendar.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/calendar.svg">calendar.svg</a>
                 </h3>
               </div>
             </div>
@@ -1296,13 +1288,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/coding.svg">coding.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/coding.svg">coding.svg</a>
                 </h3>
               </div>
             </div>
@@ -1322,13 +1314,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/data-visualization.svg">data-visualization.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/data-visualization.svg">data-visualization.svg</a>
                 </h3>
               </div>
             </div>
@@ -1348,13 +1340,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/ecosystem.svg">ecosystem.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/ecosystem.svg">ecosystem.svg</a>
                 </h3>
               </div>
             </div>
@@ -1374,13 +1366,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/in-progress.svg">in-progress.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/in-progress.svg">in-progress.svg</a>
                 </h3>
               </div>
             </div>
@@ -1400,13 +1392,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/innovation.svg">innovation.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/innovation.svg">innovation.svg</a>
                 </h3>
               </div>
             </div>
@@ -1426,13 +1418,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/internet.svg">internet.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/internet.svg">internet.svg</a>
                 </h3>
               </div>
             </div>
@@ -1452,13 +1444,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/mail-send.svg">mail-send.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/mail-send.svg">mail-send.svg</a>
                 </h3>
               </div>
             </div>
@@ -1478,13 +1470,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/search.svg">search.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/search.svg">search.svg</a>
                 </h3>
               </div>
             </div>
@@ -1504,13 +1496,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/self-training.svg">self-training.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/self-training.svg">self-training.svg</a>
                 </h3>
               </div>
             </div>
@@ -1530,13 +1522,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/smartphone.svg">smartphone.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/digital/smartphone.svg">smartphone.svg</a>
                 </h3>
               </div>
             </div>
@@ -1558,18 +1550,16 @@
       
     </div>
   
-    <h2 id="document" tabindex="-1">
-      Document
-    </h2>
+    <h2 id="document" tabindex="-1">Document</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/archive.svg">archive.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/archive.svg">archive.svg</a>
                 </h3>
               </div>
             </div>
@@ -1589,13 +1579,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/binders.svg">binders.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/binders.svg">binders.svg</a>
                 </h3>
               </div>
             </div>
@@ -1615,13 +1605,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/conclusion.svg">conclusion.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/conclusion.svg">conclusion.svg</a>
                 </h3>
               </div>
             </div>
@@ -1641,13 +1631,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/contract.svg">contract.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/contract.svg">contract.svg</a>
                 </h3>
               </div>
             </div>
@@ -1667,13 +1657,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-add.svg">document-add.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-add.svg">document-add.svg</a>
                 </h3>
               </div>
             </div>
@@ -1693,13 +1683,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-download.svg">document-download.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-download.svg">document-download.svg</a>
                 </h3>
               </div>
             </div>
@@ -1719,13 +1709,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-search.svg">document-search.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-search.svg">document-search.svg</a>
                 </h3>
               </div>
             </div>
@@ -1745,13 +1735,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-signature.svg">document-signature.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document-signature.svg">document-signature.svg</a>
                 </h3>
               </div>
             </div>
@@ -1771,13 +1761,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document.svg">document.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/document.svg">document.svg</a>
                 </h3>
               </div>
             </div>
@@ -1797,13 +1787,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/driving-licence.svg">driving-licence.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/driving-licence.svg">driving-licence.svg</a>
                 </h3>
               </div>
             </div>
@@ -1823,13 +1813,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/driving-license-new.svg">driving-license-new.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/driving-license-new.svg">driving-license-new.svg</a>
                 </h3>
               </div>
             </div>
@@ -1849,13 +1839,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/international-driving-license-new.svg">international-driving-license-new.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/international-driving-license-new.svg">international-driving-license-new.svg</a>
                 </h3>
               </div>
             </div>
@@ -1875,13 +1865,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/international-driving-license.svg">international-driving-license.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/international-driving-license.svg">international-driving-license.svg</a>
                 </h3>
               </div>
             </div>
@@ -1901,13 +1891,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/national-identity-card-passport.svg">national-identity-card-passport.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/national-identity-card-passport.svg">national-identity-card-passport.svg</a>
                 </h3>
               </div>
             </div>
@@ -1927,13 +1917,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/national-identity-card.svg">national-identity-card.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/national-identity-card.svg">national-identity-card.svg</a>
                 </h3>
               </div>
             </div>
@@ -1953,13 +1943,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/passport.svg">passport.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/passport.svg">passport.svg</a>
                 </h3>
               </div>
             </div>
@@ -1979,13 +1969,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/presse-card.svg">presse-card.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/presse-card.svg">presse-card.svg</a>
                 </h3>
               </div>
             </div>
@@ -2005,13 +1995,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/sign-document.svg">sign-document.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/sign-document.svg">sign-document.svg</a>
                 </h3>
               </div>
             </div>
@@ -2031,13 +2021,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/tax-stamp.svg">tax-stamp.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/tax-stamp.svg">tax-stamp.svg</a>
                 </h3>
               </div>
             </div>
@@ -2057,13 +2047,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/vehicle-registration.svg">vehicle-registration.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/document/vehicle-registration.svg">vehicle-registration.svg</a>
                 </h3>
               </div>
             </div>
@@ -2085,18 +2075,16 @@
       
     </div>
   
-    <h2 id="environment" tabindex="-1">
-      Environment
-    </h2>
+    <h2 id="environment" tabindex="-1">Environment</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/environment.svg">environment.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/environment.svg">environment.svg</a>
                 </h3>
               </div>
             </div>
@@ -2116,13 +2104,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/food.svg">food.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/food.svg">food.svg</a>
                 </h3>
               </div>
             </div>
@@ -2142,13 +2130,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/grocery.svg">grocery.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/grocery.svg">grocery.svg</a>
                 </h3>
               </div>
             </div>
@@ -2168,13 +2156,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/human-cooperation.svg">human-cooperation.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/human-cooperation.svg">human-cooperation.svg</a>
                 </h3>
               </div>
             </div>
@@ -2194,13 +2182,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/leaf.svg">leaf.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/leaf.svg">leaf.svg</a>
                 </h3>
               </div>
             </div>
@@ -2220,13 +2208,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/moon.svg">moon.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/moon.svg">moon.svg</a>
                 </h3>
               </div>
             </div>
@@ -2246,13 +2234,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/mountain.svg">mountain.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/mountain.svg">mountain.svg</a>
                 </h3>
               </div>
             </div>
@@ -2272,13 +2260,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/sun.svg">sun.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/sun.svg">sun.svg</a>
                 </h3>
               </div>
             </div>
@@ -2298,13 +2286,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/tree.svg">tree.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/environment/tree.svg">tree.svg</a>
                 </h3>
               </div>
             </div>
@@ -2326,18 +2314,16 @@
       
     </div>
   
-    <h2 id="health" tabindex="-1">
-      Health
-    </h2>
+    <h2 id="health" tabindex="-1">Health</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/doctor.svg">doctor.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/doctor.svg">doctor.svg</a>
                 </h3>
               </div>
             </div>
@@ -2357,13 +2343,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/health.svg">health.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/health.svg">health.svg</a>
                 </h3>
               </div>
             </div>
@@ -2383,13 +2369,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/hospital.svg">hospital.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/hospital.svg">hospital.svg</a>
                 </h3>
               </div>
             </div>
@@ -2409,13 +2395,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/medical-research.svg">medical-research.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/medical-research.svg">medical-research.svg</a>
                 </h3>
               </div>
             </div>
@@ -2435,13 +2421,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/vaccine.svg">vaccine.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/vaccine.svg">vaccine.svg</a>
                 </h3>
               </div>
             </div>
@@ -2461,13 +2447,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/virus.svg">virus.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/health/virus.svg">virus.svg</a>
                 </h3>
               </div>
             </div>
@@ -2489,18 +2475,16 @@
       
     </div>
   
-    <h2 id="institutions" tabindex="-1">
-      Institutions
-    </h2>
+    <h2 id="institutions" tabindex="-1">Institutions</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/army-tank.svg">army-tank.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/army-tank.svg">army-tank.svg</a>
                 </h3>
               </div>
             </div>
@@ -2520,13 +2504,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/astronaut.svg">astronaut.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/astronaut.svg">astronaut.svg</a>
                 </h3>
               </div>
             </div>
@@ -2546,13 +2530,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/firefighter.svg">firefighter.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/firefighter.svg">firefighter.svg</a>
                 </h3>
               </div>
             </div>
@@ -2572,13 +2556,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/gendarmerie.svg">gendarmerie.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/gendarmerie.svg">gendarmerie.svg</a>
                 </h3>
               </div>
             </div>
@@ -2598,13 +2582,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/justice.svg">justice.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/justice.svg">justice.svg</a>
                 </h3>
               </div>
             </div>
@@ -2624,13 +2608,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/money.svg">money.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/money.svg">money.svg</a>
                 </h3>
               </div>
             </div>
@@ -2650,13 +2634,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/navy-anchor.svg">navy-anchor.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/navy-anchor.svg">navy-anchor.svg</a>
                 </h3>
               </div>
             </div>
@@ -2676,13 +2660,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/navy-bachi.svg">navy-bachi.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/navy-bachi.svg">navy-bachi.svg</a>
                 </h3>
               </div>
             </div>
@@ -2702,13 +2686,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/police.svg">police.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/institutions/police.svg">police.svg</a>
                 </h3>
               </div>
             </div>
@@ -2730,18 +2714,16 @@
       
     </div>
   
-    <h2 id="leisure" tabindex="-1">
-      Leisure
-    </h2>
+    <h2 id="leisure" tabindex="-1">Leisure</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/art.svg">art.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/art.svg">art.svg</a>
                 </h3>
               </div>
             </div>
@@ -2761,13 +2743,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/audio.svg">audio.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/audio.svg">audio.svg</a>
                 </h3>
               </div>
             </div>
@@ -2787,13 +2769,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/book.svg">book.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/book.svg">book.svg</a>
                 </h3>
               </div>
             </div>
@@ -2813,13 +2795,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/catalog.svg">catalog.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/catalog.svg">catalog.svg</a>
                 </h3>
               </div>
             </div>
@@ -2839,13 +2821,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/community.svg">community.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/community.svg">community.svg</a>
                 </h3>
               </div>
             </div>
@@ -2865,13 +2847,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/culture.svg">culture.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/culture.svg">culture.svg</a>
                 </h3>
               </div>
             </div>
@@ -2891,13 +2873,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/digital-art.svg">digital-art.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/digital-art.svg">digital-art.svg</a>
                 </h3>
               </div>
             </div>
@@ -2917,13 +2899,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/paint.svg">paint.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/paint.svg">paint.svg</a>
                 </h3>
               </div>
             </div>
@@ -2943,13 +2925,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/pictures.svg">pictures.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/pictures.svg">pictures.svg</a>
                 </h3>
               </div>
             </div>
@@ -2969,13 +2951,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/podcast.svg">podcast.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/podcast.svg">podcast.svg</a>
                 </h3>
               </div>
             </div>
@@ -2995,13 +2977,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/video-games.svg">video-games.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/video-games.svg">video-games.svg</a>
                 </h3>
               </div>
             </div>
@@ -3021,13 +3003,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/video.svg">video.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/leisure/video.svg">video.svg</a>
                 </h3>
               </div>
             </div>
@@ -3049,18 +3031,16 @@
       
     </div>
   
-    <h2 id="map" tabindex="-1">
-      Map
-    </h2>
+    <h2 id="map" tabindex="-1">Map</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/airport.svg">airport.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/airport.svg">airport.svg</a>
                 </h3>
               </div>
             </div>
@@ -3080,13 +3060,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/backpack.svg">backpack.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/backpack.svg">backpack.svg</a>
                 </h3>
               </div>
             </div>
@@ -3106,13 +3086,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/compass.svg">compass.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/compass.svg">compass.svg</a>
                 </h3>
               </div>
             </div>
@@ -3132,13 +3112,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/location-france.svg">location-france.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/location-france.svg">location-france.svg</a>
                 </h3>
               </div>
             </div>
@@ -3158,13 +3138,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/location-overseas-france.svg">location-overseas-france.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/location-overseas-france.svg">location-overseas-france.svg</a>
                 </h3>
               </div>
             </div>
@@ -3184,13 +3164,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/luggage.svg">luggage.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/luggage.svg">luggage.svg</a>
                 </h3>
               </div>
             </div>
@@ -3210,13 +3190,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/map-pin.svg">map-pin.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/map-pin.svg">map-pin.svg</a>
                 </h3>
               </div>
             </div>
@@ -3236,13 +3216,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/map.svg">map.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/map.svg">map.svg</a>
                 </h3>
               </div>
             </div>
@@ -3262,13 +3242,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/travel-back.svg">travel-back.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/map/travel-back.svg">travel-back.svg</a>
                 </h3>
               </div>
             </div>
@@ -3290,18 +3270,16 @@
       
     </div>
   
-    <h2 id="system" tabindex="-1">
-      System
-    </h2>
+    <h2 id="system" tabindex="-1">System</h2>
     <div class="fr-grid-row fr-grid-row--gutters">
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/connection-lost.svg">connection-lost.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/connection-lost.svg">connection-lost.svg</a>
                 </h3>
               </div>
             </div>
@@ -3321,13 +3299,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/error.svg">error.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/error.svg">error.svg</a>
                 </h3>
               </div>
             </div>
@@ -3347,13 +3325,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/flow-list.svg">flow-list.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/flow-list.svg">flow-list.svg</a>
                 </h3>
               </div>
             </div>
@@ -3373,13 +3351,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/flow-settings.svg">flow-settings.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/flow-settings.svg">flow-settings.svg</a>
                 </h3>
               </div>
             </div>
@@ -3399,13 +3377,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/information.svg">information.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/information.svg">information.svg</a>
                 </h3>
               </div>
             </div>
@@ -3425,13 +3403,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/language.svg">language.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/language.svg">language.svg</a>
                 </h3>
               </div>
             </div>
@@ -3451,13 +3429,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/notification.svg">notification.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/notification.svg">notification.svg</a>
                 </h3>
               </div>
             </div>
@@ -3477,13 +3455,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/padlock.svg">padlock.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/padlock.svg">padlock.svg</a>
                 </h3>
               </div>
             </div>
@@ -3503,13 +3481,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/success.svg">success.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/success.svg">success.svg</a>
                 </h3>
               </div>
             </div>
@@ -3529,13 +3507,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/system.svg">system.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/system.svg">system.svg</a>
                 </h3>
               </div>
             </div>
@@ -3555,13 +3533,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/technical-error.svg">technical-error.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/technical-error.svg">technical-error.svg</a>
                 </h3>
               </div>
             </div>
@@ -3581,13 +3559,13 @@
           </div>
         </div>
       
+        
         <div class="fr-col-12 fr-col-md-3 fr-mb-4w">
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <div class="fr-tile__content">
                 <h3 class="fr-tile__title">
-                  <a class="fr-tile__link"
-                     href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/warning.svg">warning.svg</a>
+                  <a class="fr-tile__link" href="/django-dsfr/static/dsfr/dist/artwork/pictograms/system/warning.svg">warning.svg</a>
                 </h3>
               </div>
             </div>
@@ -3624,13 +3602,9 @@
         <div class="fr-col-12 fr-col-md-8">
           <div class="fr-follow__newsletter">
             <div>
-              <h2 class="fr-h5">
-                Abonnez-vous à notre lettre d’information
-              </h2>
-              <p class="fr-text--sm">
-                Nous n’avons pas de lettre d’information mais vous pouvez trouver
-                les dernières publications sur cette page.
-              </p>
+              <h2 class="fr-h5">Abonnez-vous à notre lettre d’information</h2>
+              <p class="fr-text--sm">Nous n’avons pas de lettre d’information mais vous pouvez trouver
+                les dernières publications sur cette page.</p>
             </div>
             <div class="fr-btns-group fr-btns-group--inline-md">
               
@@ -3797,7 +3771,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
           </li>
         
   <li class="fr-footer__bottom-item">
-    <button id="footer__bottom-link__parametres-affichage"
+    <button type="button"
+            id="footer__bottom-link__parametres-affichage"
             aria-controls="fr-theme-modal"
             data-fr-opened="false"
             class="fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link"
@@ -3835,16 +3810,15 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
       <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
         <div class="fr-modal__body">
           <div class="fr-modal__header">
-            <button class="fr-btn--close fr-btn"
+            <button type="button"
+                    class="fr-btn--close fr-btn"
                     aria-describedby="fr-theme-modal-title"
                     aria-controls="fr-theme-modal">
               Fermer
             </button>
           </div>
           <div class="fr-modal__content">
-            <h2 id="fr-theme-modal-title" class="fr-modal__title">
-              Paramètres d’affichage
-            </h2>
+            <h2 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d’affichage</h2>
             <div id="fr-display" class="fr-form-group fr-display">
               <div class="fr-form-group">
                 <fieldset class="fr-fieldset">
@@ -3857,9 +3831,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-light"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-light">
-                        Thème clair
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/light.svg" alt="" />
                         
@@ -3870,9 +3842,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              type="radio"
                              id="fr-radios-theme-dark"
                              name="fr-radios-theme" />
-                      <label class="fr-label" for="fr-radios-theme-dark">
-                        Thème sombre
-                      </label>
+                      <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/dark.svg" alt="" />
                         
@@ -3886,7 +3856,8 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
                              aria-describedby="fr-radios-theme-system-hint-text" />
                       <label class="fr-label" for="fr-radios-theme-system">
                         Système
-                        <span class="fr-hint-text" id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
+                        <span class="fr-hint-text"
+                              id="fr-radios-theme-system-hint-text">Utilise les paramètres système.</span>
                       </label>
                       <div class="fr-radio-rich__img" data-fr-inject-svg>
                         <img src="/django-dsfr/static/dsfr/dist/artwork/system.svg" alt="" />
@@ -3918,8 +3889,7 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
 
 
     
-  <script src="/django-dsfr/static/js/common.js">
-  </script>
+  <script src="/django-dsfr/static/js/common.js"></script>
 
   </body>
 </html>
