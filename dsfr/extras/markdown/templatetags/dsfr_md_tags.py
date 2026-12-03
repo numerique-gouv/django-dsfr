@@ -67,6 +67,13 @@ class DsfrHighlightProcessor(AdmonitionProcessor):
     CLASSNAME = "fr-highlight"
     RE = re.compile(r'(?:^|\n)!! ?([\w\-]+(?: +[\w\-]+)*)(?: +"(.*?)")? *(?:\n|$)')
 
+    def test(self, parent, block):
+        # override AdmonitionProcessor.test() since the "!!!" is hard-coded there since 3.11.4
+        if "!!" in block and self.RE.search(block):
+            return True
+        else:
+            return self.parse_content(parent, block)[0] is not None
+
     def get_class_and_title(self, match):
         return match.group(1).lower(), None
 
