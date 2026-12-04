@@ -56,7 +56,6 @@ dev = [
     "django-crispy-forms>=2.0,<3.0",
     "django-distill>=3.2.7",
     "docutils>=0.17.1",
-    "pytest>=8.4.1",
     "djlint>=1.36.4",
     "black>=25.1.0",
     "django-csp>=4.0",
