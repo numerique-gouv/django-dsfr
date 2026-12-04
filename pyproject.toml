@@ -61,7 +61,6 @@ dev = [
     "django-csp>=4.0",
     "bandit>=1.8.6",
     "django-dsfr[markdown]",
-    "pygments>=2.19.2",
     "beautifulsoup4>=4.13.5",
     "lxml>=6.0.1",
     "setuptools>=80.9.0",
