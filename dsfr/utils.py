@@ -207,9 +207,17 @@ def get_integrity(path: str) -> str | None:
     ```
     """
     try:
-        return _compute(path) if settings.DEBUG else _cached_integrity(path)
+        if settings.DEBUG:
+            return _compute_integrity(path)
+        return _cached_integrity(path)
     except Exception:
-        logger.warning(...); return None
+        logger.warning(
+            "Unable to compute the integrity checksum of %s, "
+            "the integrity attribute is omitted. Did you run collectstatic?",
+            path,
+            exc_info=True,
+        )
+        return None
 
 
 def _compute_integrity(path: str) -> str | None:
