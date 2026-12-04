@@ -8,17 +8,19 @@ jobs:
   build:
     if: github.repository_owner == 'numerique-gouv'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     strategy:
       max-parallel: 4
       matrix:
-        python-version: ["3.14"]
+        python-version: ["3.15"]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: 📔 Install just
-      uses: extractions/setup-just@v2
+      uses: extractions/setup-just@v4
     - name: 🐍 Set up Python ${{ matrix.python-version }} with uv
-      uses: astral-sh/setup-uv@v5
+      uses: astral-sh/setup-uv@v10.4.2
       with:
         python-version: ${{ matrix.python-version }}
     - name: 👷 Install Dependencies
@@ -29,8 +31,7 @@ jobs:
         just export_static
         touch docs/django-dsfr/.nojekyll
     - name: 🚀 Deploy Github Pages
-      uses: JamesIves/github-pages-deploy-action@3.7.1
+      uses: JamesIves/github-pages-deploy-action@v4
       with:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        BRANCH: gh-pages     # <- Branche sur laquelle seront commités les fichiers
-        FOLDER: docs/django-dsfr/  # <- Dossier contenant notre documentation générée
+        branch: gh-pages     # <- Branche sur laquelle seront commités les fichiers
+        folder: docs/django-dsfr/  # <- Dossier contenant notre documentation générée

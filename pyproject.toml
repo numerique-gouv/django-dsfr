@@ -3,7 +3,7 @@ name = "django-dsfr"
 version = "3.6.2"
 description = "Integrate the French government Design System into a Django app"
 authors = [{ name = "Sylvain Boissel", email = "sylvain.boissel@beta.gouv.fr" }]
-requires-python = "<4.0,>=3.10"
+requires-python = "<4.0,>=3.11"
 readme = "README.md"
 license = "MIT"
 keywords = [
@@ -14,26 +14,25 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Web Environment",
     "Framework :: Django",
-    "Framework :: Django :: 4.2",
-    "Framework :: Django :: 5.0",
-    "Framework :: Django :: 5.1",
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "Operating System :: OS Independent",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries",
     "Topic :: Utilities",
 ]
 dependencies = [
-    "Django>4.2.27",
-    "django-widget-tweaks>=1.4.12,<2.0.0",
+    "black>=25",
+    "Django>=5.2",
+    "django-widget-tweaks>=1.4,<2.0.0",
 ]
 
 [project.urls]
@@ -57,20 +56,12 @@ dev = [
     "coverage[toml]>=7.10.5",
     "django-crispy-forms>=2.0,<3.0",
     "django-distill>=3.2.7",
-    "docutils>=0.17.1",
-    "pytest>=8.4.1",
     "djlint>=1.36.4",
-    "black>=25.1.0",
     "django-csp>=4.0",
     "bandit>=1.8.6",
     "django-dsfr[markdown]",
-    "pygments>=2.19.2",
-    "beautifulsoup4>=4.13.5",
-    "lxml>=6.0.1",
-    "setuptools>=80.9.0",
-    "twine>=6.1.0",
+    "beautifulsoup4[lxml]>=4.13.5",
     "rust-just>=1.42.4",
-    "ipython>=8.37.0",
     "deptry>=0.25.1",
     "prek>=0.5.5",
     "pyright>=1.1.414",

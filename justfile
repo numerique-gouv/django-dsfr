@@ -48,6 +48,11 @@ runserver host_url=host_url local_port=local_port:
 shell:
     uv run python manage.py shell
 
+# Open a Django shell with iPython
+[group('Django')]
+ishell:
+    uv run --with-ipython python manage.py shell
+
 #### Code audit
 
 # Make quality checks on the whole project
