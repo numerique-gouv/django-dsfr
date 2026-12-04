@@ -63,7 +63,6 @@ dev = [
     "django-dsfr[markdown]",
     "beautifulsoup4>=4.13.5",
     "lxml>=6.0.1",
-    "setuptools>=80.9.0",
     "rust-just>=1.42.4",
     "ipython>=8.37.0",
     "deptry>=0.25.1",
