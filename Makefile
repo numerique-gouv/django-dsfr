@@ -37,7 +37,7 @@ collectstatic:
 .PHONY: init
 init:
 	uv sync
-	uv run pre-commit install
+	uv run prek install
 	uv run python manage.py migrate
 	make collectstatic
 	uv run python manage.py import_sample_data
@@ -55,7 +55,7 @@ compilemessages:
 
 .PHONY: quality
 quality:
-	uv run pre-commit run --all-files
+	uv run prek run --all-files
 	@make deprecation-warning
 
 .PHONY: runserver
@@ -72,7 +72,6 @@ test:
 update_dsfr:
 	bash scripts/download_latest.sh
 	uv run python manage.py trim_dist
-	uv run python manage.py integrity_checksums
 	uv run python manage.py make_icon_picker_files
 	make collectstatic
 	@make deprecation-warning
@@ -80,7 +79,7 @@ update_dsfr:
 .PHONY: upgrade
 upgrade:
 	uv lock --upgrade
-	uv run pre-commit autoupdate
+	uv run prek autoupdate
 	@make deprecation-warning
 
 .PHONY: static_server
