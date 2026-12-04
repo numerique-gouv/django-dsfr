@@ -1,23 +1,26 @@
+import re
 import warnings
-from typing import Type
 
 from django.forms.widgets import (
-    RadioSelect,
-    ChoiceWidget,
+    CheckboxInput,
     CheckboxSelectMultiple,
+    ChoiceWidget,
     NumberInput,
+    RadioSelect,
 )
 from django.http import QueryDict
 from django.utils.datastructures import MultiValueDict
+from django.utils.translation import gettext_lazy
 
 from dsfr.enums import ExtendedChoices
 
 __all__ = [
-    "RichRadioSelect",
-    "InlineRadioSelect",
     "InlineCheckboxSelectMultiple",
+    "InlineRadioSelect",
     "NumberCursor",
+    "RichRadioSelect",
     "SegmentedControl",
+    "Toggle",
 ]
 
 
@@ -26,8 +29,8 @@ class _ExtendedChoicesWidget(ChoiceWidget):
 
     def __init__(
         self,
-        extended_choices: Type[ExtendedChoices],
-        rich_choices: Type[ExtendedChoices] = None,  # /!\ do not use, deprecated
+        extended_choices: type[ExtendedChoices],
+        rich_choices: type[ExtendedChoices] | None = None,  # /!\ do not use, deprecated
         inline=None,
         attrs=None,
     ):
@@ -49,12 +52,11 @@ class _ExtendedChoicesWidget(ChoiceWidget):
         return self.extended_choices.choices
 
     @choices.setter
-    def choices(self, value):
+    def choices(self, value):  # type: ignore
         """
         Superseded by self.extended_choices;
         kept for compatibility with ChoiceWidget.__init__
         """
-        ...
 
     def __deepcopy__(self, memo):
         obj = super().__deepcopy__(memo)
@@ -81,7 +83,7 @@ class _ExtendedChoicesWidget(ChoiceWidget):
         return opt
 
 
-class RichRadioSelect(_ExtendedChoicesWidget, RadioSelect):
+class RichRadioSelect(_ExtendedChoicesWidget, RadioSelect):  # type: ignore
     """
     Widget permettant de produire des boutons radio riches. Ce widget fonctionne avec
     `dsfr.enums.RichRadioButtonChoices`.
@@ -198,7 +200,7 @@ class NumberCursor(NumberInput):
         )
         return context
 
-    def value_from_datadict(self, data: QueryDict, files: MultiValueDict, name: str):
+    def value_from_datadict(self, data: QueryDict, files: MultiValueDict, name: str):  # type: ignore
         if self.is_range:
             return data.getlist(name)
         else:
@@ -208,7 +210,7 @@ class NumberCursor(NumberInput):
         return value
 
 
-class SegmentedControl(_ExtendedChoicesWidget, ChoiceWidget):
+class SegmentedControl(_ExtendedChoicesWidget, ChoiceWidget):  # type: ignore
     template_name = "dsfr/widgets/segmented_control.html"
     option_template_name = "dsfr/widgets/segmented_control_option.html"
 
@@ -218,3 +220,34 @@ class SegmentedControl(_ExtendedChoicesWidget, ChoiceWidget):
         super().__init__(*args, **kwargs)
         self.extra_classes = extra_classes
         self.is_inline = is_inline
+
+
+class Toggle(CheckboxInput):
+    dsfr_wrapper_class = "fr-toggle"
+    dsfr_input_class = "fr-toggle__input"
+    dsfr_label_attrs = {
+        "data-fr-checked-label": gettext_lazy("Checked"),
+        "data-fr-unchecked-label": gettext_lazy("Unchecked"),
+        "class": "fr-toggle__label",
+    }
+
+    def __init__(
+        self,
+        attrs=None,
+        check_test=None,
+        dsfr_input_class=None,
+        dsfr_label_attrs=None,
+        dsfr_wrapper_class=None,
+    ):
+        super().__init__(attrs, check_test)
+        self.dsfr_input_class = (dsfr_input_class or self.dsfr_input_class).strip()
+        self.dsfr_wrapper_class = (
+            dsfr_wrapper_class or self.dsfr_wrapper_class
+        ).strip()
+        self.dsfr_label_attrs = dsfr_label_attrs or self.dsfr_label_attrs
+
+        css_classes = [
+            self.dsfr_input_class,
+            *re.split(r"\s+", self.attrs.get("class", "")),
+        ]
+        self.attrs["class"] = " ".join(dict.fromkeys(css_classes, "").keys()).strip()

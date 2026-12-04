@@ -1,9 +1,9 @@
 from django.core.exceptions import ValidationError
-from django.forms.fields import MultiValueField, IntegerField
+from django.forms.fields import BooleanField, IntegerField, MultiValueField
 
-from .widgets import NumberCursor
+from .widgets import NumberCursor, Toggle
 
-__all__ = ["IntegerRangeField"]
+__all__ = ["IntegerRangeField", "ToggleField"]
 
 
 class IntegerRangeField(MultiValueField):
@@ -16,7 +16,11 @@ class IntegerRangeField(MultiValueField):
     """
 
     def __init__(
-        self, max_value: int = 100, min_value: int = 0, step_size: int = None, **kwargs
+        self,
+        max_value: int = 100,
+        min_value: int = 0,
+        step_size: int | None = None,
+        **kwargs,
     ):
         self.max_value, self.min_value, self.step_size = max_value, min_value, step_size
         super().__init__(
@@ -49,3 +53,14 @@ class IntegerRangeField(MultiValueField):
                 "Le second nombre doit être supérieur au premier pour déterminer un intervalle"
             )
         return range(data_list[0], data_list[1] + 1)
+
+
+class ToggleField(BooleanField):
+    widget = Toggle
+    template_name = "dsfr/toggle.html"
+
+    def __init__(self, **kwargs):
+        kwargs["label_suffix"] = ""
+        super().__init__(**kwargs)
+        if self.disabled:
+            self.widget.attrs.setdefault("disabled", "true")

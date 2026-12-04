@@ -1,13 +1,33 @@
-from django.test import SimpleTestCase, override_settings
-from django.template import Context, Template
-from unittest.mock import MagicMock
+import re
+import tempfile
+from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from dsfr.checksums import (
-    INTEGRITY_CSS,
-    INTEGRITY_JS_MODULE,
-    INTEGRITY_JS_NOMODULE,
-)
+from django.contrib.staticfiles import finders
+from django.contrib.staticfiles.storage import staticfiles_storage
+from django.core.management import call_command
+from django.template import Context, Template
+from django.test import SimpleTestCase, override_settings
+
+from dsfr.constants import DsfrStaticAssets
 from dsfr.templatetags.dsfr_tags import concatenate, hyphenate
+from dsfr.utils import (
+    calculate_sri_sha384_hash,
+    clear_integrity_cache,
+    get_integrity,
+)
+
+
+def source_integrity(path: str) -> str:
+    # Integrity of the source file, as found by the staticfiles finders
+    return calculate_sri_sha384_hash(Path(finders.find(path)).read_bytes())  # type: ignore
+
+
+INTEGRITY_CSS = source_integrity(DsfrStaticAssets.DSFR_CSS)
+INTEGRITY_UTILITY_CSS = source_integrity(DsfrStaticAssets.DSFR_UTILITY_CSS)
+INTEGRITY_JS_MODULE = source_integrity(DsfrStaticAssets.DSFR_MODULE_JS)
+INTEGRITY_JS_NOMODULE = source_integrity(DsfrStaticAssets.DSFR_NOMODULE_JS)
+OVERRIDES_CSS = DsfrStaticAssets.DSFR_OVERRIDES_CSS
 
 
 class DsfrCssTagTest(SimpleTestCase):
@@ -16,7 +36,7 @@ class DsfrCssTagTest(SimpleTestCase):
         template_to_render = Template("{% load dsfr_tags %} {% dsfr_css %}")
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
-            f'<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css"  integrity="{INTEGRITY_CSS}">',
+            f'<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css"  integrity="{INTEGRITY_CSS}" crossorigin="anonymous">',
             rendered_template,
         )
 
@@ -30,6 +50,17 @@ class DsfrCssTagTest(SimpleTestCase):
             rendered_template,
         )
 
+    def test_css_tag_without_integrity_has_no_crossorigin(self):
+        with patch("dsfr.templatetags.dsfr_tags.get_integrity", return_value=None):
+            rendered_template = Template("{% load dsfr_tags %} {% dsfr_css %}").render(
+                Context()
+            )
+        self.assertInHTML(
+            '<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css">',
+            rendered_template,
+        )
+        self.assertNotIn("crossorigin", rendered_template)
+
 
 class DsfrJsTagTest(SimpleTestCase):
     def test_js_tag_rendered(self):
@@ -38,8 +69,8 @@ class DsfrJsTagTest(SimpleTestCase):
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
             f"""
-            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}"></script>
-            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}"></script>
+            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" crossorigin="anonymous"></script>
+            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" crossorigin="anonymous"></script>
             """,
             rendered_template,
         )
@@ -67,11 +98,165 @@ class DsfrJsTagWithNonceTest(SimpleTestCase):
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
             f"""
-            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" nonce="random-nonce"></script>
-            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" nonce="random-nonce"></script>
-            """,  # noqa
+            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" crossorigin="anonymous" nonce="random-nonce"></script>
+            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" crossorigin="anonymous" nonce="random-nonce"></script>
+            """,
             rendered_template,
         )
+
+
+MANIFEST_STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+    },
+}
+
+
+class DsfrIntegrityManifestStorageTest(SimpleTestCase):
+    """
+    Hashing storages rewrite the url() references of the CSS files on
+    collectstatic, so the integrity must be computed on the collected files.
+    """
+
+    def setUp(self):
+        clear_integrity_cache()
+        self.addCleanup(clear_integrity_cache)
+        static_root = tempfile.TemporaryDirectory()
+        self.addCleanup(static_root.cleanup)
+        self.static_root = static_root.name
+
+    def render(self, tag: str) -> str:
+        return Template(f"{{% load dsfr_tags %}} {{% {tag} %}}").render(Context())
+
+    def integrities(self, rendered: str) -> list[str]:
+        return re.findall(r'integrity="([^"]+)"', rendered)
+
+    def test_integrity_computed_on_collected_files(self):
+        with self.settings(
+            DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            call_command("collectstatic", interactive=False, verbosity=0)
+            rendered_css = self.render("dsfr_css")
+            rendered_js = self.render("dsfr_js")
+
+            expected_css = []
+            for path in [DsfrStaticAssets.DSFR_CSS, DsfrStaticAssets.DSFR_UTILITY_CSS]:
+                stored_path = Path(self.static_root) / staticfiles_storage.stored_name(
+                    path
+                )
+                expected_css.append(calculate_sri_sha384_hash(stored_path.read_bytes()))
+
+        self.assertEqual(self.integrities(rendered_css), expected_css)
+        # The CSS content is rewritten by the storage
+        self.assertNotIn(INTEGRITY_CSS, expected_css)
+        self.assertNotIn(INTEGRITY_UTILITY_CSS, expected_css)
+        # The JS content is left untouched
+        self.assertEqual(
+            self.integrities(rendered_js), [INTEGRITY_JS_MODULE, INTEGRITY_JS_NOMODULE]
+        )
+
+    def test_integrity_omitted_without_collectstatic(self):
+        with (
+            self.settings(
+                DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+            ),
+            self.assertLogs("dsfr.utils", level="WARNING"),
+        ):
+            integrity = get_integrity(DsfrStaticAssets.DSFR_CSS)
+        # Integrity is omitted, the precomputed one would block the CSS
+        self.assertIsNone(integrity)
+
+    def test_integrity_tag_computed_on_collected_file(self):
+        with self.settings(
+            DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            call_command("collectstatic", interactive=False, verbosity=0)
+            rendered = self.render(f"dsfr_integrity '{OVERRIDES_CSS}'")
+            stored_path = Path(self.static_root) / staticfiles_storage.stored_name(
+                OVERRIDES_CSS
+            )
+        self.assertEqual(
+            rendered.strip(), calculate_sri_sha384_hash(stored_path.read_bytes())
+        )
+
+    def test_source_integrity_used_in_debug(self):
+        with self.settings(
+            DEBUG=True, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            rendered = self.render("dsfr_css")
+        self.assertEqual(
+            self.integrities(rendered), [INTEGRITY_CSS, INTEGRITY_UTILITY_CSS]
+        )
+
+
+class DsfrIntegrityTagTest(SimpleTestCase):
+    def setUp(self):
+        clear_integrity_cache()
+        self.addCleanup(clear_integrity_cache)
+
+    def render(self, path: str) -> str:
+        template = Template(f"{{% load dsfr_tags %}}{{% dsfr_integrity '{path}' %}}")
+        return template.render(Context())
+
+    def test_integrity_tag_rendered(self):
+        self.assertEqual(self.render(OVERRIDES_CSS), source_integrity(OVERRIDES_CSS))
+
+    def test_integrity_tag_empty_for_missing_file(self):
+        with self.assertLogs("dsfr.utils", level="WARNING"):
+            self.assertEqual(self.render("css/missing.css"), "")
+
+    def test_overridden_static_file_is_hashed(self):
+        with tempfile.TemporaryDirectory() as static_dir:
+            overridden = Path(static_dir) / DsfrStaticAssets.DSFR_CSS
+            overridden.parent.mkdir(parents=True)
+            overridden.write_bytes(b"body { color: red; }")
+            with self.settings(STATICFILES_DIRS=[static_dir]):
+                integrity = get_integrity(DsfrStaticAssets.DSFR_CSS)
+        self.assertEqual(integrity, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertNotEqual(integrity, INTEGRITY_CSS)
+
+    def get_integrity_before_and_after_edit(self, debug: bool) -> tuple:
+        with tempfile.TemporaryDirectory() as static_dir:
+            edited = Path(static_dir) / "css" / "edited.css"
+            edited.parent.mkdir(parents=True)
+            edited.write_bytes(b"body { color: red; }")
+            with self.settings(DEBUG=debug, STATICFILES_DIRS=[static_dir]):
+                before = get_integrity("css/edited.css")
+                edited.write_bytes(b"body { color: blue; }")
+                after = get_integrity("css/edited.css")
+        return before, after
+
+    def test_integrity_recomputed_in_debug(self):
+        before, after = self.get_integrity_before_and_after_edit(debug=True)
+        self.assertEqual(before, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertEqual(after, calculate_sri_sha384_hash(b"body { color: blue; }"))
+
+    def test_integrity_cached_without_debug(self):
+        before, after = self.get_integrity_before_and_after_edit(debug=False)
+        self.assertEqual(before, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertEqual(after, before)
+
+
+class DsfrChecksumsDeprecatedModuleTest(SimpleTestCase):
+    def test_deprecated_constants_computed_on_the_fly(self):
+        import dsfr.checksums
+
+        expected = {
+            "INTEGRITY_CSS": INTEGRITY_CSS,
+            "INTEGRITY_UTILITY_CSS": INTEGRITY_UTILITY_CSS,
+            "INTEGRITY_JS_MODULE": INTEGRITY_JS_MODULE,
+            "INTEGRITY_JS_NOMODULE": INTEGRITY_JS_NOMODULE,
+        }
+        for name, value in expected.items():
+            with self.subTest(name), self.assertWarns(DeprecationWarning):
+                self.assertEqual(getattr(dsfr.checksums, name), value)
+
+    def test_deprecated_module_unknown_attribute(self):
+        import dsfr.checksums
+
+        with self.assertRaises(AttributeError):
+            dsfr.checksums.UNKNOWN  # noqa: B018
 
 
 class DsfrFaviconTagTest(SimpleTestCase):
@@ -161,7 +346,24 @@ class DsfrAccordionTagTest(SimpleTestCase):
                     <p><b>Bold</b> and <em>emphatic</em> Example content</p>
                 </div>
             </section>
-            """,  # noqa
+            """,
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_accordion_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+            <section class="fr-accordion">
+                <h3 class="fr-accordion__title">
+                    <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="sample-accordion">Title of the accordion item</button>
+                </h3>
+                <div class="fr-collapse" id="sample-accordion">
+                    &lt;p&gt;&lt;b&gt;Bold&lt;/b&gt; and &lt;em>emphatic&lt;/em&gt; Example content&lt;/p&gt;
+                </div>
+            </section>
+            """,
             rendered_template,
         )
 
@@ -203,7 +405,7 @@ class DsfrAlertTagTest(SimpleTestCase):
     test_data = {
         "title": "Sample title",
         "type": "info",
-        "content": "Sample content",
+        "content": "Sample <b>bold</b> content",
         "heading_tag": "h3",
         "is_collapsible": True,
         "id": "test-alert-message",
@@ -214,7 +416,14 @@ class DsfrAlertTagTest(SimpleTestCase):
 
     def test_alert_tag_rendered(self):
         rendered_template = self.template_to_render.render(self.context)
-        self.assertInHTML("""<p>Sample content</p>""", rendered_template)
+        self.assertInHTML("""<p>Sample <b>bold</b> content</p>""", rendered_template)
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_alert_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """<p>Sample &lt;b&gt;bold&lt;/b&gt; content</p>""", rendered_template
+        )
 
     def test_alert_tag_heading_can_be_set(self):
         rendered_template = self.template_to_render.render(self.context)
@@ -226,10 +435,10 @@ class DsfrAlertTagTest(SimpleTestCase):
         rendered_template = self.template_to_render.render(self.context)
         self.assertInHTML(
             """
-            <button class="fr-btn--close fr-btn" title="Masquer le message" onclick="const alert = this.parentNode; alert.parentNode.removeChild(alert);">
+            <button type="button" class="fr-btn--close fr-btn" title="Masquer le message" onclick="const alert = this.parentNode; alert.parentNode.removeChild(alert);">
               Masquer le message
             </button>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -245,10 +454,33 @@ class DsfrAlertTagTest(SimpleTestCase):
         )
         self.assertInHTML(
             """
-            <button class="fr-btn--close fr-btn" title="Masquer le message" data-controller="close" data-action="close#onClick">
+            <button type="button" class="fr-btn--close fr-btn" title="Masquer le message" data-controller="close" data-action="close#onClick">
               Masquer le message
             </button>
-            """,  # noqa
+            """,
+            rendered_template,
+        )
+
+    def test_alert_tag_has_custom_attrs_through_kwargs(self):
+        template_to_render = Template(
+            "{% load dsfr_tags %} {% dsfr_alert title='coucou' collapsible_attrs=collapsible_attrs %}"
+        )
+        rendered_template = template_to_render.render(
+            Context(
+                {
+                    "collapsible_attrs": {
+                        "data-controller": "close",
+                        "data-action": "close#onClick",
+                    }
+                }
+            )
+        )
+        self.assertInHTML(
+            """
+            <button type="button" class="fr-btn--close fr-btn" title="Masquer le message" data-controller="close" data-action="close#onClick">
+              Masquer le message
+            </button>
+            """,
             rendered_template,
         )
 
@@ -476,7 +708,7 @@ class DsfrCardTagTest(SimpleTestCase):
         {"card_data": card_data, "extra_classes": extra_classes, "new_tab": new_tab}
     )
     template_to_render = Template(
-        "{% load dsfr_tags %} {% dsfr_card card_data extra_classes=extra_classes new_tab=newtab %}"  # noqa
+        "{% load dsfr_tags %} {% dsfr_card card_data extra_classes=extra_classes new_tab=newtab %}"
     )
 
     def test_card_is_created(self):
@@ -516,7 +748,7 @@ class DsfrCardTagTest(SimpleTestCase):
             <div class="fr-card__img">
                 <img src="https://test.gouv.fr/test.png" class="fr-responsive-img" alt="">
             </div>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -553,21 +785,21 @@ class DsfrConsentTagTest(SimpleTestCase):
             </div>
             <ul class="fr-consent-banner__buttons fr-btns-group fr-btns-group--right fr-btns-group--inline-reverse fr-btns-group--inline-sm">
                 <li>
-                <button class="fr-btn"
+                <button type="button" class="fr-btn"
                         id="consent-accept-all"
                         title="Autoriser tous les cookies">
                     Tout accepter
                 </button>
                 </li>
                 <li>
-                <button class="fr-btn"
+                <button type="button" class="fr-btn"
                         id="consent-reject-all"
                         title="Refuser tous les cookies">
                     Tout refuser
                 </button>
                 </li>
                 <li>
-                <button class="fr-btn fr-btn--secondary"
+                <button type="button" class="fr-btn fr-btn--secondary"
                         id="consent-customize"
                         data-fr-opened="false"
                         aria-controls="fr-consent-modal"
@@ -581,11 +813,58 @@ class DsfrConsentTagTest(SimpleTestCase):
             rendered_template,
         )
 
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_consent_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+        <div class="fr-consent-banner">
+        <h2 class="fr-h6">
+            À propos des cookies sur Django-DSFR
+        </h2>
+        <div class="fr-consent-banner__content">
+            <p class="fr-text--sm">
+                Bienvenue ! Nous utilisons des cookies pour améliorer votre expérience et les
+                services disponibles sur ce site. Pour en savoir plus, visitez la page &lt;a href="#"&gt;
+                Données personnelles et cookies&lt;/a&gt;. Vous pouvez, à tout moment, avoir le contrôle
+                sur les cookies que vous souhaitez activer.
+            </p>
+        </div>
+        <ul class="fr-consent-banner__buttons fr-btns-group fr-btns-group--right fr-btns-group--inline-reverse fr-btns-group--inline-sm">
+            <li>
+            <button type="button" class="fr-btn"
+                    id="consent-accept-all"
+                    title="Autoriser tous les cookies">
+                Tout accepter
+            </button>
+            </li>
+            <li>
+            <button type="button" class="fr-btn"
+                    id="consent-reject-all"
+                    title="Refuser tous les cookies">
+                Tout refuser
+            </button>
+            </li>
+            <li>
+            <button type="button" class="fr-btn fr-btn--secondary"
+                    id="consent-customize"
+                    data-fr-opened="false"
+                    aria-controls="fr-consent-modal"
+                    title="Personnaliser les cookies">
+                Personnaliser
+            </button>
+            </li>
+        </ul>
+        </div>
+        """,
+            rendered_template,
+        )
+
 
 class DsfrContentTagTest(SimpleTestCase):
     test_data = {
         "alt_text": "Silhouette stylisée représentant le soleil au-dessus de deux montagnes.",
-        "caption": "Image en largeur normale et en 4x3",
+        "caption": "Image en largeur normale et en 4x3 et <b>en gras</b>",
         "image_url": "/django-dsfr/static/img/placeholder.16x9.svg",
         "ratio_class": "fr-ratio-4x3",
     }
@@ -597,14 +876,32 @@ class DsfrContentTagTest(SimpleTestCase):
         rendered_template = self.template_to_render.render(self.context)
         self.assertInHTML(
             """
-            <figure class="fr-content-media" role="group" aria-label="Image en largeur normale et en 4x3">
+            <figure class="fr-content-media" role="group" aria-label="Image en largeur normale et en 4x3 et <b>en gras</b>">
             <div class="fr-content-media__img">
                 <img class="fr-responsive-img fr-ratio-4x3"
                     src="/django-dsfr/static/img/placeholder.16x9.svg"
                     alt="Silhouette stylisée représentant le soleil au-dessus de deux montagnes." />
             </div>
                 <figcaption class="fr-content-media__caption">
-                Image en largeur normale et en 4x3
+                Image en largeur normale et en 4x3 et <b>en gras</b>
+                </figcaption>
+            </figure>""",
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_content_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+            <figure class="fr-content-media" role="group" aria-label="Image en largeur normale et en 4x3 et &lt;b&gt;en gras&lt;/b&gt;">
+            <div class="fr-content-media__img">
+                <img class="fr-responsive-img fr-ratio-4x3"
+                    src="/django-dsfr/static/img/placeholder.16x9.svg"
+                    alt="Silhouette stylisée représentant le soleil au-dessus de deux montagnes." />
+            </div>
+                <figcaption class="fr-content-media__caption">
+                Image en largeur normale et en 4x3 et &lt;b&gt;en gras&lt;/b&gt;
                 </figcaption>
             </figure>""",
             rendered_template,
@@ -624,7 +921,7 @@ class DsfrFranceConnectTagTest(SimpleTestCase):
         self.assertInHTML(
             """
             <div class="fr-connect-group">
-                <button class="fr-connect"
+                <button type="submit" class="fr-connect"
                         id="france-connect">
                     <span class="fr-connect__login">S’identifier avec</span>
                     <span class="fr-connect__brand">FranceConnect</span>
@@ -654,7 +951,7 @@ class DsfrFranceConnectPlusTagTest(SimpleTestCase):
         self.assertInHTML(
             """
             <div class="fr-connect-group">
-                <button class="fr-connect fr-connect--plus"
+                <button type="submit" class="fr-connect fr-connect--plus"
                         id="france-connect-plus">
                     <span class="fr-connect__login">S’identifier avec</span>
                     <span class="fr-connect__brand">FranceConnect</span>
@@ -673,7 +970,7 @@ class DsfrFranceConnectPlusTagTest(SimpleTestCase):
 
 class DsfrHighlightTagTest(SimpleTestCase):
     test_data = {
-        "content": "Content of the highlight item (can include html)",
+        "content": "Content of the highlight item (can include <b>html</b>)",
         "title": "(Optional) Title of the highlight item",
         "heading_tag": "h4",
         "size_class": "fr-text--sm",
@@ -688,7 +985,21 @@ class DsfrHighlightTagTest(SimpleTestCase):
             """
             <div class="fr-highlight">
                 <p class="fr-text--sm">
-                    Content of the highlight item (can include html)
+                    Content of the highlight item (can include <b>html</b>)
+                </p>
+            </div>
+            """,
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_highlight_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+            <div class="fr-highlight">
+                <p class="fr-text--sm">
+                    Content of the highlight item (can include &lt;b&gt;html&lt;/b&gt;)
                 </p>
             </div>
             """,
@@ -786,7 +1097,7 @@ class DsfrLinkTagTest(SimpleTestCase):
             >
               Label of the link item <span class="fr-sr-only">Ouvre une nouvelle fenêtre</span>
             </a>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -799,7 +1110,7 @@ class DsfrLinkTagTest(SimpleTestCase):
             <a class="fr-link" href="">
               Label of the link item
             </a>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -815,7 +1126,7 @@ class DsfrLinkTagTest(SimpleTestCase):
             >
               Label of the link item
             </a>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -845,20 +1156,44 @@ class DsfrNoticeTagTest(SimpleTestCase):
                             lien</a>.
                     </span>
                 </p>
-                    <button class="fr-btn--close fr-btn"
+                    <button type="button" class="fr-btn--close fr-btn"
                         title="Masquer le message"
                         onclick="const notice = this.parentNode.parentNode.parentNode; notice.parentNode.removeChild(notice)">
                     Masquer le message
                     </button>
                 </div>
-            """,  # noqa
+            """,
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_notice_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+            <div class="fr-notice__body">
+                <p>
+                    <span class="fr-notice__title">
+                        Bandeau d’information importante avec &lt;a href='#'
+                            rel='noopener external'
+                            title="intitulé - Ouvre une nouvelle fenêtre" target='_blank'&gt;
+                            lien&lt;/a&gt;.
+                    </span>
+                </p>
+                    <button type="button" class="fr-btn--close fr-btn"
+                        title="Masquer le message"
+                        onclick="const notice = this.parentNode.parentNode.parentNode; notice.parentNode.removeChild(notice)">
+                    Masquer le message
+                    </button>
+                </div>
+            """,
             rendered_template,
         )
 
 
 class DsfrQuoteTagTest(SimpleTestCase):
     test_data = {
-        "text": "Développer vos sites et applications en utilisant des composants prêts à l'emploi, accessibles et ergonomiques",  # noqa
+        "text": "Développer vos sites et applications en utilisant des composants prêts à l'emploi, accessibles et ergonomiques",
         "source_url": "https://www.systeme-de-design.gouv.fr/",
         "author": "Auteur",
         "source": "Système de Design de l'État",
@@ -896,7 +1231,7 @@ class DsfrQuoteTagTest(SimpleTestCase):
                     </div>
                 </figcaption>
             </figure>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -923,7 +1258,7 @@ class DsfrQuoteTagTest(SimpleTestCase):
                     </div>
                 </figcaption>
             </figure>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -1031,7 +1366,7 @@ class DsfrSidemenuTagTest(SimpleTestCase):
                     </ul>
                 </div>
             </li>
-            """,  # noqa
+            """,
             self.rendered_template,
         )
 
@@ -1064,7 +1399,7 @@ class DsfrSummaryTagTest(SimpleTestCase):
                     </li>
                 </ol>
             </nav>
-            """,  # noqa
+            """,
             rendered_template,
         )
 
@@ -1099,6 +1434,96 @@ class DsfrSkiplinksTagTest(SimpleTestCase):
         )
 
 
+class DsfrTableTagTest(SimpleTestCase):
+    test_data = {
+        "caption": "Tableau basique",
+        "header": ["Colonne 1", "Colonne 2", "Colonne 3"],
+        "content": [["a", "<b>b</b>", "c"], ["d", "e", "f"]],
+        "extra_classes": "fr-table--sm",
+    }
+
+    def test_table_rendered(self):
+        context = Context({"test_data": self.test_data})
+        template_to_render = Template("{% load dsfr_tags %} {% dsfr_table test_data %}")
+        rendered_template = template_to_render.render(context)
+        self.assertInHTML(
+            """
+            <div class="fr-table fr-table--sm">
+  <div class="fr-table__wrapper">
+    <div class="fr-table__container">
+      <div class="fr-table__content">
+        <table>
+          <caption>Tableau basique</caption>
+            <thead>
+              <tr>
+                  <th scope="col">Colonne 1</th>
+                  <th scope="col">Colonne 2</th>
+                  <th scope="col">Colonne 3</th>
+              </tr>
+            </thead>
+          <tbody>
+              <tr>
+                  <td>a</td>
+                  <td><b>b</b></td>
+                  <td>c</td>
+              </tr>
+              <tr>
+                  <td>d</td>
+                  <td>e</td>
+                  <td>f</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+            """,
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_table_rendered_unsafe(self):
+        context = Context({"test_data": self.test_data})
+        template_to_render = Template("{% load dsfr_tags %} {% dsfr_table test_data %}")
+        rendered_template = template_to_render.render(context)
+        self.assertInHTML(
+            """
+            <div class="fr-table fr-table--sm">
+  <div class="fr-table__wrapper">
+    <div class="fr-table__container">
+      <div class="fr-table__content">
+        <table>
+          <caption>Tableau basique</caption>
+            <thead>
+              <tr>
+                  <th scope="col">Colonne 1</th>
+                  <th scope="col">Colonne 2</th>
+                  <th scope="col">Colonne 3</th>
+              </tr>
+            </thead>
+          <tbody>
+              <tr>
+                  <td>a</td>
+                  <td>&lt;b&gt;b&lt;/b&gt;</td>
+                  <td>c</td>
+              </tr>
+              <tr>
+                  <td>d</td>
+                  <td>e</td>
+                  <td>f</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+            """,
+            rendered_template,
+        )
+
+
 class DsfrTagTagTest(SimpleTestCase):
     def test_basic_tag_rendered(self):
         test_data = {
@@ -1128,11 +1553,11 @@ class DsfrTagTagTest(SimpleTestCase):
 
         context = Context({"test_data": test_data})
         template_to_render = Template(
-            "{% load dsfr_tags %} {% dsfr_tag test_data extra_classes='fr-icon-arrow-right-line fr-tag--icon-left' %}"  # noqa
+            "{% load dsfr_tags %} {% dsfr_tag test_data extra_classes='fr-icon-arrow-right-line fr-tag--icon-left' %}"
         )
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
-            """<p class="fr-tag fr-icon-arrow-right-line fr-tag--icon-left">Label of the tag item</p>""",  # noqa
+            """<p class="fr-tag fr-icon-arrow-right-line fr-tag--icon-left">Label of the tag item</p>""",
             rendered_template,
         )
 
@@ -1147,7 +1572,7 @@ class DsfrTagTagTest(SimpleTestCase):
         template_to_render = Template("{% load dsfr_tags %} {% dsfr_tag test_data %}")
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
-            """<a href="#" class="fr-tag" onclick="console.log(&#x27;clicked&#x27;);">Label of the tag item</a>""",  # noqa
+            """<a href="#" class="fr-tag" onclick="console.log(&#x27;clicked&#x27;);">Label of the tag item</a>""",
             rendered_template,
         )
 
@@ -1161,7 +1586,7 @@ class DsfrTagTagTest(SimpleTestCase):
         template_to_render = Template("{% load dsfr_tags %} {% dsfr_tag test_data %}")
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
-            """<button type="button" class="fr-tag fr-tag--dismiss" aria-label="Retirer le filtre Label of the tag item" onclick="event.preventDefault(); this.parentNode.removeChild(this);">Label of the tag item</button>""",  # noqa
+            """<button type="button" class="fr-tag fr-tag--dismiss" aria-label="Retirer le filtre Label of the tag item" onclick="event.preventDefault(); this.parentNode.removeChild(this);">Label of the tag item</button>""",
             rendered_template,
         )
 
@@ -1185,8 +1610,9 @@ class DsfrToggleTagTest(SimpleTestCase):
             """
             <div class="fr-toggle fr-toggle--label-left fr-toggle--border-bottom">
                 <input type="checkbox"
+                        name="toggle"
                         class="fr-toggle__input"
-                        aria-describedby="toggle-full-hint-text"
+                        aria-describedby="id_toggle_helptext"
                         id="toggle-full">
                 <label class="fr-toggle__label"
                         for="toggle-full"
@@ -1194,7 +1620,7 @@ class DsfrToggleTagTest(SimpleTestCase):
                         data-fr-unchecked-label="Désactivé">
                     Interrupteur complet aligné à gauche
                 </label>
-                    <p class="fr-hint-text" id="toggle-full-hint-text">
+                    <p class="fr-hint-text" id="id_toggle_helptext">
                     Cet interrupteur présente toutes les options disponibles
                     </p>
                 </div>
@@ -1281,7 +1707,7 @@ class DsfrTranscriptionTagTest(SimpleTestCase):
         self.assertInHTML(
             """
             <div class="fr-transcription">
-                <button class="fr-transcription__btn"
+                <button type="button" class="fr-transcription__btn"
                         aria-expanded="false"
                         aria-controls="fr-transcription__collapse-transcription-test">
                     Transcription
@@ -1290,7 +1716,7 @@ class DsfrTranscriptionTagTest(SimpleTestCase):
                     <div class="fr-transcription__footer">
                         <div class="fr-transcription__actions-group">
 
-                            <button class="fr-btn fr-btn--fullscreen"
+                            <button type="button" class="fr-btn fr-btn--fullscreen"
                                     aria-controls="fr-transcription-modal-transcription-test"
                                     data-fr-opened="false"
                                     title="Agrandir">
@@ -1308,7 +1734,7 @@ class DsfrTranscriptionTagTest(SimpleTestCase):
                                     <div class="fr-modal__body">
                                         <div class="fr-modal__header">
 
-                                            <button class="fr-btn--close fr-btn"
+                                            <button type="button" class="fr-btn--close fr-btn"
                                                     aria-controls="fr-transcription-modal-transcription-test"
                                                     title="Fermer">
                                                 Fermer
@@ -1328,7 +1754,64 @@ class DsfrTranscriptionTagTest(SimpleTestCase):
                     </dialog>
                 </div>
             </div>
-            """,  # noqa
+            """,
+            rendered_template,
+        )
+
+    @override_settings(DSFR_CONTENT_IS_SAFE=False)
+    def test_summary_tag_rendered_unsafe(self):
+        rendered_template = self.template_to_render.render(self.context)
+        self.assertInHTML(
+            """
+            <div class="fr-transcription">
+                <button type="button" class="fr-transcription__btn"
+                        aria-expanded="false"
+                        aria-controls="fr-transcription__collapse-transcription-test">
+                    Transcription
+                </button>
+                <div class="fr-collapse" id="fr-transcription__collapse-transcription-test">
+                    <div class="fr-transcription__footer">
+                        <div class="fr-transcription__actions-group">
+
+                            <button type="button" class="fr-btn fr-btn--fullscreen"
+                                    aria-controls="fr-transcription-modal-transcription-test"
+                                    data-fr-opened="false"
+                                    title="Agrandir">
+                                Agrandir
+                            </button>
+                        </div>
+                    </div>
+                    <dialog id="fr-transcription-modal-transcription-test"
+                            class="fr-modal"
+                            role="dialog"
+                            aria-labelledby="fr-transcription-modal-transcription-test-title">
+                        <div class="fr-container fr-container--fluid fr-container-md">
+                            <div class="fr-grid-row fr-grid-row--center">
+                                <div class="fr-col-12 fr-col-md-10 fr-col-lg-8">
+                                    <div class="fr-modal__body">
+                                        <div class="fr-modal__header">
+
+                                            <button type="button" class="fr-btn--close fr-btn"
+                                                    aria-controls="fr-transcription-modal-transcription-test"
+                                                    title="Fermer">
+                                                Fermer
+                                            </button>
+                                        </div>
+                                        <div class="fr-modal__content">
+                                            <h2 id="fr-transcription-modal-transcription-test-title"
+                                                class="fr-modal__title">
+                                                Transcription
+                                            </h2>
+                                            &lt;div&gt;&lt;p&gt;Courte transcription basique&lt;/p&gt;&lt;/div&gt;
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </dialog>
+                </div>
+            </div>
+            """,
             rendered_template,
         )
 

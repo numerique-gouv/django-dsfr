@@ -1,26 +1,26 @@
 import warnings
-from typing import Iterable
+from collections.abc import Iterable
 
+import django
 from django import template
 from django.conf import settings
-from django.contrib.messages.constants import DEBUG, INFO, SUCCESS, WARNING, ERROR
+from django.contrib.messages.constants import DEBUG, ERROR, INFO, SUCCESS, WARNING
 from django.core.paginator import Page
+from django.forms import BoundField
 from django.template import Template
 from django.template.context import Context
+from django.template.defaultfilters import stringfilter
 from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 
-from dsfr.checksums import (
-    INTEGRITY_CSS,
-    INTEGRITY_UTILITY_CSS,
-    INTEGRITY_JS_MODULE,
-    INTEGRITY_JS_NOMODULE,
-)
 from dsfr.constants import DsfrStaticAssets
 from dsfr.utils import (
+    dsfr_input_class_attr,
     find_active_menu_items,
     generate_random_id,
+    get_integrity,
     parse_tag_args,
-    dsfr_input_class_attr,
 )
 
 register = template.Library()
@@ -42,6 +42,10 @@ Tags used in the "DSFR" templates.
 # Global tags
 
 
+def use_integrity_checksums() -> bool:
+    return getattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS", True) is not False
+
+
 @register.inclusion_tag("dsfr/global_css.html")
 def dsfr_css() -> dict:
     """
@@ -53,16 +57,12 @@ def dsfr_css() -> dict:
     **Usage**:
         `{% dsfr_css %}`
     """
-    tag_data = {}
-    tag_data["INTEGRITY_CSS"] = INTEGRITY_CSS
-    tag_data["INTEGRITY_UTILITY_CSS"] = INTEGRITY_UTILITY_CSS
 
-    tag_data["USE_INTEGRITY_CHECKSUMS"] = True
-    if (
-        hasattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS")
-        and settings.DSFR_USE_INTEGRITY_CHECKSUMS is False
-    ):
-        tag_data["USE_INTEGRITY_CHECKSUMS"] = False
+    tag_data = {}
+    tag_data["INTEGRITY_CSS"] = get_integrity(DsfrStaticAssets.DSFR_CSS)
+    tag_data["INTEGRITY_UTILITY_CSS"] = get_integrity(DsfrStaticAssets.DSFR_UTILITY_CSS)
+
+    tag_data["USE_INTEGRITY_CHECKSUMS"] = use_integrity_checksums()
 
     return {"self": tag_data, "DsfrStaticAssets": DsfrStaticAssets}
 
@@ -84,17 +84,29 @@ def dsfr_js(context, *args, **kwargs) -> dict:
     ]
     tag_data = parse_tag_args(args, kwargs, allowed_keys)
 
-    tag_data["INTEGRITY_JS_MODULE"] = INTEGRITY_JS_MODULE
-    tag_data["INTEGRITY_JS_NOMODULE"] = INTEGRITY_JS_NOMODULE
+    tag_data["INTEGRITY_JS_MODULE"] = get_integrity(DsfrStaticAssets.DSFR_MODULE_JS)
+    tag_data["INTEGRITY_JS_NOMODULE"] = get_integrity(DsfrStaticAssets.DSFR_NOMODULE_JS)
 
-    tag_data["USE_INTEGRITY_CHECKSUMS"] = True
-    if (
-        hasattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS")
-        and settings.DSFR_USE_INTEGRITY_CHECKSUMS is False
-    ):
-        tag_data["USE_INTEGRITY_CHECKSUMS"] = False
+    tag_data["USE_INTEGRITY_CHECKSUMS"] = use_integrity_checksums()
 
     return {"self": tag_data, "DsfrStaticAssets": DsfrStaticAssets}
+
+
+@register.simple_tag
+def dsfr_integrity(path: str) -> str:
+    """
+    Returns the Subresource Integrity (SRI) hash of any static file, as served
+    (see `dsfr.utils.get_integrity`). Returns an empty string if the file
+    can't be read: an empty integrity attribute disables the check.
+
+    **Tag name**:
+        dsfr_integrity
+
+    **Usage**:
+        `<link rel="stylesheet" href="{% static 'css/site.css' %}"
+        integrity="{% dsfr_integrity 'css/site.css' %}">`
+    """
+    return get_integrity(path) or ""
 
 
 @register.inclusion_tag("dsfr/favicon.html")
@@ -109,7 +121,7 @@ def dsfr_favicon() -> None:
         `{% dsfr_favicon %}`
     """
 
-    return None
+    return
 
 
 @register.inclusion_tag("dsfr/theme_modale.html")
@@ -123,7 +135,7 @@ def dsfr_theme_modale() -> None:
     **Usage**:
         `{% dsfr_theme_modale %}`
     """
-    return None
+    return
 
 
 # DSFR components
@@ -209,7 +221,7 @@ def dsfr_alert(*args, **kwargs) -> dict:
 
     **Usage**:
         `{% dsfr_alert data_dict %}`
-    """  # noqa
+    """
 
     allowed_keys = [
         "id",
@@ -218,6 +230,7 @@ def dsfr_alert(*args, **kwargs) -> dict:
         "content",
         "heading_tag",
         "is_collapsible",
+        "collapsible_attrs",
         "extra_classes",
     ]
     tag_data = parse_tag_args(args, kwargs, allowed_keys)
@@ -313,7 +326,7 @@ def dsfr_breadcrumb(context: Context, tag_data: dict | None = None) -> dict:
 
     **Usage**:
         `{% dsfr_breadcrumb data_dict %}`
-    """  # noqa
+    """
 
     if not tag_data:
         if "breadcrumb_data" in context:
@@ -536,7 +549,8 @@ def dsfr_card(*args, **kwargs) -> dict:
 
     **Usage**:
         `{% dsfr_card data_dict %}`
-    """  # noqa
+    """
+
     allowed_keys = [
         "title",
         "heading_tag",
@@ -1374,7 +1388,7 @@ def dsfr_tile(*args, **kwargs) -> dict:
     return {"self": tag_data}
 
 
-@register.inclusion_tag("dsfr/toggle.html")
+@register.simple_tag
 def dsfr_toggle(*args, **kwargs) -> dict:
     """
     Returns a toggle item. Takes a dict as parameter, with the following structure:
@@ -1382,6 +1396,7 @@ def dsfr_toggle(*args, **kwargs) -> dict:
     ```python
     data_dict = {
         "label": "Label of the item",
+        "name": "(Optional) `name` attribute of the item, defaults to 'toggle'",
         "help_text": "(Optional) string explaining the intended use of the item",
         "is_disabled": '''(Optional) boolean that indicate if the toggle is activated
         (default: False)''',
@@ -1405,22 +1420,35 @@ def dsfr_toggle(*args, **kwargs) -> dict:
         `{% dsfr_toggle data_dict %}`
     """
 
+    from dsfr.fields import ToggleField
+    from dsfr.forms import DsfrBaseForm
+
     allowed_keys = [
         "label",
+        "name",
         "help_text",
         "is_disabled",
         "extra_classes",
         "id",
     ]
     tag_data = parse_tag_args(args, kwargs, allowed_keys)
+    tag_data.setdefault("id", generate_random_id("toggle"))
+    tag_data.setdefault("is_disabled", False)
+    tag_data.setdefault("name", "toggle")
 
-    if "id" not in tag_data:
-        tag_data["id"] = generate_random_id("toggle")
+    field = ToggleField(
+        required=False, label=tag_data["label"], help_text=tag_data.get("help_text", "")
+    )
+    if tag_data.get("is_disabled", False):
+        field.widget.attrs["disabled"] = tag_data["is_disabled"]
+    if tag_data.get("extra_classes", None):
+        field.widget.dsfr_wrapper_class += " " + tag_data["extra_classes"]
+    if tag_data.get("id", None):
+        field.widget.attrs["id"] = tag_data["id"]
 
-    if "is_disabled" not in tag_data:
-        tag_data["is_disabled"] = False
-
-    return {"self": tag_data}
+    form = DsfrBaseForm()
+    form.fields[tag_data["name"]] = field
+    return form[tag_data["name"]].as_field_group()
 
 
 @register.inclusion_tag("dsfr/tooltip.html")
@@ -1574,7 +1602,7 @@ def dsfr_django_messages(
 
     **Usage**:
         `{% dsfr_django_messages data_dict %}`
-    """  # noqa
+    """
 
     messages = context.get("messages")
 
@@ -1618,10 +1646,8 @@ def dsfr_django_messages(
     )
 
 
-@register.inclusion_tag(
-    "dsfr/form_field_snippets/field_snippet.html", takes_context=True
-)
-def dsfr_form_field(context, field) -> dict:
+@register.simple_tag
+def dsfr_form_field(field: BoundField) -> str:
     """
     Returns the HTML for a form field snippet
 
@@ -1640,8 +1666,17 @@ def dsfr_form_field(context, field) -> dict:
     if field == "":
         raise AttributeError("Invalid form field name in dsfr_form_field.")
 
-    context.update({"field": field})
-    return context
+    if django.VERSION >= (5, 0):
+        warnings.warn(
+            (
+                "{% dsfr_form_field field %} is deprecated; please use {{ field.as_field_group }}"
+                "or {{ field.as_hidden }} in your template instead"
+            ),
+            DeprecationWarning,
+            stacklevel=3,
+        )
+
+    return field.as_hidden() if field.is_hidden else field.as_field_group()
 
 
 register.filter(name="dsfr_input_class_attr", filter_func=dsfr_input_class_attr)
@@ -1662,8 +1697,8 @@ def url_remplace_params(context: Context, **kwargs):
     """
     query = context["request"].GET.copy()
 
-    for k in kwargs:
-        query[k] = kwargs[k]
+    for k, v in kwargs.items():
+        query[k] = v
 
     return query.urlencode()
 
@@ -1744,3 +1779,26 @@ def dsfr_form(context: Context):
         """The dsfr_form tag is deprecated since django-dsfr 2.0.0.
         Please use a normal {{ form }} tag.""",
     )
+
+
+# Deprecated tags
+@register.simple_tag
+def dsfr_mark_optionnal_fields(bf):
+    mark_optional_fields = getattr(settings, "DSFR_MARK_OPTIONAL_FIELDS", False)
+    if bf.field.required and not mark_optional_fields:
+
+        return mark_safe(  # nosec B308
+            '<span class="fr-required-marker" aria-hidden="true"> *</span>'
+        )
+    elif not bf.field.required and mark_optional_fields:
+        return f" {_('(Optional)')}"
+
+    return ""
+
+
+# Deprecated tags
+@register.filter
+@stringfilter
+def dsfr_maybe_safe(value: str):
+    content_is_safe = getattr(settings, "DSFR_CONTENT_IS_SAFE", True)
+    return mark_safe(value) if content_is_safe else value  # nosec B308 B703
