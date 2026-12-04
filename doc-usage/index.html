@@ -10,10 +10,10 @@
     
 <link rel="stylesheet"
       href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css"
-      integrity="sha384-YCukMJNHKyiRQ1GFeGXOd6Lov744PkUweAfT5XIkIQ5+6sIQSnSyfyZr8syKCdJp">
+      integrity="sha384-YCukMJNHKyiRQ1GFeGXOd6Lov744PkUweAfT5XIkIQ5+6sIQSnSyfyZr8syKCdJp" crossorigin="anonymous">
 <link rel="stylesheet"
       href="/django-dsfr/static/dsfr/dist/utility/utility.min.css"
-      integrity="sha384-5P5DFFqorcEBpfnK9WHu/Ralfr7ZxyCZh0ryaJbgucSvc71+qRYdGvNEcyMqQwa/">
+      integrity="sha384-5P5DFFqorcEBpfnK9WHu/Ralfr7ZxyCZh0ryaJbgucSvc71+qRYdGvNEcyMqQwa/" crossorigin="anonymous">
 <link rel="stylesheet"
       href="/django-dsfr/static/css/dsfr-django-overrides.css">
 
@@ -781,10 +781,10 @@
   <button type="button"
           class="fr-breadcrumb__button"
           aria-expanded="false"
-          aria-controls="breadcrumb-otxgmkzvxkmmuzar">
+          aria-controls="breadcrumb-jxhczsefmghymepq">
     Voir le fil d’Ariane
   </button>
-  <div class="fr-collapse" id="breadcrumb-otxgmkzvxkmmuzar">
+  <div class="fr-collapse" id="breadcrumb-jxhczsefmghymepq">
     <ol class="fr-breadcrumb__list">
       <li>
         <a class="fr-breadcrumb__link" href="/django-dsfr">Accueil</a>
@@ -807,8 +807,8 @@
         
 <nav role="navigation"
      class="fr-summary"
-     aria-labelledby="fr-summary-qmvkxytptjmmfbzw-title">
-  <p class="fr-summary__title" id="fr-summary-qmvkxytptjmmfbzw-title">
+     aria-labelledby="fr-summary-wsksarktclyvihdr-title">
+  <p class="fr-summary__title" id="fr-summary-wsksarktclyvihdr-title">
     Sommaire
   </p>
   <ol class="fr-summary__list">
@@ -855,6 +855,28 @@
     
       <li>
   <a class="fr-summary__link" href="#parametres-optionnels">Paramètres (optionnels)</a>
+  
+</li>
+
+    
+      <li>
+  <a class="fr-summary__link" href="#checksums-dintegrite">Checksums d’intégrité</a>
+  
+    <ol>
+      
+        <li>
+  <a class="fr-summary__link" href="#site-derriere-un-proxy-ou-un-cdn-cloudflare-imperva">Site derrière un proxy ou un CDN (Cloudflare, Imperva…)</a>
+  
+</li>
+
+      
+        <li>
+  <a class="fr-summary__link" href="#module-dsfrchecksums-obsolete">Module dsfr.checksums (obsolète)</a>
+  
+</li>
+
+      
+    </ol>
   
 </li>
 
@@ -938,14 +960,82 @@ dans l’<a href="https://docs.djangoproject.com/fr/5.0/ref/contrib/admin/">admi
     paramètres obsolètes à l’intérieur des template tags</li>
 <li>
 <p><code>DSFR_USE_INTEGRITY_CHECKSUMS</code>  (défaut: <code>True</code>)  : si <code>True</code>, intègre des
-    checksums d’intégrité sur les fichiers CSS et JS globaux. À désactiver si
-    cela pose des problèmes avec d’autres modules Django comme Whitenoise.</p>
+    checksums d’intégrité sur les fichiers CSS et JS globaux insérés par
+    <code>{% dsfr_css %}</code> et <code>{% dsfr_js %}</code> (voir
+    <a href="#checksums-dintegrite">Checksums d’intégrité</a>).</p>
 </li>
 <li>
 <p>Créez un objet "DsfrConfig" dans le panneau d’administration
     (section Système de design de l’État &gt; Configurations.)</p>
 </li>
 </ul>
+<h2 id="checksums-dintegrite">Checksums d’intégrité</h2>
+<p>Les checksums d’intégrité (<a href="https://developer.mozilla.org/fr/docs/Web/Security/Subresource_Integrity">Subresource Integrity</a>)
+sont calculés à la volée, une seule fois par processus, à partir du fichier
+réellement servi :</p>
+<ul>
+<li>avec un stockage qui réécrit les fichiers statiques
+    (<code>ManifestStaticFilesStorage</code>, <code>CompressedManifestStaticFilesStorage</code> de
+    Whitenoise, etc.) et <code>DEBUG = False</code>, à partir du fichier généré par
+    <code>collectstatic</code> ;</li>
+<li>sinon, à partir du fichier trouvé par les <em>finders</em> de Django, ce qui prend
+    en compte un fichier surchargé dans <code>STATICFILES_DIRS</code>.</li>
+</ul>
+<p>Si le fichier ne peut pas être lu (par exemple si <code>collectstatic</code> n’a pas été
+lancé), le checksum est omis et un avertissement est journalisé.</p>
+<p>Ils sont aussi disponibles pour n’importe quel fichier statique du projet,
+dans un gabarit :</p>
+<div class="dsfr-code"><pre><span></span><code><span class="cp">{%</span> <span class="k">load</span> <span class="nv">static</span> <span class="nv">dsfr_tags</span> <span class="cp">%}</span>
+<span class="x">&lt;link rel="stylesheet"</span>
+<span class="x">      href="</span><span class="cp">{%</span> <span class="k">static</span> <span class="s1">'css/site.css'</span> <span class="cp">%}</span><span class="x">"</span>
+<span class="x">      integrity="</span><span class="cp">{%</span> <span class="k">dsfr_integrity</span> <span class="s1">'css/site.css'</span> <span class="cp">%}</span><span class="x">"</span>
+<span class="x">      crossorigin="anonymous"&gt;</span>
+</code></pre></div>
+
+<p>L’attribut <code>crossorigin="anonymous"</code> est nécessaire si les fichiers statiques
+sont servis depuis un autre domaine (voir plus bas) et sans effet sinon.</p>
+<p>ou en Python :</p>
+<div class="dsfr-code"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dsfr.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_integrity</span>
+
+<span class="n">get_integrity</span><span class="p">(</span><span class="s2">"css/site.css"</span><span class="p">)</span>  <span class="c1"># "sha384-…", ou None si le fichier est illisible</span>
+</code></pre></div>
+
+<p>Le tag renvoie une chaîne vide si le fichier ne peut pas être lu : un attribut
+<code>integrity</code> vide désactive la vérification. Il ne dépend pas du paramètre
+<code>DSFR_USE_INTEGRITY_CHECKSUMS</code>.</p>
+<h3 id="site-derriere-un-proxy-ou-un-cdn-cloudflare-imperva">Site derrière un proxy ou un CDN (Cloudflare, Imperva…)</h3>
+<p>Le navigateur vérifie le checksum sur le fichier qu’il reçoit : si un
+intermédiaire modifie les fichiers CSS ou JS, ils sont bloqués. Dans ce cas :</p>
+<ul>
+<li>désactivez les optimisations qui réécrivent les fichiers statiques
+    (minification, réécriture des scripts comme Rocket Loader chez Cloudflare,
+    optimisation de contenu chez Imperva…) ou envoyez l’en-tête
+    <code>Cache-Control: no-transform</code> sur ces fichiers (avec Whitenoise, via
+    <code>WHITENOISE_ADD_HEADERS_FUNCTION</code>). La compression (gzip, brotli) ne pose
+    pas de problème ;</li>
+<li>privilégiez un stockage avec empreinte dans le nom des fichiers
+    (<code>ManifestStaticFilesStorage</code>, <code>CompressedManifestStaticFilesStorage</code>) :
+    sinon, après une mise à jour, le cache peut servir un ancien fichier
+    avec un nouveau checksum, et il faut alors purger le cache à chaque
+    déploiement ;</li>
+<li>si les fichiers statiques sont servis depuis un autre domaine que les pages
+    (<code>STATIC_URL</code> absolue, bucket S3, sous-domaine de CDN…), le navigateur ne
+    vérifie le checksum que si le fichier est chargé en CORS. Les tags
+    <code>{% dsfr_css %}</code> et <code>{% dsfr_js %}</code> ajoutent pour cela
+    <code>crossorigin="anonymous"</code> à côté de l’attribut <code>integrity</code>, et le serveur
+    des fichiers statiques doit renvoyer l’en-tête <code>Access-Control-Allow-Origin</code>
+    (c’est le cas par défaut avec Whitenoise, à configurer sur un bucket S3 ou
+    un CDN).</li>
+</ul>
+<p>Si une de ces conditions ne peut pas être remplie, désactivez les checksums
+avec <code>DSFR_USE_INTEGRITY_CHECKSUMS = False</code>. En cas de problème, la console du
+navigateur affiche une erreur du type
+<code>Failed to find a valid digest in the 'integrity' attribute</code>.</p>
+<h3 id="module-dsfrchecksums-obsolete">Module <code>dsfr.checksums</code> (obsolète)</h3>
+<p>Le module <code>dsfr.checksums</code> (<code>INTEGRITY_CSS</code>, <code>INTEGRITY_UTILITY_CSS</code>,
+<code>INTEGRITY_JS_MODULE</code>, <code>INTEGRITY_JS_NOMODULE</code>) est obsolète : ses valeurs
+sont désormais calculées de la même manière et son utilisation émet un
+<code>DeprecationWarning</code>. Il sera supprimé dans une prochaine version majeure.</p>
 <h2 id="application-dexemple">Application d’exemple</h2>
 <p>Vous pouvez prendre exemple sur cette application (cf. <a href="https://github.com/numerique-gouv/django-dsfr/tree/main/example_app">code source</a>).</p>
 <p>Elle consiste en un générateur pour la présente documentation. Dans la mesure
@@ -1244,11 +1334,11 @@ target="_blank" rel="noreferrer noopener">Dépôt Github</a>
     
 <script type="module"
         src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js"
-        integrity="sha384-X74emiCarEPSrcS8UDhKQLhB+5jLUZsM9N+7okITLuqE5bvSnjC1zlnruXbhH+RO"
+        integrity="sha384-X74emiCarEPSrcS8UDhKQLhB+5jLUZsM9N+7okITLuqE5bvSnjC1zlnruXbhH+RO" crossorigin="anonymous"
         ></script>
 <script nomodule
         src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js"
-        integrity="sha384-rJCIIHcEfJiYS5zMZ9uNn7J3UpbPZ1/AJPG0k7zddfEM6b6Q/8kgTwAEw6Bm8Eeo"
+        integrity="sha384-rJCIIHcEfJiYS5zMZ9uNn7J3UpbPZ1/AJPG0k7zddfEM6b6Q/8kgTwAEw6Bm8Eeo" crossorigin="anonymous"
         ></script>
 
 
