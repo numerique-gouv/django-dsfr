@@ -14,17 +14,12 @@ from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
-from dsfr.checksums import (
-    INTEGRITY_CSS,
-    INTEGRITY_JS_MODULE,
-    INTEGRITY_JS_NOMODULE,
-    INTEGRITY_UTILITY_CSS,
-)
 from dsfr.constants import DsfrStaticAssets
 from dsfr.utils import (
     dsfr_input_class_attr,
     find_active_menu_items,
     generate_random_id,
+    get_integrity,
     parse_tag_args,
 )
 
@@ -47,6 +42,10 @@ Tags used in the "DSFR" templates.
 # Global tags
 
 
+def use_integrity_checksums() -> bool:
+    return getattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS", True) is not False
+
+
 @register.inclusion_tag("dsfr/global_css.html")
 def dsfr_css() -> dict:
     """
@@ -60,15 +59,10 @@ def dsfr_css() -> dict:
     """
 
     tag_data = {}
-    tag_data["INTEGRITY_CSS"] = INTEGRITY_CSS
-    tag_data["INTEGRITY_UTILITY_CSS"] = INTEGRITY_UTILITY_CSS
+    tag_data["INTEGRITY_CSS"] = get_integrity(DsfrStaticAssets.DSFR_CSS)
+    tag_data["INTEGRITY_UTILITY_CSS"] = get_integrity(DsfrStaticAssets.DSFR_UTILITY_CSS)
 
-    tag_data["USE_INTEGRITY_CHECKSUMS"] = True
-    if (
-        hasattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS")
-        and settings.DSFR_USE_INTEGRITY_CHECKSUMS is False
-    ):
-        tag_data["USE_INTEGRITY_CHECKSUMS"] = False
+    tag_data["USE_INTEGRITY_CHECKSUMS"] = use_integrity_checksums()
 
     return {"self": tag_data, "DsfrStaticAssets": DsfrStaticAssets}
 
@@ -90,17 +84,29 @@ def dsfr_js(context, *args, **kwargs) -> dict:
     ]
     tag_data = parse_tag_args(args, kwargs, allowed_keys)
 
-    tag_data["INTEGRITY_JS_MODULE"] = INTEGRITY_JS_MODULE
-    tag_data["INTEGRITY_JS_NOMODULE"] = INTEGRITY_JS_NOMODULE
+    tag_data["INTEGRITY_JS_MODULE"] = get_integrity(DsfrStaticAssets.DSFR_MODULE_JS)
+    tag_data["INTEGRITY_JS_NOMODULE"] = get_integrity(DsfrStaticAssets.DSFR_NOMODULE_JS)
 
-    tag_data["USE_INTEGRITY_CHECKSUMS"] = True
-    if (
-        hasattr(settings, "DSFR_USE_INTEGRITY_CHECKSUMS")
-        and settings.DSFR_USE_INTEGRITY_CHECKSUMS is False
-    ):
-        tag_data["USE_INTEGRITY_CHECKSUMS"] = False
+    tag_data["USE_INTEGRITY_CHECKSUMS"] = use_integrity_checksums()
 
     return {"self": tag_data, "DsfrStaticAssets": DsfrStaticAssets}
+
+
+@register.simple_tag
+def dsfr_integrity(path: str) -> str:
+    """
+    Returns the Subresource Integrity (SRI) hash of any static file, as served
+    (see `dsfr.utils.get_integrity`). Returns an empty string if the file
+    can't be read: an empty integrity attribute disables the check.
+
+    **Tag name**:
+        dsfr_integrity
+
+    **Usage**:
+        `<link rel="stylesheet" href="{% static 'css/site.css' %}"
+        integrity="{% dsfr_integrity 'css/site.css' %}">`
+    """
+    return get_integrity(path) or ""
 
 
 @register.inclusion_tag("dsfr/favicon.html")

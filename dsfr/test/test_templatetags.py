@@ -1,14 +1,33 @@
-from unittest.mock import MagicMock
+import re
+import tempfile
+from pathlib import Path
+from unittest.mock import MagicMock, patch
 
+from django.contrib.staticfiles import finders
+from django.contrib.staticfiles.storage import staticfiles_storage
+from django.core.management import call_command
 from django.template import Context, Template
 from django.test import SimpleTestCase, override_settings
 
-from dsfr.checksums import (
-    INTEGRITY_CSS,
-    INTEGRITY_JS_MODULE,
-    INTEGRITY_JS_NOMODULE,
-)
+from dsfr.constants import DsfrStaticAssets
 from dsfr.templatetags.dsfr_tags import concatenate, hyphenate
+from dsfr.utils import (
+    calculate_sri_sha384_hash,
+    clear_integrity_cache,
+    get_integrity,
+)
+
+
+def source_integrity(path: str) -> str:
+    # Integrity of the source file, as found by the staticfiles finders
+    return calculate_sri_sha384_hash(Path(finders.find(path)).read_bytes())  # type: ignore
+
+
+INTEGRITY_CSS = source_integrity(DsfrStaticAssets.DSFR_CSS)
+INTEGRITY_UTILITY_CSS = source_integrity(DsfrStaticAssets.DSFR_UTILITY_CSS)
+INTEGRITY_JS_MODULE = source_integrity(DsfrStaticAssets.DSFR_MODULE_JS)
+INTEGRITY_JS_NOMODULE = source_integrity(DsfrStaticAssets.DSFR_NOMODULE_JS)
+OVERRIDES_CSS = DsfrStaticAssets.DSFR_OVERRIDES_CSS
 
 
 class DsfrCssTagTest(SimpleTestCase):
@@ -17,7 +36,7 @@ class DsfrCssTagTest(SimpleTestCase):
         template_to_render = Template("{% load dsfr_tags %} {% dsfr_css %}")
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
-            f'<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css"  integrity="{INTEGRITY_CSS}">',
+            f'<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css"  integrity="{INTEGRITY_CSS}" crossorigin="anonymous">',
             rendered_template,
         )
 
@@ -31,6 +50,17 @@ class DsfrCssTagTest(SimpleTestCase):
             rendered_template,
         )
 
+    def test_css_tag_without_integrity_has_no_crossorigin(self):
+        with patch("dsfr.templatetags.dsfr_tags.get_integrity", return_value=None):
+            rendered_template = Template("{% load dsfr_tags %} {% dsfr_css %}").render(
+                Context()
+            )
+        self.assertInHTML(
+            '<link rel="stylesheet" href="/django-dsfr/static/dsfr/dist/dsfr/dsfr.min.css">',
+            rendered_template,
+        )
+        self.assertNotIn("crossorigin", rendered_template)
+
 
 class DsfrJsTagTest(SimpleTestCase):
     def test_js_tag_rendered(self):
@@ -39,8 +69,8 @@ class DsfrJsTagTest(SimpleTestCase):
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
             f"""
-            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}"></script>
-            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}"></script>
+            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" crossorigin="anonymous"></script>
+            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" crossorigin="anonymous"></script>
             """,
             rendered_template,
         )
@@ -68,11 +98,165 @@ class DsfrJsTagWithNonceTest(SimpleTestCase):
         rendered_template = template_to_render.render(context)
         self.assertInHTML(
             f"""
-            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" nonce="random-nonce"></script>
-            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" nonce="random-nonce"></script>
+            <script type="module" src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.module.min.js" integrity="{INTEGRITY_JS_MODULE}" crossorigin="anonymous" nonce="random-nonce"></script>
+            <script nomodule src="/django-dsfr/static/dsfr/dist/dsfr/dsfr.nomodule.min.js" integrity="{INTEGRITY_JS_NOMODULE}" crossorigin="anonymous" nonce="random-nonce"></script>
             """,
             rendered_template,
         )
+
+
+MANIFEST_STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+    },
+}
+
+
+class DsfrIntegrityManifestStorageTest(SimpleTestCase):
+    """
+    Hashing storages rewrite the url() references of the CSS files on
+    collectstatic, so the integrity must be computed on the collected files.
+    """
+
+    def setUp(self):
+        clear_integrity_cache()
+        self.addCleanup(clear_integrity_cache)
+        static_root = tempfile.TemporaryDirectory()
+        self.addCleanup(static_root.cleanup)
+        self.static_root = static_root.name
+
+    def render(self, tag: str) -> str:
+        return Template(f"{{% load dsfr_tags %}} {{% {tag} %}}").render(Context())
+
+    def integrities(self, rendered: str) -> list[str]:
+        return re.findall(r'integrity="([^"]+)"', rendered)
+
+    def test_integrity_computed_on_collected_files(self):
+        with self.settings(
+            DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            call_command("collectstatic", interactive=False, verbosity=0)
+            rendered_css = self.render("dsfr_css")
+            rendered_js = self.render("dsfr_js")
+
+            expected_css = []
+            for path in [DsfrStaticAssets.DSFR_CSS, DsfrStaticAssets.DSFR_UTILITY_CSS]:
+                stored_path = Path(self.static_root) / staticfiles_storage.stored_name(
+                    path
+                )
+                expected_css.append(calculate_sri_sha384_hash(stored_path.read_bytes()))
+
+        self.assertEqual(self.integrities(rendered_css), expected_css)
+        # The CSS content is rewritten by the storage
+        self.assertNotIn(INTEGRITY_CSS, expected_css)
+        self.assertNotIn(INTEGRITY_UTILITY_CSS, expected_css)
+        # The JS content is left untouched
+        self.assertEqual(
+            self.integrities(rendered_js), [INTEGRITY_JS_MODULE, INTEGRITY_JS_NOMODULE]
+        )
+
+    def test_integrity_omitted_without_collectstatic(self):
+        with (
+            self.settings(
+                DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+            ),
+            self.assertLogs("dsfr.utils", level="WARNING"),
+        ):
+            integrity = get_integrity(DsfrStaticAssets.DSFR_CSS)
+        # Integrity is omitted, the precomputed one would block the CSS
+        self.assertIsNone(integrity)
+
+    def test_integrity_tag_computed_on_collected_file(self):
+        with self.settings(
+            DEBUG=False, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            call_command("collectstatic", interactive=False, verbosity=0)
+            rendered = self.render(f"dsfr_integrity '{OVERRIDES_CSS}'")
+            stored_path = Path(self.static_root) / staticfiles_storage.stored_name(
+                OVERRIDES_CSS
+            )
+        self.assertEqual(
+            rendered.strip(), calculate_sri_sha384_hash(stored_path.read_bytes())
+        )
+
+    def test_source_integrity_used_in_debug(self):
+        with self.settings(
+            DEBUG=True, STATIC_ROOT=self.static_root, STORAGES=MANIFEST_STORAGES
+        ):
+            rendered = self.render("dsfr_css")
+        self.assertEqual(
+            self.integrities(rendered), [INTEGRITY_CSS, INTEGRITY_UTILITY_CSS]
+        )
+
+
+class DsfrIntegrityTagTest(SimpleTestCase):
+    def setUp(self):
+        clear_integrity_cache()
+        self.addCleanup(clear_integrity_cache)
+
+    def render(self, path: str) -> str:
+        template = Template(f"{{% load dsfr_tags %}}{{% dsfr_integrity '{path}' %}}")
+        return template.render(Context())
+
+    def test_integrity_tag_rendered(self):
+        self.assertEqual(self.render(OVERRIDES_CSS), source_integrity(OVERRIDES_CSS))
+
+    def test_integrity_tag_empty_for_missing_file(self):
+        with self.assertLogs("dsfr.utils", level="WARNING"):
+            self.assertEqual(self.render("css/missing.css"), "")
+
+    def test_overridden_static_file_is_hashed(self):
+        with tempfile.TemporaryDirectory() as static_dir:
+            overridden = Path(static_dir) / DsfrStaticAssets.DSFR_CSS
+            overridden.parent.mkdir(parents=True)
+            overridden.write_bytes(b"body { color: red; }")
+            with self.settings(STATICFILES_DIRS=[static_dir]):
+                integrity = get_integrity(DsfrStaticAssets.DSFR_CSS)
+        self.assertEqual(integrity, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertNotEqual(integrity, INTEGRITY_CSS)
+
+    def get_integrity_before_and_after_edit(self, debug: bool) -> tuple:
+        with tempfile.TemporaryDirectory() as static_dir:
+            edited = Path(static_dir) / "css" / "edited.css"
+            edited.parent.mkdir(parents=True)
+            edited.write_bytes(b"body { color: red; }")
+            with self.settings(DEBUG=debug, STATICFILES_DIRS=[static_dir]):
+                before = get_integrity("css/edited.css")
+                edited.write_bytes(b"body { color: blue; }")
+                after = get_integrity("css/edited.css")
+        return before, after
+
+    def test_integrity_recomputed_in_debug(self):
+        before, after = self.get_integrity_before_and_after_edit(debug=True)
+        self.assertEqual(before, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertEqual(after, calculate_sri_sha384_hash(b"body { color: blue; }"))
+
+    def test_integrity_cached_without_debug(self):
+        before, after = self.get_integrity_before_and_after_edit(debug=False)
+        self.assertEqual(before, calculate_sri_sha384_hash(b"body { color: red; }"))
+        self.assertEqual(after, before)
+
+
+class DsfrChecksumsDeprecatedModuleTest(SimpleTestCase):
+    def test_deprecated_constants_computed_on_the_fly(self):
+        import dsfr.checksums
+
+        expected = {
+            "INTEGRITY_CSS": INTEGRITY_CSS,
+            "INTEGRITY_UTILITY_CSS": INTEGRITY_UTILITY_CSS,
+            "INTEGRITY_JS_MODULE": INTEGRITY_JS_MODULE,
+            "INTEGRITY_JS_NOMODULE": INTEGRITY_JS_NOMODULE,
+        }
+        for name, value in expected.items():
+            with self.subTest(name), self.assertWarns(DeprecationWarning):
+                self.assertEqual(getattr(dsfr.checksums, name), value)
+
+    def test_deprecated_module_unknown_attribute(self):
+        import dsfr.checksums
+
+        with self.assertRaises(AttributeError):
+            dsfr.checksums.UNKNOWN  # noqa: B018
 
 
 class DsfrFaviconTagTest(SimpleTestCase):
