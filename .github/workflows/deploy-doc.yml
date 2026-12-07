@@ -16,11 +16,11 @@ jobs:
         python-version: ["3.15"]
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
     - name: 📔 Install just
-      uses: extractions/setup-just@v4
+      uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3  # v4
     - name: 🐍 Set up Python ${{ matrix.python-version }} with uv
-      uses: astral-sh/setup-uv@v10.4.2
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
       with:
         python-version: ${{ matrix.python-version }}
     - name: 👷 Install Dependencies
@@ -31,7 +31,7 @@ jobs:
         just export_static
         touch docs/django-dsfr/.nojekyll
     - name: 🚀 Deploy Github Pages
-      uses: JamesIves/github-pages-deploy-action@v4
+      uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445  # v4.9.0
       with:
         branch: gh-pages     # <- Branche sur laquelle seront commités les fichiers
         folder: docs/django-dsfr/  # <- Dossier contenant notre documentation générée
