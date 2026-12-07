@@ -30,7 +30,6 @@ classifiers = [
     "Topic :: Utilities",
 ]
 dependencies = [
-    "black>=25",
     "Django>=5.2",
     "django-widget-tweaks>=1.4,<2.0.0",
 ]
