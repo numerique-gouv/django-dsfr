@@ -4,6 +4,13 @@ on:
   push:
     branches: [ main ]
 
+concurrency:
+  group: ${{ github.head_ref || github.ref }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   build:
     if: github.repository_owner == 'numerique-gouv'

@@ -5,6 +5,13 @@ on:
     types:
       - created
 
+concurrency:
+  group: ${{ github.head_ref || github.ref }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   publish:
     name: Build and publish package on PyPI
