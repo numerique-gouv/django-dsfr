@@ -66,6 +66,9 @@ dev = [
     "pyright>=1.1.414",
     "django-stubs>=6.0.9",
 ]
+django52 = [ "django>=5.2,<6" ]
+django60 = [ "django>=6,<6.1; python_version>='3.12'" ]
+django61 = [ "django>=6.1,<6.2; python_version>='3.12'" ]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -140,6 +143,13 @@ reportOptionalMemberAccess = false
 extend-ignore = ["RUF012"]
 
 [tool.uv]
+conflicts = [
+  [
+    { group = "django52" },
+    { group = "django60" },
+    { group = "django61" },
+  ],
+]
 required-version = ">=0.9.17"
 exclude-newer = "7 days"
 # Per-package opt-out: set a package to false to bypass the cooldown for an
