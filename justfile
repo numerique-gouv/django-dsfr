@@ -140,6 +140,6 @@ prepare_release bump repo_name='origin':
     echo "Version will be bumped to: $version"
     git switch -c "release/$version"
     uv version "$version"
-    git add pyproject.toml uv.lock
+    git add pyproject.toml
     git commit -m "chore: prepare release $version"
     git push -u {{repo_name}} "release/$version"
